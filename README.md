@@ -6,8 +6,8 @@ QuestionHub is a modern, cyberpunk-styled web app where people ask and answer
 questions across 17 category channels, with live Firebase sync, likes, bookmarks,
 emoji reactions, and image attachments.
 
-- 🔴 **Live site:** <https://542bheemsingh-cmd.github.io/QuestionHub/>
-- 📂 **Repository:** <https://github.com/542bheemsingh-cmd/QuestionHub>
+- 🔴 **Live site:** <https://bajrangteam.github.io/QuestionHub/>
+- 📂 **Repository:** <https://github.com/bajrangteam/QuestionHub>
 
 ---
 
@@ -73,7 +73,7 @@ questionhub/
 ES modules need an HTTP origin — don't open the HTML files directly.
 
 ```bash
-git clone https://github.com/542bheemsingh-cmd/QuestionHub.git
+git clone https://github.com/bajrangteam/QuestionHub.git
 cd QuestionHub
 python3 -m http.server 5173
 # open http://localhost:5173

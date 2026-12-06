@@ -14,7 +14,7 @@ Authentication, Firestore, and Storage from the browser — there is no server.
 > Storage **security rules**, not by hiding this object. Still, restrict the key:
 > in **Google Cloud Console → APIs & Services → Credentials**, edit the browser
 > key and set **Application restrictions → HTTP referrers** to your domains
-> (e.g. `542bheemsingh-cmd.github.io/*`, `localhost:5173/*`), and under **API
+> (e.g. `bajrangteam.github.io/*`, `localhost:5173/*`), and under **API
 > restrictions** allow only the Identity Toolkit, Firestore, and Storage APIs.
 
 ## 2. Enable the products
