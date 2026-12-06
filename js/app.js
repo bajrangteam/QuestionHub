@@ -64,7 +64,7 @@ if (page === "question") {
           <div class="tag-row">${(question.tags || []).map((tag) => `<span>#${escapeHtml(tag)}</span>`).join("")}</div>
           <div class="card-actions">
             <button class="icon-action" data-like-question="${question.id}" type="button"><i data-lucide="Heart"></i><span>${question.likeCount || 0}</span></button>
-            <span class="icon-action passive"><i data-lucide="MessageCircle"></i><span>${question.replyCount || 0}</span></span>
+            <span class="icon-action passive"><i data-lucide="MessageCircle"></i><span data-reply-count>${question.replyCount || 0}</span></span>
             <button class="icon-action" data-bookmark-question="${question.id}" type="button"><i data-lucide="Bookmark"></i><span>Save</span></button>
           </div>
         </article>

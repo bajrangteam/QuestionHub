@@ -24,9 +24,18 @@ export const $ = (selector, scope = document) => scope.querySelector(selector);
 export const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
 
 export function formatDate(timestamp) {
-  if (!timestamp) return "just now";
-  const date = timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
-  const seconds = Math.floor((Date.now() - date.getTime()) / 1000);
+  if (timestamp === null || timestamp === undefined) return "just now";
+  const date = timestamp && timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
+  const time = date.getTime();
+  if (!Number.isFinite(time)) return "unknown date";
+  const seconds = Math.floor((Date.now() - time) / 1000);
+  if (seconds < 0) {
+    const ahead = Math.abs(seconds);
+    if (ahead < 60) return "in a moment";
+    if (ahead < 3600) return `in ${Math.floor(ahead / 60)}m`;
+    if (ahead < 86400) return `in ${Math.floor(ahead / 3600)}h`;
+    return date.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+  }
   if (seconds < 60) return "just now";
   if (seconds < 3600) return `${Math.floor(seconds / 60)}m ago`;
   if (seconds < 86400) return `${Math.floor(seconds / 3600)}h ago`;
@@ -43,6 +52,7 @@ export function getDisplayName(user) {
 }
 
 export function escapeHtml(value = "") {
+  if (value === null || value === undefined) return "";
   return String(value).replace(/[&<>"']/g, (char) => ({
     "&": "&amp;",
     "<": "&lt;",
@@ -78,6 +88,7 @@ export function showSkeleton(container, count = 3) {
 export function initParticles() {
   const canvas = $("#particle-canvas");
   if (!canvas) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const ctx = canvas.getContext("2d");
   const particles = [];
   const pointer = { x: -1000, y: -1000 };
@@ -174,10 +185,10 @@ export function renderCategoryCards(container, onClick) {
       <span>${escapeHtml(category.name)}</span>
     </button>
   `).join("");
-  container.addEventListener("click", (event) => {
+  container.onclick = (event) => {
     const card = event.target.closest(".category-card");
     if (card && onClick) onClick(card.dataset.category);
-  });
+  };
   if (window.lucide) window.lucide.createIcons();
 }
 

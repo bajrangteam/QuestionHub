@@ -1,5 +1,6 @@
 import {
   auth,
+  onAuthStateChanged,
   db,
   storage,
   collection,
@@ -58,7 +59,10 @@ function setFirebaseStatus(type, message) {
 }
 
 export function questionCard(question, id) {
-  const tags = (question.tags || []).slice(0, 4).map((tag) => `<span>#${escapeHtml(tag)}</span>`).join("");
+  const tagList = Array.isArray(question.tags) ? question.tags : [];
+  const tags = tagList.slice(0, 4).map((tag) => `<span>#${escapeHtml(tag)}</span>`).join("");
+  const rawDesc = question.description || "";
+  const shortDesc = rawDesc.length > 180 ? `${rawDesc.slice(0, 180)}...` : rawDesc;
   return `
     <article class="question-card tilt-card" data-question-id="${id}">
       <a class="question-card-link" href="question.html?id=${id}" aria-label="${escapeHtml(question.title)}"></a>
@@ -74,7 +78,7 @@ export function questionCard(question, id) {
         <span class="question-state ${question.replyCount ? "has-answers" : "needs-answer"}"><i data-lucide="${question.replyCount ? "MessagesSquare" : "CircleHelp"}"></i>${question.replyCount ? "Active answers" : "Needs an answer"}</span>
       </div>
       <h3>${escapeHtml(question.title)}</h3>
-      <p>${escapeHtml(question.description || "").slice(0, 180)}${(question.description || "").length > 180 ? "..." : ""}</p>
+      <p>${escapeHtml(shortDesc)}</p>
       ${question.imageUrl ? `<img class="question-thumb" src="${escapeHtml(question.imageUrl)}" alt="Question attachment">` : ""}
       <div class="tag-row">${tags}</div>
       <div class="card-actions">
@@ -139,7 +143,7 @@ export function initAskPage() {
     previewUrl = "";
   });
 
-  auth.onAuthStateChanged?.((user) => {
+  onAuthStateChanged(auth, (user) => {
     if (!user) {
       setFirebaseStatus("warn", "Login required hai. Publish karne ke liye pehle login karo.");
       return;
@@ -258,9 +262,11 @@ export function listenQuestionList(container, options = {}) {
 
 export function listenCategoryQuestions(container, pagination, category, pageLimit = 15) {
   if (!container || !category) return () => {};
-  let currentPage = Math.max(1, Number(new URLSearchParams(location.search).get("page")) || 1);
+  let currentPage = Math.floor(Number(new URLSearchParams(location.search).get("page")) || 1);
+  if (!Number.isFinite(currentPage) || currentPage < 1) currentPage = 1;
   const pageCache = new Map();      // page -> [{ id, data }]
   const lastDocByPage = new Map();  // page -> last QueryDocumentSnapshot (cursor)
+  const hasMoreByPage = new Map();  // page -> boolean (is there a further page?)
 
   showSkeleton(container, 4);
 
@@ -272,15 +278,19 @@ export function listenCategoryQuestions(container, pagination, category, pageLim
       await fetchPage(page - 1);
       if (!lastDocByPage.get(page - 1)) {
         pageCache.set(page, []);
+        hasMoreByPage.set(page, false);
         return [];
       }
     }
-    const constraints = [where("category", "==", category), orderBy("createdAt", "desc"), limit(pageLimit)];
+    const constraints = [where("category", "==", category), orderBy("createdAt", "desc"), limit(pageLimit + 1)];
     const cursor = page > 1 ? lastDocByPage.get(page - 1) : null;
     if (cursor) constraints.push(startAfter(cursor));
     const snapshot = await getDocs(query(collection(db, "questions"), ...constraints));
-    lastDocByPage.set(page, snapshot.docs[snapshot.docs.length - 1] || null);
-    const items = snapshot.docs.map((docSnap) => ({ id: docSnap.id, data: docSnap.data() }));
+    const docs = snapshot.docs;
+    const pageDocs = docs.slice(0, pageLimit);
+    lastDocByPage.set(page, pageDocs[pageDocs.length - 1] || null);
+    hasMoreByPage.set(page, docs.length > pageLimit);
+    const items = pageDocs.map((docSnap) => ({ id: docSnap.id, data: docSnap.data() }));
     pageCache.set(page, items);
     return items;
   }
@@ -289,7 +299,7 @@ export function listenCategoryQuestions(container, pagination, category, pageLim
     try {
       const items = await fetchPage(page);
       const hasPrev = page > 1;
-      const hasNext = items.length === pageLimit && lastDocByPage.get(page) != null;
+      const hasNext = hasMoreByPage.get(page) === true;
       container.innerHTML = items.map((question) => questionCard(question.data, question.id)).join("")
         || `<p class="empty-state">No questions in this category yet.</p>`;
       if (pagination) {
@@ -325,6 +335,17 @@ export function listenCategoryQuestions(container, pagination, category, pageLim
   return () => {};
 }
 
+const likeLocks = new Map();
+
+// Serialise like/unlike per question so a fast double-click can't race and
+// double-count (read-then-write must happen one at a time).
+function serializeLike(key, task) {
+  const prev = likeLocks.get(key) || Promise.resolve();
+  const run = prev.then(task, task);
+  likeLocks.set(key, run.catch(() => {}));
+  return run;
+}
+
 export function initQuestionActions() {
   document.addEventListener("click", async (event) => {
     const likeButton = event.target.closest("[data-like-question]");
@@ -336,11 +357,17 @@ export function initQuestionActions() {
     try {
       if (likeButton) {
         const id = likeButton.dataset.likeQuestion;
-        const likeRef = doc(db, "questions", id, "likes", user.uid);
-        const likeSnap = await getDoc(likeRef);
-        await updateDoc(doc(db, "questions", id), { likeCount: increment(likeSnap.exists() ? -1 : 1) });
-        if (likeSnap.exists()) await deleteDoc(likeRef);
-        else await setDoc(likeRef, { userId: user.uid, createdAt: serverTimestamp() });
+        await serializeLike(id, async () => {
+          const likeRef = doc(db, "questions", id, "likes", user.uid);
+          const likeSnap = await getDoc(likeRef);
+          const delta = likeSnap.exists() ? -1 : 1;
+          await updateDoc(doc(db, "questions", id), { likeCount: increment(delta) });
+          if (likeSnap.exists()) await deleteDoc(likeRef);
+          else await setDoc(likeRef, { userId: user.uid, createdAt: serverTimestamp() });
+          // keep the visible count in sync (detail page isn't a live snapshot)
+          const countEl = likeButton.querySelector("span");
+          if (countEl) countEl.textContent = String(Math.max(0, (Number(countEl.textContent) || 0) + delta));
+        });
       }
       if (bookmarkButton) {
         const id = bookmarkButton.dataset.bookmarkQuestion;
@@ -352,6 +379,8 @@ export function initQuestionActions() {
           updatedAt: serverTimestamp(),
         }, { merge: true });
         bookmarkButton.classList.toggle("is-saved", !saved);
+        const label = bookmarkButton.querySelector("span");
+        if (label) label.textContent = saved ? "Save" : "Saved";
         toast(saved ? "Removed from your saved questions." : "Saved to your profile.", "success");
       }
     } catch (error) {
@@ -384,18 +413,24 @@ export function listenSearch(input, results) {
       return;
     }
     timer = setTimeout(async () => {
-      const snapshot = await getDocs(query(collection(db, "questions"), orderBy("createdAt", "desc"), limit(SEARCH_SCAN_LIMIT)));
-      const matches = snapshot.docs
-        .map((docSnap) => ({ id: docSnap.id, ...docSnap.data() }))
-        .filter((question) => `${question.title} ${question.description} ${(question.tags || []).join(" ")}`.toLowerCase().includes(term))
-        .slice(0, 6);
-      results.hidden = false;
-      results.innerHTML = matches.map((question) => `
-        <a href="question.html?id=${question.id}">
-          <strong>${escapeHtml(question.title)}</strong>
-          <span>${escapeHtml(question.category)} · ${question.likeCount || 0} likes</span>
-        </a>
-      `).join("") || `<p>No live matches yet.</p>`;
+      try {
+        const snapshot = await getDocs(query(collection(db, "questions"), orderBy("createdAt", "desc"), limit(SEARCH_SCAN_LIMIT)));
+        const matches = snapshot.docs
+          .map((docSnap) => ({ id: docSnap.id, ...docSnap.data() }))
+          .filter((question) => `${question.title} ${question.description} ${(Array.isArray(question.tags) ? question.tags : []).join(" ")}`.toLowerCase().includes(term))
+          .slice(0, 6);
+        results.hidden = false;
+        results.innerHTML = matches.map((question) => `
+          <a href="question.html?id=${question.id}">
+            <strong>${escapeHtml(question.title)}</strong>
+            <span>${escapeHtml(question.category)} · ${question.likeCount || 0} likes</span>
+          </a>
+        `).join("") || `<p>No live matches yet.</p>`;
+      } catch (error) {
+        console.error("Search failed:", error);
+        results.hidden = false;
+        results.innerHTML = `<p>${escapeHtml(friendlyError(error, "Search is unavailable right now."))}</p>`;
+      }
     }, 180);
   });
 }

@@ -760,6 +760,16 @@ main {
   z-index: 1;
 }
 
+/* Let clicks on the card text/image fall through to the overlay link above. */
+.question-card h3,
+.question-card p,
+.question-card .question-meta,
+.question-card .question-kicker,
+.question-card .tag-row,
+.question-card .question-thumb {
+  pointer-events: none;
+}
+
 .question-meta,
 .card-actions {
   position: relative;

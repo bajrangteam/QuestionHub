@@ -68,9 +68,22 @@ export function initReplies(questionId) {
   const form = $("#reply-form");
   if (!list || !form || !questionId) return;
 
-  onSnapshot(query(collection(db, "questions", questionId, "replies"), orderBy("createdAt", "asc")), (snapshot) => {
-    list.innerHTML = snapshot.docs.map((docSnap) => replyMarkup(docSnap.data(), docSnap.id)).join("") || `<p class="empty-state">No replies yet. Drop the first signal.</p>`;
-    if (window.lucide) window.lucide.createIcons();
+  onSnapshot(
+    query(collection(db, "questions", questionId, "replies"), orderBy("createdAt", "asc")),
+    (snapshot) => {
+      list.innerHTML = snapshot.docs.map((docSnap) => replyMarkup(docSnap.data(), docSnap.id)).join("") || `<p class="empty-state">No replies yet. Drop the first signal.</p>`;
+      if (window.lucide) window.lucide.createIcons();
+    },
+    (error) => {
+      console.error("Replies feed failed:", error);
+      list.innerHTML = `<p class="empty-state">${escapeHtml(friendlyError(error, "Could not load replies right now."))}</p>`;
+    }
+  );
+
+  // Keep any visible reply counter in sync with the question document.
+  onSnapshot(doc(db, "questions", questionId), (snap) => {
+    const count = snap.exists() ? (snap.data().replyCount || 0) : 0;
+    document.querySelectorAll("[data-reply-count]").forEach((el) => { el.textContent = String(count); });
   });
 
   form.addEventListener("submit", async (event) => {
@@ -78,6 +91,11 @@ export function initReplies(questionId) {
     const user = await requireUser();
     if (!user) return;
     const data = new FormData(form);
+    const body = String(data.get("body") || "").trim();
+    if (!body) {
+      toast("Reply cannot be empty.", "error");
+      return;
+    }
     const submit = form.querySelector("button[type='submit']");
     submit.disabled = true;
     submit.textContent = "Sending...";
@@ -89,7 +107,7 @@ export function initReplies(questionId) {
         toast(`${getUploadErrorMessage(imageError)} Reply text ke saath post ho raha hai.`, "warning");
       }
       await addDoc(collection(db, "questions", questionId, "replies"), {
-        body: data.get("body").trim(),
+        body,
         imageUrl,
         authorId: user.uid,
         authorName: getDisplayName(user),
