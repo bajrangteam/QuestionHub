@@ -20,5 +20,5 @@ export function getUploadErrorMessage(error) {
     "storage/invalid-format": "Sirf image files upload karo.",
     "storage/invalid-size": "Image 5MB se chhoti honi chahiye.",
   };
-  return messages[error.code] || error.message || "Image upload fail hua.";
+  return messages[error.code] || "Image upload fail hua. Dobara try karo.";
 }

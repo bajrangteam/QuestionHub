@@ -26,7 +26,7 @@ import {
 } from "./firebase.js";
 import { requireUser } from "./auth.js";
 import { getUploadErrorMessage, validateImage } from "./image-upload.js";
-import { $, categories, escapeHtml, formatDate, getAvatar, getDisplayName, showSkeleton, toast } from "./ui.js";
+import { $, categories, escapeHtml, formatDate, friendlyError, getAvatar, getDisplayName, showSkeleton, toast } from "./ui.js";
 
 const DEFAULT_PAGE_SIZE = 8;
 
@@ -45,7 +45,7 @@ function getQuestionErrorMessage(error) {
     "failed-precondition": "Firestore database/index setup incomplete hai. Firebase Console mein Firestore Database enable karo.",
     "unavailable": "Firebase temporarily unavailable hai. Network check karke dobara try karo.",
   };
-  return messages[error.code] || error.message || "Question publish nahi ho paya.";
+  return messages[error.code] || "Question publish nahi ho paya. Thodi der baad try karo.";
 }
 
 function setFirebaseStatus(type, message) {
@@ -251,7 +251,8 @@ export function listenQuestionList(container, options = {}) {
     container.innerHTML = snapshot.docs.map((docSnap) => questionCard(docSnap.data(), docSnap.id)).join("") || `<p class="empty-state">No questions yet. Start the signal.</p>`;
     if (window.lucide) window.lucide.createIcons();
   }, (error) => {
-    container.innerHTML = `<p class="empty-state">${escapeHtml(error.message)}</p>`;
+    console.error("Question feed failed:", error);
+    container.innerHTML = `<p class="empty-state">${escapeHtml(friendlyError(error, "Could not load questions right now."))}</p>`;
   });
 }
 
@@ -300,7 +301,8 @@ export function listenCategoryQuestions(container, pagination, category, pageLim
       }
       if (window.lucide) window.lucide.createIcons();
     } catch (error) {
-      container.innerHTML = `<p class="empty-state">${escapeHtml(error.message)}</p>`;
+      console.error("Category feed failed:", error);
+      container.innerHTML = `<p class="empty-state">${escapeHtml(friendlyError(error, "Could not load this category right now."))}</p>`;
       if (pagination) pagination.innerHTML = "";
     }
   }
@@ -353,7 +355,8 @@ export function initQuestionActions() {
         toast(saved ? "Removed from your saved questions." : "Saved to your profile.", "success");
       }
     } catch (error) {
-      toast(error.message, "error");
+      console.error("Question action failed:", error);
+      toast(friendlyError(error, "Could not update that. Please try again."), "error");
     }
   });
 }

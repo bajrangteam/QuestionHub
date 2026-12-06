@@ -20,7 +20,7 @@ import {
 } from "./firebase.js";
 import { requireUser } from "./auth.js";
 import { getUploadErrorMessage, validateImage } from "./image-upload.js";
-import { $, escapeHtml, formatDate, getAvatar, getDisplayName, toast } from "./ui.js";
+import { $, escapeHtml, formatDate, friendlyError, getAvatar, getDisplayName, toast } from "./ui.js";
 
 // Emoji reactions are stored under stable ASCII keys rather than the emoji
 // itself, so Firestore field paths never contain non-ASCII characters.
@@ -105,7 +105,8 @@ export function initReplies(questionId) {
       form.reset();
       toast("Reply posted live.", "success");
     } catch (error) {
-      toast(error.message, "error");
+      console.error("Reply failed:", error);
+      toast(friendlyError(error, "Could not post your reply. Please try again."), "error");
     } finally {
       submit.disabled = false;
       submit.textContent = "Post reply";
@@ -135,7 +136,8 @@ export function initReplies(questionId) {
         });
       }
     } catch (error) {
-      toast(error.message, "error");
+      console.error("Reply action failed:", error);
+      toast(friendlyError(error, "Could not update that reply. Please try again."), "error");
     }
   });
 }

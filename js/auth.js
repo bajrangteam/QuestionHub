@@ -65,7 +65,7 @@ function getAuthErrorMessage(error) {
     "auth/account-exists-with-different-credential": "Is email ka account kisi aur login provider se connected hai.",
     "auth/missing-password": "Password enter karo.",
   };
-  return messages[error.code] || error.message || "Firebase login mein issue aaya.";
+  return messages[error.code] || "Login mein issue aaya. Dobara try karo.";
 }
 
 function goAfterLogin(path = "index.html") {

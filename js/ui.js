@@ -208,3 +208,21 @@ export function initPageChrome() {
   initTyping();
   document.body.classList.add("page-ready");
 }
+
+// Turn a Firebase/SDK error into a short, user-safe message. The raw error
+// (which can contain console links, project ids, rule text, etc.) is never
+// rendered in the UI - callers log the original to the console for debugging.
+export function friendlyError(error, fallback = "Something went wrong. Please try again.") {
+  const code = (error && error.code) || "";
+  const map = {
+    "permission-denied": "You don't have permission to do that.",
+    "unauthenticated": "Your session expired. Please log in again.",
+    "failed-precondition": "This section is temporarily unavailable. Please try again shortly.",
+    "unavailable": "Network problem. Please check your connection and retry.",
+    "not-found": "That item could not be found.",
+    "resource-exhausted": "Too many requests right now. Please wait a moment.",
+    "deadline-exceeded": "The request timed out. Please try again.",
+    "cancelled": "The request was cancelled.",
+  };
+  return map[code] || fallback;
+}
