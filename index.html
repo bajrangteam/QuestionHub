@@ -4,93 +4,99 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1a15">
-  <meta name="description" content="QuestionHub is a live cyberpunk Q&A community for questions, replies, tags, categories, and image-rich discussions.">
-  <title>QuestionHub | Live Community Q&A</title>
+  <meta name="description" content="QuestionHub is a live community Q&A workbench: realtime questions, image-rich replies, 17 channels.">
+  <title>QuestionHub — Live Community Q&amp;A</title>
   <link rel="preconnect" href="https://www.gstatic.com">
-  <link rel="stylesheet" href="css/style.css?v=flip1">
-  <link rel="stylesheet" href="css/animations.css?v=flip1">
-  <link rel="stylesheet" href="css/responsive.css?v=flip1">
+  <link rel="stylesheet" href="css/style.css?v=flip2">
+  <link rel="stylesheet" href="css/animations.css?v=flip2">
+  <link rel="stylesheet" href="css/responsive.css?v=flip2">
   <script src="https://unpkg.com/lucide@1.55.0/dist/umd/lucide.min.js" defer></script>
-  <script type="module" src="js/app.js?v=flip1"></script>
+  <script type="module" src="js/app.js?v=flip2"></script>
 </head>
 <body data-page="home">
   <canvas id="particle-canvas" aria-hidden="true"></canvas>
   <div class="mouse-glow" aria-hidden="true"></div>
-  <header class="site-header">
-    <nav class="navbar" aria-label="Primary navigation">
-      <a class="brand" href="index.html"><span>Q</span>QuestionHub</a>
-      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"><i data-lucide="Menu"></i></button>
-      <div class="nav-links">
-        <a class="nav-link" href="index.html">Home</a>
-        <a class="nav-link" href="ask.html">Ask</a>
-        <a class="nav-link" href="profile.html" data-profile-link hidden>Profile</a>
-        <a class="nav-link" href="login.html" data-guest-visible>Login</a>
-      </div>
-    </nav>
-  </header>
 
-  <main>
-    <section class="hero-section">
-      <div class="hero-copy">
-        <p class="eyebrow">Live answers from the neon edge</p>
-        <h1>Ask better questions. Find sharper <span data-typing>answers</span><b class="caret">|</b></h1>
-        <p>QuestionHub connects curious minds through real-time discussions, image-rich replies, category channels, reactions, bookmarks, and instant Firebase sync.</p>
-        <div class="hero-actions">
-          <a class="btn primary" href="ask.html"><i data-lucide="PlusCircle"></i>Ask a question</a>
-          <a class="btn ghost" href="#latest-discussions"><i data-lucide="Radar"></i>Explore live feed</a>
+  <main class="app-shell">
+    <section class="dashboard" aria-label="QuestionHub workbench">
+      <header class="dashboard-header">
+        <div class="dashboard-intro">
+          <p class="dashboard-kicker">Vol. 01 · Live Q&amp;A · Community Edition</p>
+          <h1 class="dashboard-title"><span class="brand-mark">Q</span>QuestionHub</h1>
+          <p class="dashboard-sub">Ask sharper questions and find sharper answers — realtime Firestore sync, image-rich replies and seventeen category channels, all in one workbench.</p>
         </div>
-      </div>
-      <div class="hero-panel glass-panel">
-        <div class="search-shell">
-          <i data-lucide="Search"></i>
-          <input id="global-search" type="search" placeholder="Search questions, tags, categories..." autocomplete="off">
-          <div class="search-results" id="search-results" hidden></div>
+        <div class="dashboard-actions">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a class="nav-link" href="index.html">Home</a>
+            <a class="nav-link" href="ask.html">Ask</a>
+            <a class="nav-link" href="profile.html" data-profile-link hidden>Profile</a>
+            <a class="nav-link" href="login.html" data-guest-visible>Login</a>
+          </nav>
+          <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"><i data-lucide="Menu"></i></button>
         </div>
-        <div class="signal-grid">
-          <span><strong>17</strong> categories</span>
-          <span><strong>Live</strong> Firestore</span>
-          <span><strong>Image</strong> uploads</span>
-          <span><strong>Neon</strong> UI</span>
-        </div>
-        <div class="trending-tags" id="trending-tags" aria-label="Trending tags"></div>
-      </div>
-    </section>
+      </header>
 
-    <section class="content-section" data-feed-section="trending">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Hot signals</p>
-          <h2>Trending questions</h2>
-        </div>
-        <span class="feed-badge"><i data-lucide="Flame"></i>Top 5 by likes</span>
+      <div class="bento" aria-label="About this edition">
+        <article class="bento-tile">
+          <h3>Realtime</h3>
+          <p>Questions and replies stream in live over Firestore.</p>
+        </article>
+        <article class="bento-tile">
+          <h3>17 channels</h3>
+          <p>Technology, gaming, science, space, coding and more.</p>
+        </article>
+        <article class="bento-tile">
+          <h3>Image-rich</h3>
+          <p>Attach images to questions and replies, up to 5 MB.</p>
+        </article>
       </div>
-      <div class="question-grid compact" id="trending-list"></div>
-    </section>
 
-    <section class="content-section">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Channels</p>
-          <h2>Categories</h2>
-        </div>
+      <div class="tool-search">
+        <span class="tool-search__icon" aria-hidden="true">⌕</span>
+        <input id="global-search" class="tool-search__input" type="search" placeholder="Search questions, tags, categories…" autocomplete="off">
+        <div class="search-results" id="search-results" hidden></div>
       </div>
-      <div class="category-grid" id="category-grid">
-        <!-- Category cards are rendered by js/ui.js renderCategoryCards() -->
-      </div>
-    </section>
 
-    <section class="content-section" id="latest-discussions" data-feed-section="latest">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow" id="latest-eyebrow">Now streaming</p>
-          <h2 id="latest-title">Latest discussions</h2>
+      <section class="dashboard-section">
+        <div class="dashboard-section-head">
+          <div>
+            <p class="dashboard-kicker">Channels</p>
+            <h2>Browse categories</h2>
+          </div>
         </div>
-        <span class="feed-badge" id="latest-feed-badge"><i data-lucide="Radio"></i>Live feed</span>
-      </div>
-      <div class="question-grid" id="latest-list"></div>
-      <nav class="pagination" id="latest-pagination" aria-label="Question pages"></nav>
+        <div class="tool-grid" id="category-grid"></div>
+      </section>
+
+      <section class="dashboard-section" data-feed-section="trending">
+        <div class="dashboard-section-head">
+          <div>
+            <p class="dashboard-kicker">Hot signals</p>
+            <h2>Trending questions</h2>
+          </div>
+          <span class="dashboard-badge"><i data-lucide="Flame"></i>Top 5 by likes</span>
+        </div>
+        <div class="question-grid compact" id="trending-list"></div>
+      </section>
+
+      <section class="dashboard-section" id="latest-discussions">
+        <div class="dashboard-section-head">
+          <div>
+            <p class="dashboard-kicker" id="latest-eyebrow">Now streaming</p>
+            <h2 id="latest-title">Latest discussions</h2>
+          </div>
+          <span class="dashboard-badge" id="latest-feed-badge"><i data-lucide="Radio"></i>Live feed</span>
+        </div>
+        <div class="question-grid" id="latest-list"></div>
+        <nav class="pagination" id="latest-pagination" aria-label="Question pages"></nav>
+      </section>
+
+      <footer class="dashboard-footer">
+        <p class="dashboard-kicker">About</p>
+        <p>QuestionHub — a live community Q&amp;A. Questions, replies and reactions sync instantly; images are stored on Firebase Storage and never leave your account.</p>
+      </footer>
     </section>
   </main>
+
   <div class="toast-stack" aria-live="polite"></div>
 </body>
 </html>
