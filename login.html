@@ -30,13 +30,13 @@
   <!-- Google Search Console: paste your verification <meta name="google-site-verification" ...> tag here -->
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"QuestionHub","url":"https://bajrangteam.github.io/QuestionHub/","description":"Login or register for QuestionHub with Google or email/password."}</script>
   <link rel="preconnect" href="https://www.gstatic.com">
-  <link rel="stylesheet" href="css/style.css?v=krim3">
-  <link rel="stylesheet" href="css/animations.css?v=krim3">
-  <link rel="stylesheet" href="css/responsive.css?v=krim3">
+  <link rel="stylesheet" href="css/style.css?v=krim4">
+  <link rel="stylesheet" href="css/animations.css?v=krim4">
+  <link rel="stylesheet" href="css/responsive.css?v=krim4">
   <script src="https://unpkg.com/lucide@1.55.0/dist/umd/lucide.min.js" defer></script>
   <script type="module">
-    import { initPageChrome } from "./js/ui.js?v=krim3";
-    import { initAuthPage } from "./js/auth.js?v=krim3";
+    import { initPageChrome } from "./js/ui.js?v=krim4";
+    import { initAuthPage } from "./js/auth.js?v=krim4";
     initPageChrome();
     initAuthPage();
   </script>
@@ -51,6 +51,7 @@
       <nav class="nav-links" aria-label="Primary navigation">
         <a class="nav-link" href="index.html">Home</a>
         <a class="nav-link" href="ask.html">Ask</a>
+        <a class="nav-link" href="topics/index.html">Topics</a>
         <a class="nav-link" href="profile.html" data-profile-link hidden>Profile</a>
         <a class="nav-link" href="login.html" data-guest-visible>Login</a>
       </nav>
@@ -96,6 +97,19 @@
       <p class="auth-footer">By continuing, you agree to keep QuestionHub respectful and useful.</p>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <p class="brand-line"><span class="brand-dot"></span>QuestionHub</p>
+    <p>A live community Q&amp;A. Ask anything across 17 channels.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="topics/index.html">Topics</a>
+      <a href="ask.html">Ask</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </footer>
 
   <div class="toast-stack" aria-live="polite"></div>
 </body>

@@ -2,27 +2,132 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://bajrangteam.github.io/QuestionHub/</loc>
-    <lastmod>2026-12-10T16:20:00+05:30</lastmod>
+    <lastmod>2026-12-10T17:30:00+05:30</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://bajrangteam.github.io/QuestionHub/topics/index.html</loc>
+    <lastmod>2026-12-10T17:30:00+05:30</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://bajrangteam.github.io/QuestionHub/topics/gaming.html</loc>
+    <lastmod>2026-12-10T17:30:00+05:30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bajrangteam.github.io/QuestionHub/topics/cyber-security.html</loc>
+    <lastmod>2026-12-10T17:30:00+05:30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bajrangteam.github.io/QuestionHub/topics/technology.html</loc>
+    <lastmod>2026-12-10T17:30:00+05:30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bajrangteam.github.io/QuestionHub/topics/ai-robots.html</loc>
+    <lastmod>2026-12-10T17:30:00+05:30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bajrangteam.github.io/QuestionHub/topics/sci-fi.html</loc>
+    <lastmod>2026-12-10T17:30:00+05:30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bajrangteam.github.io/QuestionHub/topics/space.html</loc>
+    <lastmod>2026-12-10T17:30:00+05:30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bajrangteam.github.io/QuestionHub/topics/science.html</loc>
+    <lastmod>2026-12-10T17:30:00+05:30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bajrangteam.github.io/QuestionHub/topics/news-current-affairs.html</loc>
+    <lastmod>2026-12-10T17:30:00+05:30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bajrangteam.github.io/QuestionHub/topics/coding.html</loc>
+    <lastmod>2026-12-10T17:30:00+05:30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bajrangteam.github.io/QuestionHub/topics/movies-entertainment.html</loc>
+    <lastmod>2026-12-10T17:30:00+05:30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bajrangteam.github.io/QuestionHub/topics/sports.html</loc>
+    <lastmod>2026-12-10T17:30:00+05:30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bajrangteam.github.io/QuestionHub/topics/education.html</loc>
+    <lastmod>2026-12-10T17:30:00+05:30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bajrangteam.github.io/QuestionHub/topics/business.html</loc>
+    <lastmod>2026-12-10T17:30:00+05:30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bajrangteam.github.io/QuestionHub/topics/memes-fun.html</loc>
+    <lastmod>2026-12-10T17:30:00+05:30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bajrangteam.github.io/QuestionHub/topics/mystery-paranormal.html</loc>
+    <lastmod>2026-12-10T17:30:00+05:30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bajrangteam.github.io/QuestionHub/topics/social-media.html</loc>
+    <lastmod>2026-12-10T17:30:00+05:30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bajrangteam.github.io/QuestionHub/topics/futuretech.html</loc>
+    <lastmod>2026-12-10T17:30:00+05:30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://bajrangteam.github.io/QuestionHub/ask.html</loc>
-    <lastmod>2026-12-10T16:20:00+05:30</lastmod>
+    <lastmod>2026-12-10T17:30:00+05:30</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bajrangteam.github.io/QuestionHub/question.html</loc>
-    <lastmod>2026-12-10T16:20:00+05:30</lastmod>
+    <lastmod>2026-12-10T17:30:00+05:30</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://bajrangteam.github.io/QuestionHub/login.html</loc>
-    <lastmod>2026-12-10T16:20:00+05:30</lastmod>
+    <loc>https://bajrangteam.github.io/QuestionHub/about.html</loc>
+    <lastmod>2026-12-10T17:30:00+05:30</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://bajrangteam.github.io/QuestionHub/contact.html</loc>
+    <lastmod>2026-12-10T17:30:00+05:30</lastmod>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://bajrangteam.github.io/QuestionHub/profile.html</loc>
-    <lastmod>2026-12-10T16:20:00+05:30</lastmod>
+    <loc>https://bajrangteam.github.io/QuestionHub/privacy.html</loc>
+    <lastmod>2026-12-10T17:30:00+05:30</lastmod>
     <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://bajrangteam.github.io/QuestionHub/login.html</loc>
+    <lastmod>2026-12-10T17:30:00+05:30</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://bajrangteam.github.io/QuestionHub/profile.html</loc>
+    <lastmod>2026-12-10T17:30:00+05:30</lastmod>
+    <priority>0.2</priority>
   </url>
 </urlset>

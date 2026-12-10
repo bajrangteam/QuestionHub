@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070709">
+  <meta name="description" content="What QuestionHub is, how it works and who runs it.">
+  <title>About — QuestionHub</title>
+  <link rel="preconnect" href="https://www.gstatic.com">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="canonical" href="https://bajrangteam.github.io/QuestionHub/about.html">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QuestionHub">
+  <meta property="og:title" content="About — QuestionHub">
+  <meta property="og:description" content="What QuestionHub is, how it works and who runs it.">
+  <meta property="og:url" content="https://bajrangteam.github.io/QuestionHub/about.html">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:image" content="https://bajrangteam.github.io/QuestionHub/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="About — QuestionHub">
+  <meta name="twitter:description" content="What QuestionHub is, how it works and who runs it.">
+  <meta name="twitter:image" content="https://bajrangteam.github.io/QuestionHub/og-image.png">
+  <link rel="stylesheet" href="css/style.css?v=krim4">
+  <link rel="stylesheet" href="css/animations.css?v=krim4">
+  <link rel="stylesheet" href="css/responsive.css?v=krim4">
+  <script src="https://unpkg.com/lucide@1.55.0/dist/umd/lucide.min.js" defer></script>
+  <script type="module" src="js/app.js?v=krim4"></script>
+
+</head>
+<body data-page="about">
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+  <div class="mouse-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>QuestionHub</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="ask.html">Ask</a>
+        <a class="nav-link" href="topics/index.html">Topics</a>
+        <a class="nav-link" href="profile.html" data-profile-link hidden>Profile</a>
+        <a class="nav-link" href="login.html" data-guest-visible>Login</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"><i data-lucide="Menu"></i></button>
+    </div>
+  </header>
+
+  <main class="page page--narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="index.html">Home</a> <span>›</span> <span>About QuestionHub</span>
+    </nav>
+    <section class="page-hero">
+      <p class="tag"><span class="tag-dot"></span> About</p>
+      <h1>About QuestionHub</h1>
+    </section>
+    <section class="section">
+      <div class="topic-content">
+        <p>QuestionHub is a small, independent community Q&amp;A site. It started as a place to ask questions that do not fit neatly into a single subreddit or forum, and to answer them with real context instead of one-line replies.</p>
+        <p>It is built as a static site on GitHub Pages, backed by Firebase for authentication, live data and image storage. There is no tracking script, no ad network, and no algorithm deciding what you see — just categories and a live feed.</p>
+        <h3>How it works</h3>
+        <ul>
+          <li>Anyone can read questions and replies.</li>
+          <li>Sign in with Google or email to ask, reply, react and bookmark.</li>
+          <li>Questions are grouped into 17 channels.</li>
+          <li>Everything updates live over Firestore.</li>
+        </ul>
+        <h3>Who runs it</h3>
+        <p>QuestionHub is maintained by a small independent team. It is a side project, not a company, and it is kept intentionally simple.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="brand-line"><span class="brand-dot"></span>QuestionHub</p>
+    <p>A live community Q&amp;A. Ask anything across 17 channels.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="topics/index.html">Topics</a>
+      <a href="ask.html">Ask</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </footer>
+
+  <div class="toast-stack" aria-live="polite"></div>
+</body>
+</html>

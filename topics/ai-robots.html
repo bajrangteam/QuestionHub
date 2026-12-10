@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070709">
+  <meta name="description" content="How AI models actually work, what they can do, and where they still fail.">
+  <title>AI &amp; Robots questions &amp; answers — QuestionHub</title>
+  <link rel="preconnect" href="https://www.gstatic.com">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="canonical" href="https://bajrangteam.github.io/QuestionHub/topics/ai-robots.html">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QuestionHub">
+  <meta property="og:title" content="AI &amp; Robots questions &amp; answers — QuestionHub">
+  <meta property="og:description" content="How AI models actually work, what they can do, and where they still fail.">
+  <meta property="og:url" content="https://bajrangteam.github.io/QuestionHub/topics/ai-robots.html">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:image" content="https://bajrangteam.github.io/QuestionHub/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI &amp; Robots questions &amp; answers — QuestionHub">
+  <meta name="twitter:description" content="How AI models actually work, what they can do, and where they still fail.">
+  <meta name="twitter:image" content="https://bajrangteam.github.io/QuestionHub/og-image.png">
+  <link rel="stylesheet" href="../css/style.css?v=krim4">
+  <link rel="stylesheet" href="../css/animations.css?v=krim4">
+  <link rel="stylesheet" href="../css/responsive.css?v=krim4">
+  <script src="https://unpkg.com/lucide@1.55.0/dist/umd/lucide.min.js" defer></script>
+  <script type="module" src="../js/app.js?v=krim4"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between AI and machine learning?", "acceptedAnswer": {"@type": "Answer", "text": "AI is the broad goal; machine learning is one set of techniques (learning from data) used to reach it."}}, {"@type": "Question", "name": "Can a small local model replace a cloud AI?", "acceptedAnswer": {"@type": "Answer", "text": "For summarising, drafting and simple Q&A, often yes. For hard reasoning and long context, cloud models still win."}}, {"@type": "Question", "name": "What is RAG?", "acceptedAnswer": {"@type": "Answer", "text": "Retrieval-augmented generation: fetch relevant documents first, then let the model answer using them."}}, {"@type": "Question", "name": "How do image generators learn?", "acceptedAnswer": {"@type": "Answer", "text": "They learn from large image-text pairs to predict and denoise images, not by copying photos."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bajrangteam.github.io/QuestionHub/"}, {"@type": "ListItem", "position": 2, "name": "Topics", "item": "https://bajrangteam.github.io/QuestionHub/topics/index.html"}, {"@type": "ListItem", "position": 3, "name": "AI & Robots", "item": "https://bajrangteam.github.io/QuestionHub/topics/ai-robots.html"}]}</script>
+
+</head>
+<body data-page="topic">
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+  <div class="mouse-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span>QuestionHub</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../ask.html">Ask</a>
+        <a class="nav-link" href="index.html">Topics</a>
+        <a class="nav-link" href="../profile.html" data-profile-link hidden>Profile</a>
+        <a class="nav-link" href="../login.html" data-guest-visible>Login</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"><i data-lucide="Menu"></i></button>
+    </div>
+  </header>
+
+  <main class="page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span> <a href="index.html">Topics</a> <span>›</span> <span>AI &amp; Robots</span>
+    </nav>
+
+    <section class="page-hero">
+      <p class="tag"><span class="tag-dot"></span> Topic · AI &amp; Robots</p>
+      <h1>AI &amp; Robots questions &amp; answers</h1>
+      <p class="hero-sub">How AI models actually work, what they can do, and where they still fail.</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="../ask.html">Ask a AI &amp; Robots question</a>
+        <a class="btn ghost" href="../index.html?category=AI%20%26%20Robots">Browse live AI &amp; Robots feed</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><div><p class="kicker">Overview</p><h2>About AI &amp; Robots</h2></div></div>
+      <div class="topic-content">
+        <p>AI questions get clearer once you separate training from inference: how a model learned, and how it is used. Most confusion comes from mixing up chatbots, image models and agents.</p>
+        <p>Local models are now good enough for private, offline tasks. Cloud models are stronger but cost money and send your data off-device — a real trade-off.</p>
+        <h3>What you will find here</h3>
+        <ul>
+          <li>LLMs vs machine learning vs AI</li>
+          <li>Running local models privately</li>
+          <li>Prompting, RAG and fine-tuning</li>
+          <li>Model evaluation and limits</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><div><p class="kicker">FAQ</p><h2>Common AI &amp; Robots questions</h2></div></div>
+      <div class="faq">
+        <details class="faq-item"><summary>What is the difference between AI and machine learning?</summary><p>AI is the broad goal; machine learning is one set of techniques (learning from data) used to reach it.</p></details>
+        <details class="faq-item"><summary>Can a small local model replace a cloud AI?</summary><p>For summarising, drafting and simple Q&amp;A, often yes. For hard reasoning and long context, cloud models still win.</p></details>
+        <details class="faq-item"><summary>What is RAG?</summary><p>Retrieval-augmented generation: fetch relevant documents first, then let the model answer using them.</p></details>
+        <details class="faq-item"><summary>How do image generators learn?</summary><p>They learn from large image-text pairs to predict and denoise images, not by copying photos.</p></details>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><div><p class="kicker">More topics</p><h2>Explore other channels</h2></div></div>
+      <div class="topic-links">
+        <a href="gaming.html">Gaming</a>
+        <a href="cyber-security.html">Cyber Security</a>
+        <a href="technology.html">Technology</a>
+        <a href="sci-fi.html">Sci-Fi</a>
+        <a href="space.html">Space</a>
+        <a href="science.html">Science</a>
+        <a href="news-current-affairs.html">News &amp; Current Affairs</a>
+        <a href="coding.html">Coding</a>
+        <a href="movies-entertainment.html">Movies &amp; Entertainment</a>
+        <a href="sports.html">Sports</a>
+        <a href="education.html">Education</a>
+        <a href="business.html">Business</a>
+        <a href="memes-fun.html">Memes &amp; Fun</a>
+        <a href="mystery-paranormal.html">Mystery &amp; Paranormal</a>
+        <a href="social-media.html">Social Media</a>
+        <a href="futuretech.html">FutureTech</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="brand-line"><span class="brand-dot"></span>QuestionHub</p>
+    <p>A live community Q&amp;A. Ask anything across 17 channels.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="index.html">Topics</a>
+      <a href="../ask.html">Ask</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../privacy.html">Privacy</a>
+    </nav>
+  </footer>
+
+  <div class="toast-stack" aria-live="polite"></div>
+</body>
+</html>
