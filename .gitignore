@@ -73,3 +73,7 @@ node_modules/
 
 # Firebase deploy
 .firebase/
+
+# Seed script secrets
+scripts/serviceAccountKey.json
+scripts/node_modules/

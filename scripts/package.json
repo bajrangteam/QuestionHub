@@ -1,0 +1,13 @@
+{
+  "name": "questionhub-seed",
+  "private": true,
+  "type": "module",
+  "description": "Seed QuestionHub Firestore with realistic demo activity.",
+  "scripts": {
+    "seed": "node seed.mjs",
+    "seed:wipe": "node seed.mjs --wipe --yes"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.6.0"
+  }
+}
