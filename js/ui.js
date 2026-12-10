@@ -162,8 +162,15 @@ export function initNav() {
   const toggle = $(".nav-toggle");
   const links = $(".nav-links");
   toggle?.addEventListener("click", () => {
+    if (!links) return;
     const isOpen = links.classList.toggle("is-open");
     toggle.setAttribute("aria-expanded", String(isOpen));
+  });
+  document.addEventListener("click", (event) => {
+    if (!links || !links.classList.contains("is-open")) return;
+    if (event.target.closest(".nav-links") || event.target.closest(".nav-toggle")) return;
+    links.classList.remove("is-open");
+    toggle?.setAttribute("aria-expanded", "false");
   });
   $$(".nav-link").forEach((link) => {
     const current = location.pathname.split("/").pop() || "index.html";

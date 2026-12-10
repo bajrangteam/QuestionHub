@@ -30,6 +30,7 @@ import { getUploadErrorMessage, validateImage } from "./image-upload.js";
 import { $, categories, escapeHtml, formatDate, friendlyError, getAvatar, getDisplayName, showSkeleton, toast } from "./ui.js";
 
 const DEFAULT_PAGE_SIZE = 8;
+const savedIds = new Set(); // question ids the current user has bookmarked
 
 function withTimeout(promise, message = "Request timed out. Firebase rules/network check karo.", ms = 15000) {
   let timer;
@@ -63,6 +64,7 @@ export function questionCard(question, id) {
   const tags = tagList.slice(0, 4).map((tag) => `<span>#${escapeHtml(tag)}</span>`).join("");
   const rawDesc = question.description || "";
   const shortDesc = rawDesc.length > 180 ? `${rawDesc.slice(0, 180)}...` : rawDesc;
+  const isSaved = savedIds.has(id);
   return `
     <article class="question-card tilt-card" data-question-id="${id}">
       <a class="question-card-link" href="question.html?id=${id}" aria-label="${escapeHtml(question.title)}"></a>
@@ -84,7 +86,7 @@ export function questionCard(question, id) {
       <div class="card-actions">
         <button class="icon-action" data-like-question="${id}" type="button"><i data-lucide="Heart"></i><span>${question.likeCount || 0}</span></button>
         <span class="icon-action passive"><i data-lucide="MessageCircle"></i><span>${question.replyCount || 0}</span></span>
-        <button class="icon-action" data-bookmark-question="${id}" type="button"><i data-lucide="Bookmark"></i><span>Save</span></button>
+        <button class="icon-action${isSaved ? " is-saved" : ""}" data-bookmark-question="${id}" type="button"><i data-lucide="Bookmark"></i><span>${isSaved ? "Saved" : "Save"}</span></button>
       </div>
     </article>
   `;
@@ -346,7 +348,30 @@ function serializeLike(key, task) {
   return run;
 }
 
+function syncBookmarkButtons() {
+  document.querySelectorAll("[data-bookmark-question]").forEach((btn) => {
+    const id = btn.dataset.bookmarkQuestion;
+    const saved = savedIds.has(id);
+    btn.classList.toggle("is-saved", saved);
+    const label = btn.querySelector("span");
+    if (label) label.textContent = saved ? "Saved" : "Save";
+  });
+}
+
 export function initQuestionActions() {
+  onAuthStateChanged(auth, async (user) => {
+    savedIds.clear();
+    if (user) {
+      try {
+        const snap = await getDoc(doc(db, "users", user.uid));
+        (snap.data()?.bookmarks || []).forEach((id) => savedIds.add(id));
+      } catch (error) {
+        console.warn("Bookmarks unavailable:", error);
+      }
+    }
+    syncBookmarkButtons();
+  });
+
   document.addEventListener("click", async (event) => {
     const likeButton = event.target.closest("[data-like-question]");
     const bookmarkButton = event.target.closest("[data-bookmark-question]");
@@ -378,6 +403,8 @@ export function initQuestionActions() {
           bookmarks: saved ? arrayRemove(id) : arrayUnion(id),
           updatedAt: serverTimestamp(),
         }, { merge: true });
+        if (saved) savedIds.delete(id);
+        else savedIds.add(id);
         bookmarkButton.classList.toggle("is-saved", !saved);
         const label = bookmarkButton.querySelector("span");
         if (label) label.textContent = saved ? "Save" : "Saved";

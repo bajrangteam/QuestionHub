@@ -174,7 +174,7 @@ main { margin: 0; }
   border-radius: var(--r-lg);
   background: linear-gradient(180deg, rgba(18, 34, 29, 0.92), rgba(10, 20, 17, 0.96));
   box-shadow: var(--shadow-lg);
-  overflow: hidden;
+  overflow: visible;
 }
 
 .dashboard--narrow { width: min(680px, 100%); }
