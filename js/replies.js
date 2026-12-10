@@ -149,9 +149,15 @@ export function initReplies(questionId) {
       if (reactButton) {
         const replyId = reactButton.dataset.reactReply;
         const key = reactButton.dataset.reactKey;
-        await updateDoc(doc(db, "questions", questionId, "replies", replyId), {
-          [`reactions.${key}`]: increment(1),
-        });
+        const replyRef = doc(db, "questions", questionId, "replies", replyId);
+        // One reaction per user per emoji: a per-user doc records the reaction,
+        // so clicking again toggles it off instead of counting up forever.
+        const reactionRef = doc(db, "questions", questionId, "replies", replyId, "reactions", `${user.uid}_${key}`);
+        const reactionSnap = await getDoc(reactionRef);
+        const delta = reactionSnap.exists() ? -1 : 1;
+        await updateDoc(replyRef, { [`reactions.${key}`]: increment(delta) });
+        if (reactionSnap.exists()) await deleteDoc(reactionRef);
+        else await setDoc(reactionRef, { userId: user.uid, key, createdAt: serverTimestamp() });
       }
     } catch (error) {
       console.error("Reply action failed:", error);
