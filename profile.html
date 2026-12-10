@@ -3,57 +3,57 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1a15">
+  <meta name="theme-color" content="#070709">
   <meta name="description" content="QuestionHub user profile with saved questions and account controls.">
   <title>Profile | QuestionHub</title>
   <link rel="preconnect" href="https://www.gstatic.com">
-  <link rel="stylesheet" href="css/style.css?v=flip3">
-  <link rel="stylesheet" href="css/animations.css?v=flip3">
-  <link rel="stylesheet" href="css/responsive.css?v=flip3">
+  <link rel="stylesheet" href="css/style.css?v=krim1">
+  <link rel="stylesheet" href="css/animations.css?v=krim1">
+  <link rel="stylesheet" href="css/responsive.css?v=krim1">
   <script src="https://unpkg.com/lucide@1.55.0/dist/umd/lucide.min.js" defer></script>
-  <script type="module" src="js/app.js?v=flip3"></script>
+  <script type="module" src="js/app.js?v=krim1"></script>
 </head>
 <body data-page="profile">
   <canvas id="particle-canvas" aria-hidden="true"></canvas>
   <div class="mouse-glow" aria-hidden="true"></div>
 
-  <main class="app-shell">
-    <section class="dashboard" aria-label="Your profile">
-      <header class="dashboard-header">
-        <div class="dashboard-intro">
-          <p class="dashboard-kicker">Your account</p>
-          <h1 class="dashboard-title">Profile</h1>
-          <p class="dashboard-sub">Your saved questions and session details.</p>
-        </div>
-        <div class="dashboard-actions">
-          <nav class="nav-links" aria-label="Primary navigation">
-            <a class="nav-link" href="index.html">Home</a>
-            <a class="nav-link" href="ask.html">Ask</a>
-            <a class="nav-link" href="profile.html" data-profile-link hidden>Profile</a>
-            <a class="nav-link" href="login.html" data-guest-visible>Login</a>
-          </nav>
-          <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"><i data-lucide="Menu"></i></button>
-        </div>
-      </header>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>QuestionHub</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="ask.html">Ask</a>
+        <a class="nav-link" href="profile.html" data-profile-link hidden>Profile</a>
+        <a class="nav-link" href="login.html" data-guest-visible>Login</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"><i data-lucide="Menu"></i></button>
+    </div>
+  </header>
 
-      <section id="profile-panel" class="profile-panel">
-        <div class="profile-empty">
-          <span class="profile-orb"><i data-lucide="UserRound"></i></span>
-          <p class="dashboard-kicker">Loading profile</p>
-          <h1>Preparing your hub</h1>
-          <p>Checking your QuestionHub session...</p>
-        </div>
-      </section>
+  <main class="page">
+    <section class="page-hero">
+      <p class="tag"><span class="tag-dot"></span> Your account</p>
+      <h1>Profile</h1>
+      <p class="hero-sub">Your saved questions and session details.</p>
+    </section>
 
-      <section class="dashboard-section">
-        <div class="dashboard-section-head">
-          <div>
-            <p class="dashboard-kicker">Vault</p>
-            <h2>Saved questions</h2>
-          </div>
+    <section id="profile-panel" class="profile-panel panel">
+      <div class="profile-empty">
+        <span class="profile-orb"><i data-lucide="UserRound"></i></span>
+        <p class="kicker">Loading profile</p>
+        <h1>Preparing your hub</h1>
+        <p>Checking your QuestionHub session...</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Vault</p>
+          <h2>Saved questions</h2>
         </div>
-        <div id="saved-list"></div>
-      </section>
+      </div>
+      <div id="saved-list"></div>
     </section>
   </main>
 
