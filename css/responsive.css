@@ -3,7 +3,6 @@
 @media (max-width: 980px) {
   .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .discussion-layout { grid-template-columns: 1fr; }
-  .reply-panel { order: 2; }
 }
 
 @media (max-width: 760px) {

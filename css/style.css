@@ -820,9 +820,13 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-body); font-weight: 800; letter
 /* --------------------------------------------------------------------------
    18. Discussion
    -------------------------------------------------------------------------- */
-.discussion-layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: var(--s-5); align-items: start; }
+.discussion-layout { display: grid; grid-template-columns: 1fr; gap: var(--s-6); align-items: start; }
 
 .detail-card, .reply-panel, .reply-card, .profile-panel { position: relative; padding: var(--s-6); }
+
+.reply-panel { width: 100%; }
+.reply-panel .stacked-form textarea { min-height: 120px; }
+.reply-card p { font-size: 1rem; line-height: 1.7; }
 .detail-card { display: grid; gap: var(--s-4); }
 .detail-card h1 { margin: 0; font-size: clamp(1.7rem, 4.2vw, 2.8rem); line-height: 1.12; }
 .question-detail { min-width: 0; }
