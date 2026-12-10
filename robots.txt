@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://bajrangteam.github.io/QuestionHub/sitemap.xml
+Sitemap: https://bajrangteam.github.io/QuestionHub/sitemap-questions.xml

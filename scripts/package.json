@@ -2,10 +2,11 @@
   "name": "questionhub-seed",
   "private": true,
   "type": "module",
-  "description": "Seed QuestionHub Firestore with realistic demo activity.",
+  "description": "Seed QuestionHub Firestore and build static question pages.",
   "scripts": {
     "seed": "node seed.mjs",
-    "seed:wipe": "node seed.mjs --wipe --yes"
+    "seed:wipe": "node seed.mjs --wipe --yes",
+    "build:questions": "node build-question-pages.mjs"
   },
   "dependencies": {
     "firebase-admin": "^12.6.0"

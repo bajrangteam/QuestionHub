@@ -1076,3 +1076,18 @@ body[data-auth-mode="register"] .auth-login { display: none; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; }
 .footer-links a { color: var(--text-2); font-size: 0.88rem; }
 .footer-links a:hover { color: var(--accent-2); }
+
+/* ---- static question pages ---- */
+.q-static { margin-top: 8px; }
+.q-meta { color: var(--muted); font-family: var(--font-mono); font-size: 0.8rem; margin: 8px 0 18px; }
+.q-replies { display: grid; gap: 12px; max-width: 820px; }
+.q-reply { border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); padding: 14px 16px; }
+.q-reply p { margin: 0; color: var(--text-2); line-height: 1.7; }
+.q-reply-meta { color: var(--muted); font-size: 0.8rem; margin-bottom: 6px !important; }
+.q-more { color: var(--muted); margin-top: 12px; }
+.q-more a { color: var(--accent-2); }
+.q-index { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.q-index li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--panel); }
+.q-index a { color: var(--text); }
+.q-index a:hover { color: var(--accent-2); }
+.q-index-cat { color: var(--muted); font-family: var(--font-mono); font-size: 0.72rem; white-space: nowrap; }
