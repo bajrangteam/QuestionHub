@@ -32,6 +32,14 @@ import { $, categories, escapeHtml, formatDate, friendlyError, getAvatar, getDis
 const DEFAULT_PAGE_SIZE = 8;
 const savedIds = new Set(); // question ids the current user has bookmarked
 
+function questionTime(value) {
+  if (!value) return 0;
+  if (typeof value.toDate === "function") return value.toDate().getTime();
+  if (typeof value.seconds === "number") return value.seconds * 1000;
+  const t = new Date(value).getTime();
+  return Number.isFinite(t) ? t : 0;
+}
+
 function withTimeout(promise, message = "Request timed out. Firebase rules/network check karo.", ms = 15000) {
   let timer;
   const timeout = new Promise((_, reject) => {
@@ -274,10 +282,37 @@ export function listenCategoryQuestions(container, pagination, category, pageLim
 
   // Fetch one page server-side (limit + startAfter), caching pages so we can
   // walk forward/backward without downloading the whole category.
+  let fallbackDocs = null; // used when the composite index is missing
+
+  function sliceFallback(page) {
+    const start = (page - 1) * pageLimit;
+    hasMoreByPage.set(page, fallbackDocs.length > page * pageLimit);
+    return fallbackDocs.slice(start, start + pageLimit);
+  }
+
+  async function loadFallback() {
+    // No orderBy -> only the automatic single-field index is needed, so this
+    // works even before firestore.indexes.json is deployed.
+    const snapshot = await getDocs(query(collection(db, "questions"), where("category", "==", category)));
+    fallbackDocs = snapshot.docs
+      .map((docSnap) => ({ id: docSnap.id, data: docSnap.data() }))
+      .sort((a, b) => questionTime(b.data.createdAt) - questionTime(a.data.createdAt));
+  }
+
   async function fetchPage(page) {
     if (pageCache.has(page)) return pageCache.get(page);
+    if (fallbackDocs) {
+      const items = sliceFallback(page);
+      pageCache.set(page, items);
+      return items;
+    }
     if (page > 1) {
       await fetchPage(page - 1);
+      if (fallbackDocs) {
+        const items = sliceFallback(page);
+        pageCache.set(page, items);
+        return items;
+      }
       if (!lastDocByPage.get(page - 1)) {
         pageCache.set(page, []);
         hasMoreByPage.set(page, false);
@@ -287,7 +322,19 @@ export function listenCategoryQuestions(container, pagination, category, pageLim
     const constraints = [where("category", "==", category), orderBy("createdAt", "desc"), limit(pageLimit + 1)];
     const cursor = page > 1 ? lastDocByPage.get(page - 1) : null;
     if (cursor) constraints.push(startAfter(cursor));
-    const snapshot = await getDocs(query(collection(db, "questions"), ...constraints));
+    let snapshot;
+    try {
+      snapshot = await getDocs(query(collection(db, "questions"), ...constraints));
+    } catch (error) {
+      if (error && error.code === "failed-precondition") {
+        console.warn("Category index missing; using client-side sort fallback. Deploy firestore.indexes.json for server-side pagination.", error);
+        await loadFallback();
+        const items = sliceFallback(page);
+        pageCache.set(page, items);
+        return items;
+      }
+      throw error;
+    }
     const docs = snapshot.docs;
     const pageDocs = docs.slice(0, pageLimit);
     lastDocByPage.set(page, pageDocs[pageDocs.length - 1] || null);
