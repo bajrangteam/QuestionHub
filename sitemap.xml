@@ -130,4 +130,29 @@
     <lastmod>2026-12-10T17:30:00+05:30</lastmod>
     <priority>0.2</priority>
   </url>
+  <url>
+    <loc>https://bajrangteam.github.io/QuestionHub/blog/index.html</loc>
+    <lastmod>2026-12-16T19:00:00+05:30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bajrangteam.github.io/QuestionHub/blog/fix-controller-drift.html</loc>
+    <lastmod>2026-12-16T19:00:00+05:30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bajrangteam.github.io/QuestionHub/blog/ssd-vs-nvme.html</loc>
+    <lastmod>2026-12-16T19:00:00+05:30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bajrangteam.github.io/QuestionHub/blog/spot-phishing-email.html</loc>
+    <lastmod>2026-12-16T19:00:00+05:30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bajrangteam.github.io/QuestionHub/blog/active-recall-vs-rereading.html</loc>
+    <lastmod>2026-12-16T19:00:00+05:30</lastmod>
+    <priority>0.7</priority>
+  </url>
 </urlset>

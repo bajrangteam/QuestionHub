@@ -60,7 +60,7 @@ function head({ title, desc, canonical, prefix, jsonLd = [] }) {
   <link rel="icon" type="image/png" sizes="96x96" href="${prefix}favicon-96.png">
   <link rel="apple-touch-icon" href="${prefix}apple-touch-icon.png">
   <link rel="canonical" href="${canonical}">
-  <meta name="robots" content="index,follow">
+  <meta name="robots" content="noindex,follow">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="QuestionHub">
   <meta property="og:title" content="${esc(title)}">
@@ -97,6 +97,7 @@ const footer = (prefix) => `  <footer class="site-footer">
     <nav class="footer-links" aria-label="Footer">
       <a href="${prefix}index.html">Home</a>
       <a href="${prefix}topics/index.html">Topics</a>
+      <a href="${prefix}blog/index.html">Blog</a>
       <a href="${prefix}q/index.html">All questions</a>
       <a href="${prefix}ask.html">Ask</a>
       <a href="${prefix}about.html">About</a>
