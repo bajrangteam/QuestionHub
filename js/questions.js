@@ -271,7 +271,7 @@ export function listenQuestionList(container, options = {}) {
 }
 
 export function listenCategoryQuestions(container, pagination, category, pageLimit = 15) {
-  if (!container || !category) return () => {};
+  if (!container) return () => {};
   let currentPage = Math.floor(Number(new URLSearchParams(location.search).get("page")) || 1);
   if (!Number.isFinite(currentPage) || currentPage < 1) currentPage = 1;
   const pageCache = new Map();      // page -> [{ id, data }]
@@ -293,7 +293,11 @@ export function listenCategoryQuestions(container, pagination, category, pageLim
   async function loadFallback() {
     // No orderBy -> only the automatic single-field index is needed, so this
     // works even before firestore.indexes.json is deployed.
-    const snapshot = await getDocs(query(collection(db, "questions"), where("category", "==", category)));
+    const snapshot = await getDocs(
+      category
+        ? query(collection(db, "questions"), where("category", "==", category))
+        : query(collection(db, "questions"))
+    );
     fallbackDocs = snapshot.docs
       .map((docSnap) => ({ id: docSnap.id, data: docSnap.data() }))
       .sort((a, b) => questionTime(b.data.createdAt) - questionTime(a.data.createdAt));
@@ -319,7 +323,8 @@ export function listenCategoryQuestions(container, pagination, category, pageLim
         return [];
       }
     }
-    const constraints = [where("category", "==", category), orderBy("createdAt", "desc"), limit(pageLimit + 1)];
+    const constraints = [orderBy("createdAt", "desc"), limit(pageLimit + 1)];
+    if (category) constraints.unshift(where("category", "==", category));
     const cursor = page > 1 ? lastDocByPage.get(page - 1) : null;
     if (cursor) constraints.push(startAfter(cursor));
     let snapshot;
@@ -361,7 +366,7 @@ export function listenCategoryQuestions(container, pagination, category, pageLim
       if (window.lucide) window.lucide.createIcons();
     } catch (error) {
       console.error("Category feed failed:", error);
-      container.innerHTML = `<p class="empty-state">${escapeHtml(friendlyError(error, "Could not load this category right now."))}</p>`;
+      container.innerHTML = `<p class="empty-state">${escapeHtml(friendlyError(error, category ? "Could not load this category right now." : "Could not load discussions right now."))}</p>`;
       if (pagination) pagination.innerHTML = "";
     }
   }

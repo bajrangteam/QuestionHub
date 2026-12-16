@@ -24,7 +24,7 @@ if (page === "home") {
     listenCategoryQuestions($("#latest-list"), $("#latest-pagination"), category, 15);
   } else {
     listenQuestionList($("#trending-list"), { orderField: "likeCount", limit: 5, skeletonCount: 3 });
-    listenQuestionList($("#latest-list"), { limit: 5, skeletonCount: 4 });
+    listenCategoryQuestions($("#latest-list"), $("#latest-pagination"), null, 15);
   }
   listenSearch($("#global-search"), $("#search-results"));
   const tagWrap = $("#trending-tags");
