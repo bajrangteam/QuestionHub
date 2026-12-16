@@ -31,7 +31,7 @@ service cloud.firestore {
         && request.resource.data.title.size() <= 140
         && request.resource.data.description is string
         && request.resource.data.description.size() > 0
-        && request.resource.data.description.size() <= 20000
+        && request.resource.data.description.size() <= 100000
         && request.resource.data.category is string
         && request.resource.data.tags is list
         && request.resource.data.tags.size() <= 8
