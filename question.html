@@ -30,13 +30,15 @@
   <!-- Google Search Console: paste your verification <meta name="google-site-verification" ...> tag here -->
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"QuestionHub","url":"https://bajrangteam.github.io/QuestionHub/","description":"Read and reply to a QuestionHub discussion in real time."}</script>
   <link rel="preconnect" href="https://www.gstatic.com">
-  <link rel="stylesheet" href="css/style.css?v=krim7">
-  <link rel="stylesheet" href="css/animations.css?v=krim7">
-  <link rel="stylesheet" href="css/responsive.css?v=krim7">
+  <link rel="stylesheet" href="css/style.css?v=krim8">
+  <link rel="stylesheet" href="css/animations.css?v=krim8">
+  <link rel="stylesheet" href="css/responsive.css?v=krim8">
   <script src="https://unpkg.com/lucide@1.55.0/dist/umd/lucide.min.js" defer></script>
-  <script src="https://unpkg.com/marked@12.0.2/marked.min.js" defer></script>
-  <script src="https://unpkg.com/dompurify@3.0.8/dist/purify.min.js" defer></script>
-  <script type="module" src="js/app.js?v=krim7"></script>
+  <script src="js/vendor/marked.min.js" defer></script>
+  <script src="js/vendor/purify.min.js" defer></script>
+  <script src="js/vendor/turndown.js" defer></script>
+  <script src="js/vendor/turndown-plugin-gfm.js" defer></script>
+  <script type="module" src="js/app.js?v=krim8"></script>
 </head>
 <body data-page="question">
   <canvas id="particle-canvas" aria-hidden="true"></canvas>
@@ -76,7 +78,7 @@
       <aside class="reply-panel panel">
         <h2>Replies</h2>
         <form id="reply-form" class="stacked-form">
-          <label>Your reply<textarea name="body" rows="5" required placeholder="Add a useful answer, source, example, or question."></textarea></label>
+          <label>Your reply<textarea name="body" rows="5" data-markdown-input required placeholder="Add a useful answer, source, example, or question."></textarea></label>
           <label class="file-drop small"><i data-lucide="ImagePlus"></i><span>Attach image</span><input name="image" type="file" accept="image/*"></label>
           <button class="btn primary" type="submit">Post reply</button>
         </form>

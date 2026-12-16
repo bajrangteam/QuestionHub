@@ -72,8 +72,8 @@ function head({ title, desc, canonical, prefix, jsonLd = [] }) {
   <link rel="stylesheet" href="${prefix}css/animations.css?v=${VER}">
   <link rel="stylesheet" href="${prefix}css/responsive.css?v=${VER}">
   <script src="https://unpkg.com/lucide@1.55.0/dist/umd/lucide.min.js" defer></script>
-  <script src="https://unpkg.com/marked@12.0.2/marked.min.js" defer></script>
-  <script src="https://unpkg.com/dompurify@3.0.8/dist/purify.min.js" defer></script>
+  <script src="${prefix}js/vendor/marked.min.js" defer></script>
+  <script src="${prefix}js/vendor/purify.min.js" defer></script>
   <script type="module" src="${prefix}js/app.js?v=${VER}"></script>
 ${ld}
 </head>`;

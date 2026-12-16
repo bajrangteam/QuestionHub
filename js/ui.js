@@ -224,6 +224,7 @@ export function initPageChrome() {
   initParticles();
   initNav();
   initTyping();
+  initMarkdownPaste();
   document.body.classList.add("page-ready");
 }
 
@@ -267,4 +268,44 @@ export function stripMarkdown(text) {
     .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+// Convert rich-text pastes (Word, Google Docs, web pages) into Markdown so the
+// formatting survives in a plain textarea. Requires Turndown (vendored).
+export function initMarkdownPaste() {
+  document.querySelectorAll("textarea[data-markdown-input]").forEach((area) => {
+    if (area.dataset.pasteBound) return;
+    area.dataset.pasteBound = "1";
+    area.addEventListener("paste", (event) => {
+      const cd = event.clipboardData;
+      if (!cd || !window.TurndownService) return;
+      const html = cd.getData("text/html");
+      if (!html) return;
+      let md = "";
+      try {
+        const td = new window.TurndownService({
+          headingStyle: "atx", hr: "---", bulletListMarker: "-",
+          codeBlockStyle: "fenced", emDelimiter: "*", strongDelimiter: "**", linkStyle: "inlined",
+        });
+        if (window.turndownPluginGfm) td.use(window.turndownPluginGfm.gfm);
+        td.addRule("dropDataImages", {
+          filter: (node) => node.nodeName === "IMG" && String(node.getAttribute("src") || "").startsWith("data:"),
+          replacement: () => "",
+        });
+        md = td.turndown(html).trim();
+      } catch (e) {
+        console.warn("Paste conversion failed", e);
+        return;
+      }
+      if (!md) return;
+      event.preventDefault();
+      const start = area.selectionStart ?? area.value.length;
+      const end = area.selectionEnd ?? area.value.length;
+      area.value = area.value.slice(0, start) + md + area.value.slice(end);
+      const pos = start + md.length;
+      area.selectionStart = area.selectionEnd = pos;
+      area.dispatchEvent(new Event("input", { bubbles: true }));
+      toast("Formatting converted to Markdown.", "success");
+    });
+  });
 }
