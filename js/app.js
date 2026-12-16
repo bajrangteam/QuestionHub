@@ -2,7 +2,7 @@ import { auth, db, onAuthStateChanged, doc, getDoc } from "./firebase.js";
 import { initAuthControls } from "./auth.js";
 import { initAskPage, initQuestionActions, listenQuestionList, listenCategoryQuestions, listenSearch, getQuestion } from "./questions.js";
 import { initReplies } from "./replies.js";
-import { $, categories, escapeHtml, formatDate, initPageChrome, renderCategoryCards } from "./ui.js";
+import { $, categories, escapeHtml, formatDate, initPageChrome, renderCategoryCards, renderMarkdown } from "./ui.js";
 
 initPageChrome();
 initAuthControls();
@@ -59,7 +59,7 @@ if (page === "question") {
             </div>
           </div>
           <h1>${escapeHtml(question.title)}</h1>
-          <p>${escapeHtml(question.description)}</p>
+          <div class="prose">${renderMarkdown(question.description)}</div>
           ${question.imageUrl ? `<img class="detail-image" src="${escapeHtml(question.imageUrl)}" alt="Question attachment">` : ""}
           <div class="tag-row">${(question.tags || []).map((tag) => `<span>#${escapeHtml(tag)}</span>`).join("")}</div>
           <div class="card-actions">

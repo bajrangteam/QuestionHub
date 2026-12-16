@@ -23,6 +23,8 @@
   <link rel="stylesheet" href="../css/animations.css?v=krim4">
   <link rel="stylesheet" href="../css/responsive.css?v=krim4">
   <script src="https://unpkg.com/lucide@1.55.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://unpkg.com/marked@12.0.2/marked.min.js" defer></script>
+  <script src="https://unpkg.com/dompurify@3.0.8/dist/purify.min.js" defer></script>
   <script type="module" src="../js/app.js?v=krim4"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"DiscussionForumPosting","headline":"Struggling with injury recovery — advice?","text":"I keep getting stuck on injury recovery. Any tips?","datePublished":"2026-11-12T11:02:11.072Z","dateModified":"2026-11-12T11:02:11.072Z","author":{"@type":"Person","name":"Kabir Singh"},"interactionStatistic":[{"@type":"InteractionCounter","interactionType":"https://schema.org/LikeAction","userInteractionCount":4},{"@type":"InteractionCounter","interactionType":"https://schema.org/CommentAction","userInteractionCount":4}],"comment":[{"@type":"Comment","text":"Defaults are fine for most people, honestly.","author":{"@type":"Person","name":"Meera Iyer"},"dateCreated":"2026-11-12T11:28:11.072Z"},{"@type":"Comment","text":"Defaults are fine for most people, honestly.","author":{"@type":"Person","name":"Kabir Singh"},"dateCreated":"2026-11-12T12:56:11.072Z"},{"@type":"Comment","text":"Give it a bit of time before judging the result.","author":{"@type":"Person","name":"Aarav Sharma"},"dateCreated":"2026-11-12T13:11:11.072Z"},{"@type":"Comment","text":"There's a trade-off between speed and quality here.","author":{"@type":"Person","name":"Vikram Joshi"},"dateCreated":"2026-11-12T13:51:11.072Z"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bajrangteam.github.io/QuestionHub/"},{"@type":"ListItem","position":2,"name":"Topics","item":"https://bajrangteam.github.io/QuestionHub/topics/index.html"},{"@type":"ListItem","position":3,"name":"Sports","item":"https://bajrangteam.github.io/QuestionHub/topics/sports.html"},{"@type":"ListItem","position":4,"name":"Struggling with injury recovery — advice?","item":"https://bajrangteam.github.io/QuestionHub/q/struggling-with-injury-recovery-advice-GoGZXZIOkXrXD3ZvgTfc.html"}]}</script>
@@ -38,7 +40,6 @@
         <a class="nav-link" href="../index.html">Home</a>
         <a class="nav-link" href="../ask.html">Ask</a>
         <a class="nav-link" href="../topics/index.html">Topics</a>
-        <a class="nav-link" href="../blog/index.html">Blog</a>
         <a class="nav-link" href="../profile.html" data-profile-link hidden>Profile</a>
         <a class="nav-link" href="../login.html" data-guest-visible>Login</a>
       </nav>
@@ -58,9 +59,7 @@
       <p class="tag"><span class="tag-dot"></span> Sports</p>
       <h1>Struggling with injury recovery — advice?</h1>
       <p class="q-meta">Asked by <strong>Kabir Singh</strong> · 12 Nov 2026 · 4 likes · 4 replies</p>
-      <div class="topic-content">
-        <p>I keep getting stuck on injury recovery. Any tips?</p>
-      </div>
+      <div class="prose" data-markdown>I keep getting stuck on injury recovery. Any tips?</div>
       
       <div class="tag-row"><span>#injury</span><span>#sports</span></div>
       <div class="hero-cta">
@@ -74,19 +73,19 @@
       <div class="q-replies">
         <article class="q-reply">
           <p class="q-reply-meta"><strong>Meera Iyer</strong> · 12 Nov 2026</p>
-          <p>Defaults are fine for most people, honestly.</p>
+          <div class="prose" data-markdown>Defaults are fine for most people, honestly.</div>
         </article>
         <article class="q-reply">
           <p class="q-reply-meta"><strong>Kabir Singh</strong> · 12 Nov 2026</p>
-          <p>Defaults are fine for most people, honestly.</p>
+          <div class="prose" data-markdown>Defaults are fine for most people, honestly.</div>
         </article>
         <article class="q-reply">
           <p class="q-reply-meta"><strong>Aarav Sharma</strong> · 12 Nov 2026</p>
-          <p>Give it a bit of time before judging the result.</p>
+          <div class="prose" data-markdown>Give it a bit of time before judging the result.</div>
         </article>
         <article class="q-reply">
           <p class="q-reply-meta"><strong>Vikram Joshi</strong> · 12 Nov 2026</p>
-          <p>There&#039;s a trade-off between speed and quality here.</p>
+          <div class="prose" data-markdown>There&#039;s a trade-off between speed and quality here.</div>
         </article>
       </div>
       
@@ -108,9 +107,9 @@
     <nav class="footer-links" aria-label="Footer">
       <a href="../index.html">Home</a>
       <a href="../topics/index.html">Topics</a>
+      <a href="../blog/index.html">Blog</a>
       <a href="../q/index.html">All questions</a>
       <a href="../ask.html">Ask</a>
-      <a href="../blog/index.html">Blog</a>
       <a href="../about.html">About</a>
       <a href="../contact.html">Contact</a>
       <a href="../privacy.html">Privacy</a>
@@ -118,5 +117,12 @@
   </footer>
 
   <div class="toast-stack" aria-live="polite"></div>
+  <script>
+  window.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("[data-markdown]").forEach(function (el) {
+      if (window.marked && window.DOMPurify) el.innerHTML = window.DOMPurify.sanitize(window.marked.parse(el.textContent));
+    });
+  });
+  </script>
 </body>
 </html>

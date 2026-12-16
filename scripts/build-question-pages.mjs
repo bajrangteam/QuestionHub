@@ -10,7 +10,7 @@ import admin from "firebase-admin";
 
 const ROOT = process.env.OUT_ROOT ? path.resolve(process.env.OUT_ROOT) : path.resolve(process.cwd(), "..");
 const BASE = "https://bajrangteam.github.io/QuestionHub";
-const VER = "krim4";
+const VER = "krim7";
 
 function loadCredential() {
   if (process.env.FIREBASE_SERVICE_ACCOUNT) {
@@ -72,6 +72,8 @@ function head({ title, desc, canonical, prefix, jsonLd = [] }) {
   <link rel="stylesheet" href="${prefix}css/animations.css?v=${VER}">
   <link rel="stylesheet" href="${prefix}css/responsive.css?v=${VER}">
   <script src="https://unpkg.com/lucide@1.55.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://unpkg.com/marked@12.0.2/marked.min.js" defer></script>
+  <script src="https://unpkg.com/dompurify@3.0.8/dist/purify.min.js" defer></script>
   <script type="module" src="${prefix}js/app.js?v=${VER}"></script>
 ${ld}
 </head>`;
@@ -178,7 +180,7 @@ async function main() {
 
     const replyHtml = shown.map((r) => `        <article class="q-reply">
           <p class="q-reply-meta"><strong>${esc(r.authorName || "User")}</strong> · ${esc(fmt(toDate(r.createdAt)))}</p>
-          <p>${esc(r.body || "")}</p>
+          <div class="prose" data-markdown>${esc(r.body || "")}</div>
         </article>`).join("\n") || `        <p class="empty-state">No replies yet. <a href="../question.html?id=${esc(q.id)}">Be the first to reply</a>.</p>`;
 
     const tags = (Array.isArray(q.tags) ? q.tags : []).map((t) => `<span>#${esc(t)}</span>`).join("");
@@ -206,9 +208,7 @@ ${nav("../")}
       <p class="tag"><span class="tag-dot"></span> ${esc(cat)}</p>
       <h1>${esc(q.title || "Question")}</h1>
       <p class="q-meta">Asked by <strong>${esc(q.authorName || "User")}</strong>${created ? " · " + esc(fmt(created)) : ""} · ${q.likeCount || 0} likes · ${q.replyCount || replies.length} replies</p>
-      <div class="topic-content">
-        <p>${esc(q.description || "")}</p>
-      </div>
+      <div class="prose" data-markdown>${esc(q.description || "")}</div>
       ${q.imageUrl ? `<img class="detail-image" src="${esc(q.imageUrl)}" alt="Question attachment" loading="lazy">` : ""}
       ${tags ? `<div class="tag-row">${tags}</div>` : ""}
       <div class="hero-cta">
@@ -238,6 +238,13 @@ ${replyHtml}
 ${footer("../")}
 
   <div class="toast-stack" aria-live="polite"></div>
+  <script>
+  window.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("[data-markdown]").forEach(function (el) {
+      if (window.marked && window.DOMPurify) el.innerHTML = window.DOMPurify.sanitize(window.marked.parse(el.textContent));
+    });
+  });
+  </script>
 </body>
 </html>
 `;
@@ -283,6 +290,13 @@ ${list}
 ${footer("../")}
 
   <div class="toast-stack" aria-live="polite"></div>
+  <script>
+  window.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("[data-markdown]").forEach(function (el) {
+      if (window.marked && window.DOMPurify) el.innerHTML = window.DOMPurify.sanitize(window.marked.parse(el.textContent));
+    });
+  });
+  </script>
 </body>
 </html>
 `;

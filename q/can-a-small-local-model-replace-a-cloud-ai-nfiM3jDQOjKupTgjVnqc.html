@@ -23,6 +23,8 @@
   <link rel="stylesheet" href="../css/animations.css?v=krim4">
   <link rel="stylesheet" href="../css/responsive.css?v=krim4">
   <script src="https://unpkg.com/lucide@1.55.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://unpkg.com/marked@12.0.2/marked.min.js" defer></script>
+  <script src="https://unpkg.com/dompurify@3.0.8/dist/purify.min.js" defer></script>
   <script type="module" src="../js/app.js?v=krim4"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"DiscussionForumPosting","headline":"Can a small local model replace a cloud AI?","text":"Privacy matters to me. What can I realistically run on a laptop?","datePublished":"2026-12-08T21:19:23.607Z","dateModified":"2026-12-08T21:19:23.607Z","author":{"@type":"Person","name":"Rohan Verma"},"interactionStatistic":[{"@type":"InteractionCounter","interactionType":"https://schema.org/LikeAction","userInteractionCount":7},{"@type":"InteractionCounter","interactionType":"https://schema.org/CommentAction","userInteractionCount":3}],"comment":[{"@type":"Comment","text":"Short answer: it depends on your setup. There's a trade-off here between speed and simplicity.","author":{"@type":"Person","name":"Aditya Rao"},"dateCreated":"2026-12-08T22:25:23.607Z"},{"@type":"Comment","text":"Not an expert, but this is what I found. Start with the cheapest change and measure the difference.","author":{"@type":"Person","name":"Ananya Das"},"dateCreated":"2026-12-08T22:40:23.607Z"},{"@type":"Comment","text":"This is a great question — here's what worked for me: The default settings are fine for most people, honestly.","author":{"@type":"Person","name":"Kabir Singh"},"dateCreated":"2026-12-09T00:38:23.607Z"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bajrangteam.github.io/QuestionHub/"},{"@type":"ListItem","position":2,"name":"Topics","item":"https://bajrangteam.github.io/QuestionHub/topics/index.html"},{"@type":"ListItem","position":3,"name":"AI & Robots","item":"https://bajrangteam.github.io/QuestionHub/topics/ai-robots.html"},{"@type":"ListItem","position":4,"name":"Can a small local model replace a cloud AI?","item":"https://bajrangteam.github.io/QuestionHub/q/can-a-small-local-model-replace-a-cloud-ai-nfiM3jDQOjKupTgjVnqc.html"}]}</script>
@@ -38,7 +40,6 @@
         <a class="nav-link" href="../index.html">Home</a>
         <a class="nav-link" href="../ask.html">Ask</a>
         <a class="nav-link" href="../topics/index.html">Topics</a>
-        <a class="nav-link" href="../blog/index.html">Blog</a>
         <a class="nav-link" href="../profile.html" data-profile-link hidden>Profile</a>
         <a class="nav-link" href="../login.html" data-guest-visible>Login</a>
       </nav>
@@ -58,9 +59,7 @@
       <p class="tag"><span class="tag-dot"></span> AI &amp; Robots</p>
       <h1>Can a small local model replace a cloud AI?</h1>
       <p class="q-meta">Asked by <strong>Rohan Verma</strong> · 8 Dec 2026 · 7 likes · 3 replies</p>
-      <div class="topic-content">
-        <p>Privacy matters to me. What can I realistically run on a laptop?</p>
-      </div>
+      <div class="prose" data-markdown>Privacy matters to me. What can I realistically run on a laptop?</div>
       
       <div class="tag-row"><span>#ai</span><span>#help</span></div>
       <div class="hero-cta">
@@ -74,15 +73,15 @@
       <div class="q-replies">
         <article class="q-reply">
           <p class="q-reply-meta"><strong>Aditya Rao</strong> · 8 Dec 2026</p>
-          <p>Short answer: it depends on your setup. There&#039;s a trade-off here between speed and simplicity.</p>
+          <div class="prose" data-markdown>Short answer: it depends on your setup. There&#039;s a trade-off here between speed and simplicity.</div>
         </article>
         <article class="q-reply">
           <p class="q-reply-meta"><strong>Ananya Das</strong> · 8 Dec 2026</p>
-          <p>Not an expert, but this is what I found. Start with the cheapest change and measure the difference.</p>
+          <div class="prose" data-markdown>Not an expert, but this is what I found. Start with the cheapest change and measure the difference.</div>
         </article>
         <article class="q-reply">
           <p class="q-reply-meta"><strong>Kabir Singh</strong> · 9 Dec 2026</p>
-          <p>This is a great question — here&#039;s what worked for me: The default settings are fine for most people, honestly.</p>
+          <div class="prose" data-markdown>This is a great question — here&#039;s what worked for me: The default settings are fine for most people, honestly.</div>
         </article>
       </div>
       
@@ -104,9 +103,9 @@
     <nav class="footer-links" aria-label="Footer">
       <a href="../index.html">Home</a>
       <a href="../topics/index.html">Topics</a>
+      <a href="../blog/index.html">Blog</a>
       <a href="../q/index.html">All questions</a>
       <a href="../ask.html">Ask</a>
-      <a href="../blog/index.html">Blog</a>
       <a href="../about.html">About</a>
       <a href="../contact.html">Contact</a>
       <a href="../privacy.html">Privacy</a>
@@ -114,5 +113,12 @@
   </footer>
 
   <div class="toast-stack" aria-live="polite"></div>
+  <script>
+  window.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("[data-markdown]").forEach(function (el) {
+      if (window.marked && window.DOMPurify) el.innerHTML = window.DOMPurify.sanitize(window.marked.parse(el.textContent));
+    });
+  });
+  </script>
 </body>
 </html>

@@ -20,7 +20,7 @@ import {
 } from "./firebase.js";
 import { requireUser } from "./auth.js";
 import { getUploadErrorMessage, validateImage } from "./image-upload.js";
-import { $, escapeHtml, formatDate, friendlyError, getAvatar, getDisplayName, toast } from "./ui.js";
+import { $, escapeHtml, formatDate, friendlyError, getAvatar, getDisplayName, toast, renderMarkdown } from "./ui.js";
 
 // Emoji reactions are stored under stable ASCII keys rather than the emoji
 // itself, so Firestore field paths never contain non-ASCII characters.
@@ -51,7 +51,7 @@ function replyMarkup(reply, id) {
           <span>${formatDate(reply.createdAt)}</span>
         </div>
       </div>
-      <p>${escapeHtml(reply.body)}</p>
+      <div class="prose">${renderMarkdown(reply.body)}</div>
       ${reply.imageUrl ? `<img class="reply-image" src="${escapeHtml(reply.imageUrl)}" alt="Reply attachment">` : ""}
       <div class="card-actions">
         <button class="icon-action" data-like-reply="${id}" type="button"><i data-lucide="Heart"></i><span>${reply.likeCount || 0}</span></button>

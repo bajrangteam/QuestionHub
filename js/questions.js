@@ -27,7 +27,7 @@ import {
 } from "./firebase.js";
 import { requireUser } from "./auth.js";
 import { getUploadErrorMessage, validateImage } from "./image-upload.js";
-import { $, categories, escapeHtml, formatDate, friendlyError, getAvatar, getDisplayName, showSkeleton, toast } from "./ui.js";
+import { $, categories, escapeHtml, formatDate, friendlyError, getAvatar, getDisplayName, showSkeleton, toast, stripMarkdown } from "./ui.js";
 
 const DEFAULT_PAGE_SIZE = 8;
 const savedIds = new Set(); // question ids the current user has bookmarked
@@ -70,7 +70,7 @@ function setFirebaseStatus(type, message) {
 export function questionCard(question, id) {
   const tagList = Array.isArray(question.tags) ? question.tags : [];
   const tags = tagList.slice(0, 4).map((tag) => `<span>#${escapeHtml(tag)}</span>`).join("");
-  const rawDesc = question.description || "";
+  const rawDesc = stripMarkdown(question.description || "");
   const shortDesc = rawDesc.length > 180 ? `${rawDesc.slice(0, 180)}...` : rawDesc;
   const isSaved = savedIds.has(id);
   return `

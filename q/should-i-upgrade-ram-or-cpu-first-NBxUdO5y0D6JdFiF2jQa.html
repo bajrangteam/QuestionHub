@@ -23,6 +23,8 @@
   <link rel="stylesheet" href="../css/animations.css?v=krim4">
   <link rel="stylesheet" href="../css/responsive.css?v=krim4">
   <script src="https://unpkg.com/lucide@1.55.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://unpkg.com/marked@12.0.2/marked.min.js" defer></script>
+  <script src="https://unpkg.com/dompurify@3.0.8/dist/purify.min.js" defer></script>
   <script type="module" src="../js/app.js?v=krim4"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"DiscussionForumPosting","headline":"Should I upgrade RAM or CPU first?","text":"Laptop feels slow with many tabs open. What gives the biggest gain?","datePublished":"2026-11-22T05:00:23.607Z","dateModified":"2026-11-22T05:00:23.607Z","author":{"@type":"Person","name":"Rahul Menon"},"interactionStatistic":[{"@type":"InteractionCounter","interactionType":"https://schema.org/LikeAction","userInteractionCount":8},{"@type":"InteractionCounter","interactionType":"https://schema.org/CommentAction","userInteractionCount":3}],"comment":[{"@type":"Comment","text":"I ran into the same thing last week. I'd recommend a small test before doing it at scale.","author":{"@type":"Person","name":"Ananya Das"},"dateCreated":"2026-11-22T06:40:23.607Z"},{"@type":"Comment","text":"You're right to ask; a lot of guides get this wrong. This worked for me: do it in steps, not all at once.","author":{"@type":"Person","name":"Priya Nair"},"dateCreated":"2026-11-22T07:18:23.607Z"},{"@type":"Comment","text":"Following — I want to know this too. There's a trade-off here between speed and simplicity.","author":{"@type":"Person","name":"Tara Khan"},"dateCreated":"2026-11-22T08:15:23.607Z"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bajrangteam.github.io/QuestionHub/"},{"@type":"ListItem","position":2,"name":"Topics","item":"https://bajrangteam.github.io/QuestionHub/topics/index.html"},{"@type":"ListItem","position":3,"name":"Technology","item":"https://bajrangteam.github.io/QuestionHub/topics/technology.html"},{"@type":"ListItem","position":4,"name":"Should I upgrade RAM or CPU first?","item":"https://bajrangteam.github.io/QuestionHub/q/should-i-upgrade-ram-or-cpu-first-NBxUdO5y0D6JdFiF2jQa.html"}]}</script>
@@ -38,7 +40,6 @@
         <a class="nav-link" href="../index.html">Home</a>
         <a class="nav-link" href="../ask.html">Ask</a>
         <a class="nav-link" href="../topics/index.html">Topics</a>
-        <a class="nav-link" href="../blog/index.html">Blog</a>
         <a class="nav-link" href="../profile.html" data-profile-link hidden>Profile</a>
         <a class="nav-link" href="../login.html" data-guest-visible>Login</a>
       </nav>
@@ -58,9 +59,7 @@
       <p class="tag"><span class="tag-dot"></span> Technology</p>
       <h1>Should I upgrade RAM or CPU first?</h1>
       <p class="q-meta">Asked by <strong>Rahul Menon</strong> · 22 Nov 2026 · 8 likes · 3 replies</p>
-      <div class="topic-content">
-        <p>Laptop feels slow with many tabs open. What gives the biggest gain?</p>
-      </div>
+      <div class="prose" data-markdown>Laptop feels slow with many tabs open. What gives the biggest gain?</div>
       
       <div class="tag-row"><span>#technology</span><span>#question</span></div>
       <div class="hero-cta">
@@ -74,15 +73,15 @@
       <div class="q-replies">
         <article class="q-reply">
           <p class="q-reply-meta"><strong>Ananya Das</strong> · 22 Nov 2026</p>
-          <p>I ran into the same thing last week. I&#039;d recommend a small test before doing it at scale.</p>
+          <div class="prose" data-markdown>I ran into the same thing last week. I&#039;d recommend a small test before doing it at scale.</div>
         </article>
         <article class="q-reply">
           <p class="q-reply-meta"><strong>Priya Nair</strong> · 22 Nov 2026</p>
-          <p>You&#039;re right to ask; a lot of guides get this wrong. This worked for me: do it in steps, not all at once.</p>
+          <div class="prose" data-markdown>You&#039;re right to ask; a lot of guides get this wrong. This worked for me: do it in steps, not all at once.</div>
         </article>
         <article class="q-reply">
           <p class="q-reply-meta"><strong>Tara Khan</strong> · 22 Nov 2026</p>
-          <p>Following — I want to know this too. There&#039;s a trade-off here between speed and simplicity.</p>
+          <div class="prose" data-markdown>Following — I want to know this too. There&#039;s a trade-off here between speed and simplicity.</div>
         </article>
       </div>
       
@@ -104,9 +103,9 @@
     <nav class="footer-links" aria-label="Footer">
       <a href="../index.html">Home</a>
       <a href="../topics/index.html">Topics</a>
+      <a href="../blog/index.html">Blog</a>
       <a href="../q/index.html">All questions</a>
       <a href="../ask.html">Ask</a>
-      <a href="../blog/index.html">Blog</a>
       <a href="../about.html">About</a>
       <a href="../contact.html">Contact</a>
       <a href="../privacy.html">Privacy</a>
@@ -114,5 +113,12 @@
   </footer>
 
   <div class="toast-stack" aria-live="polite"></div>
+  <script>
+  window.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("[data-markdown]").forEach(function (el) {
+      if (window.marked && window.DOMPurify) el.innerHTML = window.DOMPurify.sanitize(window.marked.parse(el.textContent));
+    });
+  });
+  </script>
 </body>
 </html>

@@ -23,6 +23,8 @@
   <link rel="stylesheet" href="../css/animations.css?v=krim4">
   <link rel="stylesheet" href="../css/responsive.css?v=krim4">
   <script src="https://unpkg.com/lucide@1.55.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://unpkg.com/marked@12.0.2/marked.min.js" defer></script>
+  <script src="https://unpkg.com/dompurify@3.0.8/dist/purify.min.js" defer></script>
   <script type="module" src="../js/app.js?v=krim4"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"DiscussionForumPosting","headline":"When should I use a Map instead of an object?","text":"In JavaScript, both seem to do the same thing.","datePublished":"2026-12-02T14:22:23.607Z","dateModified":"2026-12-02T14:22:23.607Z","author":{"@type":"Person","name":"Isha Patel"},"interactionStatistic":[{"@type":"InteractionCounter","interactionType":"https://schema.org/LikeAction","userInteractionCount":5},{"@type":"InteractionCounter","interactionType":"https://schema.org/CommentAction","userInteractionCount":2}],"comment":[{"@type":"Comment","text":"I'd start small and test before committing. Make sure your data is backed up before anything else.","author":{"@type":"Person","name":"Vikram Joshi"},"dateCreated":"2026-12-02T14:43:23.607Z"},{"@type":"Comment","text":"I tried this before and it fixed it for me. I'd recommend a small test before doing it at scale.","author":{"@type":"Person","name":"Meera Iyer"},"dateCreated":"2026-12-02T16:30:23.607Z"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bajrangteam.github.io/QuestionHub/"},{"@type":"ListItem","position":2,"name":"Topics","item":"https://bajrangteam.github.io/QuestionHub/topics/index.html"},{"@type":"ListItem","position":3,"name":"Coding","item":"https://bajrangteam.github.io/QuestionHub/topics/coding.html"},{"@type":"ListItem","position":4,"name":"When should I use a Map instead of an object?","item":"https://bajrangteam.github.io/QuestionHub/q/when-should-i-use-a-map-instead-of-an-object-K2bdgfA1GWswKRSaWRZk.html"}]}</script>
@@ -38,7 +40,6 @@
         <a class="nav-link" href="../index.html">Home</a>
         <a class="nav-link" href="../ask.html">Ask</a>
         <a class="nav-link" href="../topics/index.html">Topics</a>
-        <a class="nav-link" href="../blog/index.html">Blog</a>
         <a class="nav-link" href="../profile.html" data-profile-link hidden>Profile</a>
         <a class="nav-link" href="../login.html" data-guest-visible>Login</a>
       </nav>
@@ -58,9 +59,7 @@
       <p class="tag"><span class="tag-dot"></span> Coding</p>
       <h1>When should I use a Map instead of an object?</h1>
       <p class="q-meta">Asked by <strong>Isha Patel</strong> · 2 Dec 2026 · 5 likes · 2 replies</p>
-      <div class="topic-content">
-        <p>In JavaScript, both seem to do the same thing.</p>
-      </div>
+      <div class="prose" data-markdown>In JavaScript, both seem to do the same thing.</div>
       
       <div class="tag-row"><span>#coding</span><span>#question</span></div>
       <div class="hero-cta">
@@ -74,11 +73,11 @@
       <div class="q-replies">
         <article class="q-reply">
           <p class="q-reply-meta"><strong>Vikram Joshi</strong> · 2 Dec 2026</p>
-          <p>I&#039;d start small and test before committing. Make sure your data is backed up before anything else.</p>
+          <div class="prose" data-markdown>I&#039;d start small and test before committing. Make sure your data is backed up before anything else.</div>
         </article>
         <article class="q-reply">
           <p class="q-reply-meta"><strong>Meera Iyer</strong> · 2 Dec 2026</p>
-          <p>I tried this before and it fixed it for me. I&#039;d recommend a small test before doing it at scale.</p>
+          <div class="prose" data-markdown>I tried this before and it fixed it for me. I&#039;d recommend a small test before doing it at scale.</div>
         </article>
       </div>
       
@@ -100,9 +99,9 @@
     <nav class="footer-links" aria-label="Footer">
       <a href="../index.html">Home</a>
       <a href="../topics/index.html">Topics</a>
+      <a href="../blog/index.html">Blog</a>
       <a href="../q/index.html">All questions</a>
       <a href="../ask.html">Ask</a>
-      <a href="../blog/index.html">Blog</a>
       <a href="../about.html">About</a>
       <a href="../contact.html">Contact</a>
       <a href="../privacy.html">Privacy</a>
@@ -110,5 +109,12 @@
   </footer>
 
   <div class="toast-stack" aria-live="polite"></div>
+  <script>
+  window.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("[data-markdown]").forEach(function (el) {
+      if (window.marked && window.DOMPurify) el.innerHTML = window.DOMPurify.sanitize(window.marked.parse(el.textContent));
+    });
+  });
+  </script>
 </body>
 </html>

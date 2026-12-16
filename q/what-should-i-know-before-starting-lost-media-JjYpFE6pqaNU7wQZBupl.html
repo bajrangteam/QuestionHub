@@ -23,6 +23,8 @@
   <link rel="stylesheet" href="../css/animations.css?v=krim4">
   <link rel="stylesheet" href="../css/responsive.css?v=krim4">
   <script src="https://unpkg.com/lucide@1.55.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://unpkg.com/marked@12.0.2/marked.min.js" defer></script>
+  <script src="https://unpkg.com/dompurify@3.0.8/dist/purify.min.js" defer></script>
   <script type="module" src="../js/app.js?v=krim4"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"DiscussionForumPosting","headline":"What should I know before starting lost media?","text":"Any gotchas with lost media I should avoid?","datePublished":"2026-11-11T18:02:11.072Z","dateModified":"2026-11-11T18:02:11.072Z","author":{"@type":"Person","name":"User"},"interactionStatistic":[{"@type":"InteractionCounter","interactionType":"https://schema.org/LikeAction","userInteractionCount":5},{"@type":"InteractionCounter","interactionType":"https://schema.org/CommentAction","userInteractionCount":3}],"comment":[{"@type":"Comment","text":"Back up your data before changing anything.","author":{"@type":"Person","name":"User"},"dateCreated":"2026-11-11T19:40:11.072Z"},{"@type":"Comment","text":"Start small and test before committing.","author":{"@type":"Person","name":"Sneha Gupta"},"dateCreated":"2026-11-11T19:47:11.072Z"},{"@type":"Comment","text":"Worth reading the official docs before third-party guides.","author":{"@type":"Person","name":"Isha Patel"},"dateCreated":"2026-11-11T19:47:11.072Z"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bajrangteam.github.io/QuestionHub/"},{"@type":"ListItem","position":2,"name":"Topics","item":"https://bajrangteam.github.io/QuestionHub/topics/index.html"},{"@type":"ListItem","position":3,"name":"Mystery & Paranormal","item":"https://bajrangteam.github.io/QuestionHub/topics/mystery-paranormal.html"},{"@type":"ListItem","position":4,"name":"What should I know before starting lost media?","item":"https://bajrangteam.github.io/QuestionHub/q/what-should-i-know-before-starting-lost-media-JjYpFE6pqaNU7wQZBupl.html"}]}</script>
@@ -38,7 +40,6 @@
         <a class="nav-link" href="../index.html">Home</a>
         <a class="nav-link" href="../ask.html">Ask</a>
         <a class="nav-link" href="../topics/index.html">Topics</a>
-        <a class="nav-link" href="../blog/index.html">Blog</a>
         <a class="nav-link" href="../profile.html" data-profile-link hidden>Profile</a>
         <a class="nav-link" href="../login.html" data-guest-visible>Login</a>
       </nav>
@@ -58,9 +59,7 @@
       <p class="tag"><span class="tag-dot"></span> Mystery &amp; Paranormal</p>
       <h1>What should I know before starting lost media?</h1>
       <p class="q-meta">Asked by <strong>User</strong> · 11 Nov 2026 · 5 likes · 3 replies</p>
-      <div class="topic-content">
-        <p>Any gotchas with lost media I should avoid?</p>
-      </div>
+      <div class="prose" data-markdown>Any gotchas with lost media I should avoid?</div>
       
       <div class="tag-row"><span>#lost</span><span>#mystery</span></div>
       <div class="hero-cta">
@@ -74,15 +73,15 @@
       <div class="q-replies">
         <article class="q-reply">
           <p class="q-reply-meta"><strong>User</strong> · 11 Nov 2026</p>
-          <p>Back up your data before changing anything.</p>
+          <div class="prose" data-markdown>Back up your data before changing anything.</div>
         </article>
         <article class="q-reply">
           <p class="q-reply-meta"><strong>Sneha Gupta</strong> · 11 Nov 2026</p>
-          <p>Start small and test before committing.</p>
+          <div class="prose" data-markdown>Start small and test before committing.</div>
         </article>
         <article class="q-reply">
           <p class="q-reply-meta"><strong>Isha Patel</strong> · 11 Nov 2026</p>
-          <p>Worth reading the official docs before third-party guides.</p>
+          <div class="prose" data-markdown>Worth reading the official docs before third-party guides.</div>
         </article>
       </div>
       
@@ -104,9 +103,9 @@
     <nav class="footer-links" aria-label="Footer">
       <a href="../index.html">Home</a>
       <a href="../topics/index.html">Topics</a>
+      <a href="../blog/index.html">Blog</a>
       <a href="../q/index.html">All questions</a>
       <a href="../ask.html">Ask</a>
-      <a href="../blog/index.html">Blog</a>
       <a href="../about.html">About</a>
       <a href="../contact.html">Contact</a>
       <a href="../privacy.html">Privacy</a>
@@ -114,5 +113,12 @@
   </footer>
 
   <div class="toast-stack" aria-live="polite"></div>
+  <script>
+  window.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("[data-markdown]").forEach(function (el) {
+      if (window.marked && window.DOMPurify) el.innerHTML = window.DOMPurify.sanitize(window.marked.parse(el.textContent));
+    });
+  });
+  </script>
 </body>
 </html>

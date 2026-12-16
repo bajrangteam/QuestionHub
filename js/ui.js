@@ -244,3 +244,27 @@ export function friendlyError(error, fallback = "Something went wrong. Please tr
   };
   return map[code] || fallback;
 }
+
+// Render Markdown safely if marked + DOMPurify are available, else fall back
+// to escaped text with line breaks preserved.
+export function renderMarkdown(text) {
+  const src = String(text ?? "");
+  if (window.marked && window.DOMPurify) {
+    try {
+      return window.DOMPurify.sanitize(window.marked.parse(src));
+    } catch (e) {
+      console.warn("Markdown render failed", e);
+    }
+  }
+  return escapeHtml(src).replace(/\n/g, "<br>");
+}
+
+// Plain-text excerpt for cards (strip common Markdown markers).
+export function stripMarkdown(text) {
+  return String(text ?? "")
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/[#>*_`~-]+/g, " ")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+}

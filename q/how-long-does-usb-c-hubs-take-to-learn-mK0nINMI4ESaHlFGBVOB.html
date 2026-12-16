@@ -23,6 +23,8 @@
   <link rel="stylesheet" href="../css/animations.css?v=krim4">
   <link rel="stylesheet" href="../css/responsive.css?v=krim4">
   <script src="https://unpkg.com/lucide@1.55.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://unpkg.com/marked@12.0.2/marked.min.js" defer></script>
+  <script src="https://unpkg.com/dompurify@3.0.8/dist/purify.min.js" defer></script>
   <script type="module" src="../js/app.js?v=krim4"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"DiscussionForumPosting","headline":"How long does USB-C hubs take to learn?","text":"Rough idea of the time needed for USB-C hubs?","datePublished":"2026-12-07T18:02:11.072Z","dateModified":"2026-12-07T18:02:11.072Z","author":{"@type":"Person","name":"Aarav Sharma"},"interactionStatistic":[{"@type":"InteractionCounter","interactionType":"https://schema.org/LikeAction","userInteractionCount":3},{"@type":"InteractionCounter","interactionType":"https://schema.org/CommentAction","userInteractionCount":4}],"comment":[{"@type":"Comment","text":"Try the simplest option first, then optimize.","author":{"@type":"Person","name":"Aditya Rao"},"dateCreated":"2026-12-07T18:04:11.072Z"},{"@type":"Comment","text":"Back up your data before changing anything.","author":{"@type":"Person","name":"Aditya Rao"},"dateCreated":"2026-12-07T19:24:11.072Z"},{"@type":"Comment","text":"Start small and test before committing.","author":{"@type":"Person","name":"Rahul Menon"},"dateCreated":"2026-12-07T19:27:11.072Z"},{"@type":"Comment","text":"Start small and test before committing.","author":{"@type":"Person","name":"Vikram Joshi"},"dateCreated":"2026-12-07T19:50:11.072Z"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bajrangteam.github.io/QuestionHub/"},{"@type":"ListItem","position":2,"name":"Topics","item":"https://bajrangteam.github.io/QuestionHub/topics/index.html"},{"@type":"ListItem","position":3,"name":"Technology","item":"https://bajrangteam.github.io/QuestionHub/topics/technology.html"},{"@type":"ListItem","position":4,"name":"How long does USB-C hubs take to learn?","item":"https://bajrangteam.github.io/QuestionHub/q/how-long-does-usb-c-hubs-take-to-learn-mK0nINMI4ESaHlFGBVOB.html"}]}</script>
@@ -38,7 +40,6 @@
         <a class="nav-link" href="../index.html">Home</a>
         <a class="nav-link" href="../ask.html">Ask</a>
         <a class="nav-link" href="../topics/index.html">Topics</a>
-        <a class="nav-link" href="../blog/index.html">Blog</a>
         <a class="nav-link" href="../profile.html" data-profile-link hidden>Profile</a>
         <a class="nav-link" href="../login.html" data-guest-visible>Login</a>
       </nav>
@@ -58,9 +59,7 @@
       <p class="tag"><span class="tag-dot"></span> Technology</p>
       <h1>How long does USB-C hubs take to learn?</h1>
       <p class="q-meta">Asked by <strong>Aarav Sharma</strong> · 7 Dec 2026 · 3 likes · 4 replies</p>
-      <div class="topic-content">
-        <p>Rough idea of the time needed for USB-C hubs?</p>
-      </div>
+      <div class="prose" data-markdown>Rough idea of the time needed for USB-C hubs?</div>
       
       <div class="tag-row"><span>#usb-c</span><span>#technology</span></div>
       <div class="hero-cta">
@@ -74,19 +73,19 @@
       <div class="q-replies">
         <article class="q-reply">
           <p class="q-reply-meta"><strong>Aditya Rao</strong> · 7 Dec 2026</p>
-          <p>Try the simplest option first, then optimize.</p>
+          <div class="prose" data-markdown>Try the simplest option first, then optimize.</div>
         </article>
         <article class="q-reply">
           <p class="q-reply-meta"><strong>Aditya Rao</strong> · 7 Dec 2026</p>
-          <p>Back up your data before changing anything.</p>
+          <div class="prose" data-markdown>Back up your data before changing anything.</div>
         </article>
         <article class="q-reply">
           <p class="q-reply-meta"><strong>Rahul Menon</strong> · 7 Dec 2026</p>
-          <p>Start small and test before committing.</p>
+          <div class="prose" data-markdown>Start small and test before committing.</div>
         </article>
         <article class="q-reply">
           <p class="q-reply-meta"><strong>Vikram Joshi</strong> · 7 Dec 2026</p>
-          <p>Start small and test before committing.</p>
+          <div class="prose" data-markdown>Start small and test before committing.</div>
         </article>
       </div>
       
@@ -108,9 +107,9 @@
     <nav class="footer-links" aria-label="Footer">
       <a href="../index.html">Home</a>
       <a href="../topics/index.html">Topics</a>
+      <a href="../blog/index.html">Blog</a>
       <a href="../q/index.html">All questions</a>
       <a href="../ask.html">Ask</a>
-      <a href="../blog/index.html">Blog</a>
       <a href="../about.html">About</a>
       <a href="../contact.html">Contact</a>
       <a href="../privacy.html">Privacy</a>
@@ -118,5 +117,12 @@
   </footer>
 
   <div class="toast-stack" aria-live="polite"></div>
+  <script>
+  window.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("[data-markdown]").forEach(function (el) {
+      if (window.marked && window.DOMPurify) el.innerHTML = window.DOMPurify.sanitize(window.marked.parse(el.textContent));
+    });
+  });
+  </script>
 </body>
 </html>
