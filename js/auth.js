@@ -12,6 +12,7 @@ import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   signInWithPopup,
+  signInAnonymously,
   signInWithRedirect,
   getRedirectResult,
   sendPasswordResetEmail,
@@ -219,6 +220,29 @@ export function initAuthPage() {
       }
       authActionInFlight = false;
       setGoogleBusy(googleButton, false);
+      setAuthStatus(getAuthErrorMessage(error), "error");
+    }
+  });
+
+  const guestButton = $("#guest-login");
+  guestButton?.addEventListener("click", async () => {
+    if (showAuthSetupIssue()) return;
+    authActionInFlight = true;
+    setGoogleBusy(guestButton, true);
+    setAuthStatus("Creating a guest session...", "info");
+    try {
+      const result = await signInAnonymously(auth);
+      try {
+        await updateProfile(result.user, { displayName: "Guest" });
+      } catch (profileError) {
+        console.warn("Guest display name skipped:", profileError);
+      }
+      await saveUser(result.user);
+      setAuthStatus("Guest session ready. Opening your feed...", "success");
+      goAfterLogin("index.html");
+    } catch (error) {
+      authActionInFlight = false;
+      setGoogleBusy(guestButton, false);
       setAuthStatus(getAuthErrorMessage(error), "error");
     }
   });
