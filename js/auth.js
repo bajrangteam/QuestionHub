@@ -239,9 +239,10 @@ export function initAuthPage() {
     setGoogleBusy(guestButton, true);
     setAuthStatus("Creating a guest session...", "info");
     try {
+      const guestName = String($("#guest-name")?.value || "").trim().slice(0, 40);
       const result = await signInAnonymously(auth);
       try {
-        await updateProfile(result.user, { displayName: "Guest" });
+        await updateProfile(result.user, { displayName: guestName || "Guest" });
       } catch (profileError) {
         console.warn("Guest display name skipped:", profileError);
       }

@@ -1121,3 +1121,8 @@ body[data-auth-mode="phone"] .auth-phone { display: grid; }
 .phone-row { display: grid; grid-template-columns: minmax(120px, 150px) 1fr; gap: 8px; }
 .phone-row select { width: 100%; }
 @media (max-width: 420px) { .phone-row { grid-template-columns: 1fr; } }
+
+/* ---- guest display name ---- */
+.guest-name-wrap { display: grid; gap: 6px; margin: 12px 0 4px; color: var(--text-2); font-size: 0.86rem; font-weight: 600; }
+.guest-name-wrap input { width: 100%; border: 1px solid var(--line-strong); border-radius: var(--r-sm); padding: 11px 13px; color: var(--text); outline: 0; background: var(--panel-3); }
+.guest-name-wrap input:focus { border-color: rgba(255,43,58,0.6); box-shadow: var(--focus); }

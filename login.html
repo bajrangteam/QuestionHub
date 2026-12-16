@@ -30,13 +30,13 @@
   <!-- Google Search Console: paste your verification <meta name="google-site-verification" ...> tag here -->
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"QuestionHub","url":"https://bajrangteam.github.io/QuestionHub/","description":"Login or register for QuestionHub with Google or email/password."}</script>
   <link rel="preconnect" href="https://www.gstatic.com">
-  <link rel="stylesheet" href="css/style.css?v=krim11">
-  <link rel="stylesheet" href="css/animations.css?v=krim11">
-  <link rel="stylesheet" href="css/responsive.css?v=krim11">
+  <link rel="stylesheet" href="css/style.css?v=krim12">
+  <link rel="stylesheet" href="css/animations.css?v=krim12">
+  <link rel="stylesheet" href="css/responsive.css?v=krim12">
   <script src="https://unpkg.com/lucide@1.55.0/dist/umd/lucide.min.js" defer></script>
   <script type="module">
-    import { initPageChrome } from "./js/ui.js?v=krim11";
-    import { initAuthPage } from "./js/auth.js?v=krim11";
+    import { initPageChrome } from "./js/ui.js?v=krim12";
+    import { initAuthPage } from "./js/auth.js?v=krim12";
     initPageChrome();
     initAuthPage();
   </script>
@@ -74,6 +74,9 @@
         <button type="button" data-auth-switch="phone" aria-controls="phone-form" aria-selected="false">Phone</button>
       </div>
       <button class="btn google-button full" id="google-login" type="button"><span class="google-mark" aria-hidden="true">G</span><span>Continue with Google</span></button>
+      <label class="guest-name-wrap">Display name (optional)
+        <input id="guest-name" type="text" maxlength="40" autocomplete="nickname" placeholder="e.g. Rahul">
+      </label>
       <button class="btn ghost full" id="guest-login" type="button"><i data-lucide="UserRound"></i><span>Continue as guest</span></button>
       <p class="form-note">Guest sessions are anonymous and temporary — sign in to keep your posts.</p>
       <div class="auth-divider"><span>or use email</span></div>
