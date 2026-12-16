@@ -901,7 +901,7 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-body); font-weight: 800; letter
 
 .auth-tabs {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   margin: 0 0 12px;
   padding: 4px;
   border: 1px solid var(--line);
@@ -947,8 +947,14 @@ body[data-auth-mode="register"] [data-auth-switch="register"] {
 .auth-status.is-warning { color: #fff0cf; border: 1px solid rgba(255, 176, 32, 0.28); background: rgba(255, 176, 32, 0.08); }
 .auth-status.is-error { color: #ffe3e9; border: 1px solid rgba(255, 107, 107, 0.3); background: rgba(255, 107, 107, 0.08); }
 
-body[data-auth-mode="login"] .auth-register,
-body[data-auth-mode="register"] .auth-login { display: none; }
+.auth-login, .auth-register, .auth-phone { display: none; }
+body[data-auth-mode="login"] .auth-login,
+body[data-auth-mode="register"] .auth-register,
+body[data-auth-mode="phone"] .auth-phone { display: grid; }
+
+.otp-block { display: grid; gap: var(--s-4); }
+.otp-block[hidden] { display: none; }
+#recaptcha-container { min-height: 0; }
 
 .password-wrap { position: relative; display: block; }
 .password-wrap input { padding-right: 48px; }

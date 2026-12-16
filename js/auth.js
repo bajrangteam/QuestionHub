@@ -13,6 +13,8 @@ import {
   signInWithEmailAndPassword,
   signInWithPopup,
   signInAnonymously,
+  RecaptchaVerifier,
+  signInWithPhoneNumber,
   signInWithRedirect,
   getRedirectResult,
   sendPasswordResetEmail,
@@ -65,6 +67,12 @@ function getAuthErrorMessage(error) {
     "auth/user-disabled": "Ye account disabled hai. Firebase administrator se contact karo.",
     "auth/account-exists-with-different-credential": "Is email ka account kisi aur login provider se connected hai.",
     "auth/missing-password": "Password enter karo.",
+    "auth/invalid-phone-number": "Phone number valid nahi hai. Country code ke saath likho (jaise +91XXXXXXXXXX).",
+    "auth/missing-phone-number": "Phone number enter karo.",
+    "auth/invalid-verification-code": "OTP galat hai. Dobara check karke enter karo.",
+    "auth/code-expired": "OTP expire ho gaya. Naya code bhejo.",
+    "auth/quota-exceeded": "SMS quota exceed ho gaya. Thodi der baad try karo.",
+    "auth/captcha-check-failed": "reCAPTCHA verify nahi hua. Page refresh karke dobara try karo.",
   };
   return messages[error.code] || "Login mein issue aaya. Dobara try karo.";
 }
@@ -244,6 +252,60 @@ export function initAuthPage() {
       authActionInFlight = false;
       setGoogleBusy(guestButton, false);
       setAuthStatus(getAuthErrorMessage(error), "error");
+    }
+  });
+
+  // Phone (OTP) login
+  const phoneForm = $("#phone-form");
+  const phoneInput = $("#phone-number");
+  const otpBlock = $("#otp-block");
+  const otpInput = $("#otp-code");
+  const sendOtp = $("#send-otp");
+  const verifyOtp = $("#verify-otp");
+  let recaptchaVerifier = null;
+  let phoneConfirmation = null;
+
+  sendOtp?.addEventListener("click", async () => {
+    if (showAuthSetupIssue()) return;
+    const phone = String(phoneInput?.value || "").trim();
+    if (!/^\+\d{8,15}$/.test(phone)) {
+      setAuthStatus("Phone number country code ke saath likho, jaise +91XXXXXXXXXX.", "warning");
+      phoneInput?.focus();
+      return;
+    }
+    sendOtp.disabled = true;
+    setAuthStatus("OTP bhej rahe hain...", "info");
+    try {
+      if (!recaptchaVerifier) {
+        recaptchaVerifier = new RecaptchaVerifier(auth, "recaptcha-container", { size: "invisible" });
+      }
+      phoneConfirmation = await signInWithPhoneNumber(auth, phone, recaptchaVerifier);
+      if (otpBlock) otpBlock.hidden = false;
+      setAuthStatus("OTP bhej diya gaya. SMS mein aaya 6-digit code enter karo.", "success");
+      otpInput?.focus();
+    } catch (error) {
+      setAuthStatus(getAuthErrorMessage(error), "error");
+      try { recaptchaVerifier?.clear(); } catch (e) { /* ignore */ }
+      recaptchaVerifier = null;
+    } finally {
+      sendOtp.disabled = false;
+    }
+  });
+
+  verifyOtp?.addEventListener("click", async () => {
+    const code = String(otpInput?.value || "").trim();
+    if (!phoneConfirmation) { setAuthStatus("Pehle OTP bhejo.", "warning"); return; }
+    if (!/^\d{4,8}$/.test(code)) { setAuthStatus("SMS mein aaya code enter karo.", "warning"); return; }
+    verifyOtp.disabled = true;
+    setAuthStatus("Verifying code...", "info");
+    try {
+      const result = await phoneConfirmation.confirm(code);
+      await saveUser(result.user);
+      setAuthStatus("Phone login successful. Opening your feed...", "success");
+      goAfterLogin("index.html");
+    } catch (error) {
+      setAuthStatus(getAuthErrorMessage(error), "error");
+      verifyOtp.disabled = false;
     }
   });
 

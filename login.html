@@ -30,13 +30,13 @@
   <!-- Google Search Console: paste your verification <meta name="google-site-verification" ...> tag here -->
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"QuestionHub","url":"https://bajrangteam.github.io/QuestionHub/","description":"Login or register for QuestionHub with Google or email/password."}</script>
   <link rel="preconnect" href="https://www.gstatic.com">
-  <link rel="stylesheet" href="css/style.css?v=krim9">
-  <link rel="stylesheet" href="css/animations.css?v=krim9">
-  <link rel="stylesheet" href="css/responsive.css?v=krim9">
+  <link rel="stylesheet" href="css/style.css?v=krim10">
+  <link rel="stylesheet" href="css/animations.css?v=krim10">
+  <link rel="stylesheet" href="css/responsive.css?v=krim10">
   <script src="https://unpkg.com/lucide@1.55.0/dist/umd/lucide.min.js" defer></script>
   <script type="module">
-    import { initPageChrome } from "./js/ui.js?v=krim9";
-    import { initAuthPage } from "./js/auth.js?v=krim9";
+    import { initPageChrome } from "./js/ui.js?v=krim10";
+    import { initAuthPage } from "./js/auth.js?v=krim10";
     initPageChrome();
     initAuthPage();
   </script>
@@ -71,6 +71,7 @@
       <div class="auth-tabs">
         <button type="button" data-auth-switch="login" aria-controls="login-form" aria-selected="true">Login</button>
         <button type="button" data-auth-switch="register" aria-controls="register-form" aria-selected="false">Create account</button>
+        <button type="button" data-auth-switch="phone" aria-controls="phone-form" aria-selected="false">Phone</button>
       </div>
       <button class="btn google-button full" id="google-login" type="button"><span class="google-mark" aria-hidden="true">G</span><span>Continue with Google</span></button>
       <button class="btn ghost full" id="guest-login" type="button"><i data-lucide="UserRound"></i><span>Continue as guest</span></button>
@@ -95,6 +96,21 @@
         </label>
         <p class="form-note"><i data-lucide="ShieldCheck"></i>Your account is secured with Firebase Authentication.</p>
         <button class="btn primary full" type="submit"><i data-lucide="UserPlus"></i><span>Create account</span></button>
+      </form>
+
+      <form id="phone-form" class="stacked-form auth-phone">
+        <label>Phone number
+          <input id="phone-number" name="phone" type="tel" autocomplete="tel" placeholder="+91XXXXXXXXXX">
+        </label>
+        <button class="btn primary full" id="send-otp" type="button"><i data-lucide="MessageSquare"></i><span>Send OTP</span></button>
+        <div id="recaptcha-container"></div>
+        <div id="otp-block" class="otp-block" hidden>
+          <label>Enter OTP
+            <input id="otp-code" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code">
+          </label>
+          <button class="btn primary full" id="verify-otp" type="button"><i data-lucide="ShieldCheck"></i><span>Verify &amp; continue</span></button>
+        </div>
+        <p class="form-note">We send a one-time code by SMS. Standard rates may apply.</p>
       </form>
 
       <p class="auth-footer">By continuing, you agree to keep QuestionHub respectful and useful.</p>
