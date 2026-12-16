@@ -4,6 +4,7 @@ import {
   googleProvider,
   onAuthStateChanged,
   doc,
+  getDoc,
   setDoc,
   serverTimestamp,
   getFirebaseSetupIssue,
@@ -118,6 +119,7 @@ async function saveUser(user) {
     await setDoc(doc(db, "users", user.uid), {
       uid: user.uid,
       name: getDisplayName(user),
+      nameLower: normalizeName(getDisplayName(user)),
       email: user.email || "",
       photoURL: getAvatar(user),
       updatedAt: serverTimestamp(),
@@ -125,6 +127,49 @@ async function saveUser(user) {
   } catch (error) {
     console.warn("Profile save skipped:", error);
   }
+}
+
+function normalizeName(name) {
+  return String(name || "")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N} _-]+/gu, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 40);
+}
+
+async function isNameTaken(lower, uid) {
+  if (!lower) return false;
+  try {
+    const snap = await getDoc(doc(db, "usernames", lower));
+    return snap.exists() && snap.data().uid !== uid;
+  } catch (error) {
+    console.warn("Name check failed:", error);
+    return false;
+  }
+}
+
+// Claim a unique username. A usernames/{lower} doc acts as a lock; Firestore
+// rules stop a second user from overwriting someone else's claim.
+async function claimName(uid, desiredDisplay, { autoSuffix }) {
+  const base = normalizeName(desiredDisplay) || "guest";
+  let candidate = base;
+  for (let i = 1; i <= 60; i++) {
+    const ref = doc(db, "usernames", candidate);
+    const snap = await getDoc(ref);
+    if (!snap.exists() || snap.data().uid === uid) {
+      try {
+        await setDoc(ref, { uid, name: desiredDisplay, createdAt: serverTimestamp() }, { merge: true });
+        return desiredDisplay;
+      } catch (error) {
+        if (!autoSuffix) throw new Error("NAME_TAKEN");
+      }
+    } else if (!autoSuffix) {
+      throw new Error("NAME_TAKEN");
+    }
+    candidate = `${base}${i + 1}`;
+  }
+  throw new Error("NAME_TAKEN");
 }
 
 export function requireUser() {
@@ -211,6 +256,13 @@ export function initAuthPage() {
     setAuthStatus("Google sign-in secure popup open kar raha hai...", "info");
     try {
       const result = await signInWithPopup(auth, googleProvider);
+      try {
+        const desired = getDisplayName(result.user);
+        const claimed = await claimName(result.user.uid, desired, { autoSuffix: true });
+        if (claimed !== desired) await updateProfile(result.user, { displayName: claimed });
+      } catch (nameError) {
+        console.warn("Google name claim skipped:", nameError);
+      }
       await saveUser(result.user);
       setAuthStatus("Login successful. Opening your feed...", "success");
       goAfterLogin("index.html");
@@ -240,11 +292,28 @@ export function initAuthPage() {
     setAuthStatus("Creating a guest session...", "info");
     try {
       const guestName = String($("#guest-name")?.value || "").trim().slice(0, 40);
+      if (guestName && await isNameTaken(normalizeName(guestName))) {
+        setAuthStatus("Ye username already taken hai. Dusra naam choose karo.", "warning");
+        authActionInFlight = false;
+        setGoogleBusy(guestButton, false);
+        return;
+      }
       const result = await signInAnonymously(auth);
+      let finalName = guestName;
+      if (!finalName) {
+        finalName = `Guest${Math.floor(1000 + Math.random() * 9000)}`;
+      }
       try {
-        await updateProfile(result.user, { displayName: guestName || "Guest" });
-      } catch (profileError) {
-        console.warn("Guest display name skipped:", profileError);
+        finalName = await claimName(result.user.uid, finalName, { autoSuffix: !guestName });
+        await updateProfile(result.user, { displayName: finalName });
+      } catch (nameError) {
+        if (nameError.message === "NAME_TAKEN") {
+          setAuthStatus("Ye username abhi kisi ne le liya. Dusra naam choose karo.", "warning");
+          authActionInFlight = false;
+          setGoogleBusy(guestButton, false);
+          return;
+        }
+        console.warn("Guest display name skipped:", nameError);
       }
       await saveUser(result.user);
       setAuthStatus("Guest session ready. Opening your feed...", "success");
@@ -355,13 +424,18 @@ export function initAuthPage() {
       setAuthStatus("Name, valid email aur 6+ character password required hain.", "warning");
       return;
     }
+    if (await isNameTaken(normalizeName(name))) {
+      setAuthStatus("Ye username already taken hai. Dusra naam choose karo.", "warning");
+      return;
+    }
     authActionInFlight = true;
     setFormBusy(registerForm, true, "Creating account...");
     setAuthStatus("Creating your QuestionHub account...", "info");
     try {
       const result = await createUserWithEmailAndPassword(auth, email, password);
       try {
-        await updateProfile(result.user, { displayName: name });
+        const claimed = await claimName(result.user.uid, name, { autoSuffix: false });
+        await updateProfile(result.user, { displayName: claimed });
       } catch (profileError) {
         console.warn("Display name update skipped:", profileError);
       }
