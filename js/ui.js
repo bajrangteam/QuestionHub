@@ -158,6 +158,16 @@ export function initParticles() {
   draw();
 }
 
+const GUEST_LOGOUT_KEY = "qh_guest_logged_out";
+
+export function isGuestLoggedOut() {
+  try { return localStorage.getItem(GUEST_LOGOUT_KEY) === "1"; } catch (e) { return false; }
+}
+
+export function setGuestLoggedOut(value) {
+  try { localStorage.setItem(GUEST_LOGOUT_KEY, value ? "1" : "0"); } catch (e) { /* ignore */ }
+}
+
 export function initNav() {
   const toggle = $(".nav-toggle");
   const links = $(".nav-links");
@@ -178,9 +188,10 @@ export function initNav() {
   });
   const profileLink = $("[data-profile-link]");
   onAuthStateChanged(auth, (user) => {
-    if (profileLink) profileLink.hidden = !user;
-    $$("[data-auth-visible]").forEach((el) => { el.hidden = !user; });
-    $$("[data-guest-visible]").forEach((el) => { el.hidden = !!user; });
+    const active = !!user && !(user.isAnonymous && isGuestLoggedOut());
+    if (profileLink) profileLink.hidden = !active;
+    $$("[data-auth-visible]").forEach((el) => { el.hidden = !active; });
+    $$("[data-guest-visible]").forEach((el) => { el.hidden = active; });
   });
 }
 

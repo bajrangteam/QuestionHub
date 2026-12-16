@@ -2,7 +2,7 @@ import { auth, db, onAuthStateChanged, doc, getDoc } from "./firebase.js";
 import { initAuthControls } from "./auth.js";
 import { initAskPage, initQuestionActions, listenQuestionList, listenCategoryQuestions, listenSearch, getQuestion } from "./questions.js";
 import { initReplies } from "./replies.js";
-import { $, categories, escapeHtml, formatDate, initPageChrome, renderCategoryCards, renderMarkdown } from "./ui.js";
+import { $, categories, escapeHtml, formatDate, initPageChrome, renderCategoryCards, renderMarkdown, isGuestLoggedOut } from "./ui.js";
 
 initPageChrome();
 initAuthControls();
@@ -96,6 +96,10 @@ if (page === "profile") {
     if (profile && profile.dataset.loaded !== "true") renderLoggedOutProfile();
   }, 3500);
   onAuthStateChanged(auth, async (user) => {
+    if (user && user.isAnonymous && isGuestLoggedOut()) {
+      renderLoggedOutProfile();
+      return;
+    }
     if (!user) {
       renderLoggedOutProfile();
       return;

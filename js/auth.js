@@ -22,7 +22,7 @@ import {
   signOut,
   updateProfile,
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-import { $, getAvatar, getDisplayName, toast } from "./ui.js";
+import { $, getAvatar, getDisplayName, toast, isGuestLoggedOut, setGuestLoggedOut } from "./ui.js";
 
 let authActionInFlight = false;
 let authRedirecting = false;
@@ -185,9 +185,12 @@ async function claimName(uid, desiredDisplay, { autoSuffix }) {
 export function requireUser() {
   return new Promise((resolve) => {
     onAuthStateChanged(auth, (user) => {
-      if (!user) {
+      const active = !!user && !(user.isAnonymous && isGuestLoggedOut());
+      if (!active) {
         toast("Please log in to continue.", "warning");
         setTimeout(() => { location.href = "login.html"; }, 650);
+        resolve(null);
+        return;
       }
       resolve(user);
     });
@@ -202,7 +205,8 @@ export function initAuthPage() {
   showAuthSetupIssue();
 
   onAuthStateChanged(auth, (user) => {
-    if (initialAuthStatePending && user && !authActionInFlight) {
+    const active = !!user && !(user.isAnonymous && isGuestLoggedOut());
+    if (initialAuthStatePending && active && !authActionInFlight) {
       goAfterLogin("index.html");
     }
     initialAuthStatePending = false;
@@ -265,6 +269,7 @@ export function initAuthPage() {
     setGoogleBusy(googleButton, true);
     setAuthStatus("Google sign-in secure popup open kar raha hai...", "info");
     try {
+      setGuestLoggedOut(false);
       const result = await signInWithPopup(auth, googleProvider);
       try {
         const desired = getDisplayName(result.user);
@@ -301,6 +306,33 @@ export function initAuthPage() {
     setGoogleBusy(guestButton, true);
     setAuthStatus("Creating a guest session...", "info");
     try {
+      const existing = auth.currentUser;
+      if (existing && existing.isAnonymous) {
+        setGuestLoggedOut(false);
+        const desired = String($("#guest-name")?.value || "").trim().slice(0, 40);
+        if (desired && normalizeName(desired) !== normalizeName(existing.displayName || "")) {
+          if (await isNameTaken(normalizeName(desired), existing.uid)) {
+            setAuthStatus("Ye username already taken hai. Dusra naam choose karo.", "warning");
+            authActionInFlight = false;
+            setGoogleBusy(guestButton, false);
+            return;
+          }
+          try {
+            const claimed = await claimName(existing.uid, desired, { autoSuffix: false });
+            await updateProfile(existing, { displayName: claimed });
+          } catch (nameError) {
+            setAuthStatus("Ye username abhi kisi ne le liya. Dusra naam choose karo.", "warning");
+            authActionInFlight = false;
+            setGoogleBusy(guestButton, false);
+            return;
+          }
+        }
+        await saveUser(existing);
+        try { localStorage.setItem("qh_guest_reused", "1"); } catch (e) { /* ignore */ }
+        setAuthStatus("Welcome back. Opening your feed...", "success");
+        goAfterLogin("index.html");
+        return;
+      }
       const guestName = String($("#guest-name")?.value || "").trim().slice(0, 40);
       if (guestName && await isNameTaken(normalizeName(guestName))) {
         setAuthStatus("Ye username already taken hai. Dusra naam choose karo.", "warning");
@@ -388,6 +420,7 @@ export function initAuthPage() {
     verifyOtp.disabled = true;
     setAuthStatus("Verifying code...", "info");
     try {
+      setGuestLoggedOut(false);
       const result = await phoneConfirmation.confirm(code);
       await saveUser(result.user);
       setAuthStatus("Phone login successful. Opening your feed...", "success");
@@ -412,6 +445,7 @@ export function initAuthPage() {
     setFormBusy(loginForm, true, "Logging in...");
     setAuthStatus("Checking your account...", "info");
     try {
+      setGuestLoggedOut(false);
       const result = await signInWithEmailAndPassword(auth, email, password);
       await saveUser(result.user);
       setAuthStatus("Login successful. Opening your feed...", "success");
@@ -442,6 +476,7 @@ export function initAuthPage() {
     setFormBusy(registerForm, true, "Creating account...");
     setAuthStatus("Creating your QuestionHub account...", "info");
     try {
+      setGuestLoggedOut(false);
       const result = await createUserWithEmailAndPassword(auth, email, password);
       try {
         const claimed = await claimName(result.user.uid, name, { autoSuffix: false });
@@ -463,6 +498,14 @@ export function initAuthPage() {
 export function initAuthControls() {
   const logoutButton = $("#logout-button");
   logoutButton?.addEventListener("click", async () => {
+    const user = auth.currentUser;
+    if (user && user.isAnonymous) {
+      setGuestLoggedOut(true);
+      toast("Guest session paused. Continue as guest to resume.", "info");
+      location.href = "login.html";
+      return;
+    }
+    setGuestLoggedOut(false);
     await signOut(auth);
     toast("Signed out.", "info");
     goAfterLogin("index.html");
