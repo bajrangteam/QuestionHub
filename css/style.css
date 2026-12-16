@@ -1116,3 +1116,8 @@ body[data-auth-mode="phone"] .auth-phone { display: grid; }
 .prose table { width: 100%; border-collapse: collapse; margin: 0 0 16px; }
 .prose th, .prose td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
 .prose hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
+
+/* ---- phone country selector ---- */
+.phone-row { display: grid; grid-template-columns: minmax(120px, 150px) 1fr; gap: 8px; }
+.phone-row select { width: 100%; }
+@media (max-width: 420px) { .phone-row { grid-template-columns: 1fr; } }

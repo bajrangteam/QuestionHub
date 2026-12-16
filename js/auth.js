@@ -267,9 +267,18 @@ export function initAuthPage() {
 
   sendOtp?.addEventListener("click", async () => {
     if (showAuthSetupIssue()) return;
-    const phone = String(phoneInput?.value || "").trim();
-    if (!/^\+\d{8,15}$/.test(phone)) {
-      setAuthStatus("Phone number country code ke saath likho, jaise +91XXXXXXXXXX.", "warning");
+    const raw = String(phoneInput?.value || "").trim();
+    const cc = String($("#country-code")?.value || "91").replace(/\D/g, "");
+    let phone;
+    if (raw.startsWith("+")) {
+      phone = "+" + raw.replace(/\D/g, "");
+    } else {
+      const digits = raw.replace(/\D/g, "");
+      phone = `+${cc}${digits}`;
+    }
+    const digitsOnly = phone.replace(/\D/g, "");
+    if (digitsOnly.length < 8 || digitsOnly.length > 15) {
+      setAuthStatus("Valid phone number likho (country select karke, bina +91 ke).", "warning");
       phoneInput?.focus();
       return;
     }
