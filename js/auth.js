@@ -129,6 +129,16 @@ async function saveUser(user) {
   }
 }
 
+const NAME_ADJ = ["Silent","Cosmic","Neon","Swift","Crimson","Lunar","Pixel","Quantum","Shadow","Turbo","Electric","Frost","Solar","Rapid","Mystic","Golden","Hidden","Velvet","Iron","Crystal"];
+const NAME_NOUN = ["Falcon","Coder","Nova","Rider","Pilot","Comet","Tiger","Ghost","Spark","Wave","Orbit","Ninja","Raven","Fox","Storm","Hunter","Sage","Drift","Echo","Blaze"];
+
+function randomUsername() {
+  const a = NAME_ADJ[Math.floor(Math.random() * NAME_ADJ.length)];
+  const n = NAME_NOUN[Math.floor(Math.random() * NAME_NOUN.length)];
+  const d = Math.floor(10 + Math.random() * 90);
+  return `${a}${n}${d}`;
+}
+
 function normalizeName(name) {
   return String(name || "")
     .toLowerCase()
@@ -301,7 +311,7 @@ export function initAuthPage() {
       const result = await signInAnonymously(auth);
       let finalName = guestName;
       if (!finalName) {
-        finalName = `Guest${Math.floor(1000 + Math.random() * 9000)}`;
+        finalName = randomUsername();
       }
       try {
         finalName = await claimName(result.user.uid, finalName, { autoSuffix: !guestName });
