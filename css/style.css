@@ -1134,3 +1134,10 @@ body[data-auth-mode="phone"] .auth-phone { display: grid; }
 .edit-dialog h2 { margin: 0; font-size: 1.25rem; }
 .edit-dialog textarea { min-height: 220px; resize: vertical; }
 .edit-dialog-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 4px; }
+
+/* ---- long code / urls must not overflow the card ---- */
+.detail-card > * { min-width: 0; }
+.prose { min-width: 0; overflow-wrap: anywhere; }
+.prose pre { max-width: 100%; overflow-x: auto; }
+.prose code { overflow-wrap: anywhere; }
+.prose pre code { white-space: pre; overflow-wrap: normal; }
