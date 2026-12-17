@@ -30,15 +30,15 @@
   <!-- Google Search Console: paste your verification <meta name="google-site-verification" ...> tag here -->
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"QuestionHub","url":"https://bajrangteam.github.io/QuestionHub/","description":"Read and reply to a QuestionHub discussion in real time."}</script>
   <link rel="preconnect" href="https://www.gstatic.com">
-  <link rel="stylesheet" href="css/style.css?v=krim17">
-  <link rel="stylesheet" href="css/animations.css?v=krim17">
-  <link rel="stylesheet" href="css/responsive.css?v=krim17">
+  <link rel="stylesheet" href="css/style.css?v=krim18">
+  <link rel="stylesheet" href="css/animations.css?v=krim18">
+  <link rel="stylesheet" href="css/responsive.css?v=krim18">
   <script src="https://unpkg.com/lucide@1.55.0/dist/umd/lucide.min.js" defer></script>
   <script src="js/vendor/marked.min.js" defer></script>
   <script src="js/vendor/purify.min.js" defer></script>
   <script src="js/vendor/turndown.js" defer></script>
   <script src="js/vendor/turndown-plugin-gfm.js" defer></script>
-  <script type="module" src="js/app.js?v=krim17"></script>
+  <script type="module" src="js/app.js?v=krim18"></script>
 </head>
 <body data-page="question">
   <canvas id="particle-canvas" aria-hidden="true"></canvas>
@@ -101,6 +101,25 @@
       <a href="privacy.html">Privacy</a>
     </nav>
   </footer>
+
+  <dialog id="edit-question-dialog" class="edit-dialog">
+    <form id="edit-question-form" class="stacked-form">
+      <h2>Edit question</h2>
+      <label>Title
+        <input id="edit-title" name="title" type="text" maxlength="140" required>
+      </label>
+      <label>Category
+        <select id="edit-category" name="category" required></select>
+      </label>
+      <label>Description
+        <textarea id="edit-description" name="description" data-count-input data-markdown-input maxlength="100000" rows="10" required></textarea>
+      </label>
+      <div class="edit-dialog-actions">
+        <button class="btn ghost" type="button" data-edit-cancel>Cancel</button>
+        <button class="btn primary" type="submit">Save changes</button>
+      </div>
+    </form>
+  </dialog>
 
   <div class="toast-stack" aria-live="polite"></div>
 </body>

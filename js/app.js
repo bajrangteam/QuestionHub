@@ -1,8 +1,8 @@
-import { auth, db, onAuthStateChanged, doc, getDoc } from "./firebase.js";
+import { auth, db, onAuthStateChanged, doc, getDoc, updateDoc, serverTimestamp } from "./firebase.js";
 import { initAuthControls } from "./auth.js";
 import { initAskPage, initQuestionActions, listenQuestionList, listenCategoryQuestions, listenSearch, getQuestion } from "./questions.js";
 import { initReplies } from "./replies.js";
-import { $, categories, escapeHtml, formatDate, initPageChrome, renderCategoryCards, renderMarkdown, isGuestLoggedOut } from "./ui.js";
+import { $, categories, escapeHtml, formatDate, friendlyError, initPageChrome, renderCategoryCards, renderMarkdown, isGuestLoggedOut, toast } from "./ui.js";
 
 initPageChrome();
 initAuthControls();
@@ -40,38 +40,92 @@ if (page === "ask") {
 if (page === "question") {
   const id = new URLSearchParams(location.search).get("id");
   const shell = $("#question-detail");
+  const dialog = $("#edit-question-dialog");
+  const editForm = $("#edit-question-form");
+
+  const openEdit = (question) => {
+    if (!dialog || !editForm) return;
+    $("#edit-title").value = question.title || "";
+    $("#edit-description").value = question.description || "";
+    const catSelect = $("#edit-category");
+    catSelect.innerHTML = categories
+      .map((c) => `<option value="${escapeHtml(c)}"${c === question.category ? " selected" : ""}>${escapeHtml(c)}</option>`)
+      .join("");
+    editForm.dataset.questionId = question.id;
+    dialog.showModal();
+    $("#edit-title")?.focus();
+  };
+
+  editForm?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const questionId = editForm.dataset.questionId;
+    if (!questionId) return;
+    const title = String($("#edit-title").value || "").trim();
+    const description = String($("#edit-description").value || "").trim();
+    const category = String($("#edit-category").value || "").trim();
+    if (!title || !description || !category) {
+      toast("Title, description aur category required hain.", "warning");
+      return;
+    }
+    const submit = editForm.querySelector("button[type='submit']");
+    if (submit) submit.disabled = true;
+    try {
+      await updateDoc(doc(db, "questions", questionId), {
+        title, description, category, updatedAt: serverTimestamp(),
+      });
+      toast("Question updated.", "success");
+      dialog.close();
+      loadDetail();
+    } catch (error) {
+      toast(friendlyError(error, "Could not update the question."), "error");
+    } finally {
+      if (submit) submit.disabled = false;
+    }
+  });
+
+  $("[data-edit-cancel]")?.addEventListener("click", () => dialog?.close());
+
+  const renderDetail = (question) => {
+    document.title = `${question.title} | QuestionHub`;
+    const canEdit = !!auth.currentUser && auth.currentUser.uid === question.authorId;
+    shell.innerHTML = `
+      <article class="detail-card">
+        <div class="question-meta">
+          <img src="${escapeHtml(question.authorPhoto)}" alt="" class="avatar">
+          <div>
+            <strong>${escapeHtml(question.authorName)}</strong>
+            <span>${formatDate(question.createdAt)} · ${escapeHtml(question.category)}</span>
+          </div>
+        </div>
+        <h1>${escapeHtml(question.title)}</h1>
+        <div class="prose">${renderMarkdown(question.description)}</div>
+        ${question.imageUrl ? `<img class="detail-image" src="${escapeHtml(question.imageUrl)}" alt="Question attachment">` : ""}
+        <div class="tag-row">${(question.tags || []).map((tag) => `<span>#${escapeHtml(tag)}</span>`).join("")}</div>
+        <div class="card-actions">
+          <button class="icon-action" data-like-question="${question.id}" type="button"><i data-lucide="Heart"></i><span>${question.likeCount || 0}</span></button>
+          <span class="icon-action passive"><i data-lucide="MessageCircle"></i><span data-reply-count>${question.replyCount || 0}</span></span>
+          <button class="icon-action" data-bookmark-question="${question.id}" type="button"><i data-lucide="Bookmark"></i><span>Save</span></button>
+          ${canEdit ? `<button class="icon-action" data-edit-question type="button"><i data-lucide="Pencil"></i><span>Edit</span></button>` : ""}
+        </div>
+      </article>
+    `;
+    if (window.lucide) window.lucide.createIcons();
+    $("[data-edit-question]")?.addEventListener("click", () => openEdit(question));
+    initReplies(question.id);
+  };
+
+  const loadDetail = () => getQuestion(id).then((question) => {
+    if (!question) {
+      shell.innerHTML = `<p class="empty-state">Question not found.</p>`;
+      return;
+    }
+    renderDetail(question);
+  });
+
   if (!id) {
     shell.innerHTML = `<p class="empty-state">Missing question id.</p>`;
   } else {
-    getQuestion(id).then((question) => {
-      if (!question) {
-        shell.innerHTML = `<p class="empty-state">Question not found.</p>`;
-        return;
-      }
-      document.title = `${question.title} | QuestionHub`;
-      shell.innerHTML = `
-        <article class="detail-card">
-          <div class="question-meta">
-            <img src="${escapeHtml(question.authorPhoto)}" alt="" class="avatar">
-            <div>
-              <strong>${escapeHtml(question.authorName)}</strong>
-              <span>${formatDate(question.createdAt)} · ${escapeHtml(question.category)}</span>
-            </div>
-          </div>
-          <h1>${escapeHtml(question.title)}</h1>
-          <div class="prose">${renderMarkdown(question.description)}</div>
-          ${question.imageUrl ? `<img class="detail-image" src="${escapeHtml(question.imageUrl)}" alt="Question attachment">` : ""}
-          <div class="tag-row">${(question.tags || []).map((tag) => `<span>#${escapeHtml(tag)}</span>`).join("")}</div>
-          <div class="card-actions">
-            <button class="icon-action" data-like-question="${question.id}" type="button"><i data-lucide="Heart"></i><span>${question.likeCount || 0}</span></button>
-            <span class="icon-action passive"><i data-lucide="MessageCircle"></i><span data-reply-count>${question.replyCount || 0}</span></span>
-            <button class="icon-action" data-bookmark-question="${question.id}" type="button"><i data-lucide="Bookmark"></i><span>Save</span></button>
-          </div>
-        </article>
-      `;
-      if (window.lucide) window.lucide.createIcons();
-      initReplies(id);
-    });
+    loadDetail();
   }
 }
 
