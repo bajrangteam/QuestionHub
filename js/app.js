@@ -49,7 +49,10 @@ if (page === "question") {
     $("#edit-description").value = question.description || "";
     const catSelect = $("#edit-category");
     catSelect.innerHTML = categories
-      .map((c) => `<option value="${escapeHtml(c)}"${c === question.category ? " selected" : ""}>${escapeHtml(c)}</option>`)
+      .map((c) => {
+        const name = (c && c.name) || String(c || "");
+        return `<option value="${escapeHtml(name)}"${name === question.category ? " selected" : ""}>${escapeHtml(name)}</option>`;
+      })
       .join("");
     editForm.dataset.questionId = question.id;
     dialog.showModal();
