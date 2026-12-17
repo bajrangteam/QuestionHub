@@ -1,8 +1,8 @@
-import { auth, db, onAuthStateChanged, doc, getDoc, updateDoc, serverTimestamp } from "./firebase.js";
-import { initAuthControls } from "./auth.js";
-import { initAskPage, initQuestionActions, listenQuestionList, listenCategoryQuestions, listenSearch, getQuestion } from "./questions.js";
-import { initReplies } from "./replies.js";
-import { $, categories, escapeHtml, formatDate, friendlyError, initPageChrome, renderCategoryCards, renderMarkdown, highlightCode, isGuestLoggedOut, toast } from "./ui.js";
+import { auth, db, onAuthStateChanged, doc, getDoc, updateDoc, serverTimestamp } from "./firebase.js?v=krim22";
+import { initAuthControls } from "./auth.js?v=krim22";
+import { initAskPage, initQuestionActions, listenQuestionList, listenCategoryQuestions, listenSearch, getQuestion } from "./questions.js?v=krim22";
+import { initReplies } from "./replies.js?v=krim22";
+import { $, categories, escapeHtml, formatDate, friendlyError, initPageChrome, renderCategoryCards, renderMarkdown, isGuestLoggedOut, toast } from "./ui.js?v=krim22";
 
 initPageChrome();
 initAuthControls();
@@ -238,5 +238,13 @@ if (page === "profile") {
       saved.innerHTML = `<div class="saved-grid">${savedQuestions.join("") || `<p class="empty-state">Saved questions could not be loaded.</p>`}</div>`;
     }
     if (window.lucide) window.lucide.createIcons();
+  });
+}
+
+// Local copy so a stale cached ui.js can never break module loading.
+function highlightCode(root = document) {
+  if (!window.hljs) return;
+  root.querySelectorAll("pre code").forEach((block) => {
+    try { window.hljs.highlightElement(block); } catch (e) { /* ignore */ }
   });
 }

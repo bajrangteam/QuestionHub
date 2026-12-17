@@ -17,10 +17,10 @@ import {
   ref,
   uploadBytes,
   getDownloadURL,
-} from "./firebase.js";
-import { requireUser } from "./auth.js";
-import { getUploadErrorMessage, validateImage } from "./image-upload.js";
-import { $, escapeHtml, formatDate, friendlyError, getAvatar, getDisplayName, toast, renderMarkdown, highlightCode } from "./ui.js";
+} from "./firebase.js?v=krim22";
+import { requireUser } from "./auth.js?v=krim22";
+import { getUploadErrorMessage, validateImage } from "./image-upload.js?v=krim22";
+import { $, escapeHtml, formatDate, friendlyError, getAvatar, getDisplayName, toast, renderMarkdown } from "./ui.js?v=krim22";
 
 // Emoji reactions are stored under stable ASCII keys rather than the emoji
 // itself, so Firestore field paths never contain non-ASCII characters.
@@ -164,5 +164,13 @@ export function initReplies(questionId) {
       console.error("Reply action failed:", error);
       toast(friendlyError(error, "Could not update that reply. Please try again."), "error");
     }
+  });
+}
+
+// Local copy so a stale cached ui.js can never break module loading.
+function highlightCode(root = document) {
+  if (!window.hljs) return;
+  root.querySelectorAll("pre code").forEach((block) => {
+    try { window.hljs.highlightElement(block); } catch (e) { /* ignore */ }
   });
 }
