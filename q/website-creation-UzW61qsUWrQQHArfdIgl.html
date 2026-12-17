@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="../css/animations.css?v=krim7">
   <link rel="stylesheet" href="../css/responsive.css?v=krim7">
   <script src="https://unpkg.com/lucide@1.55.0/dist/umd/lucide.min.js" defer></script>
+  <script src="../js/vendor/highlight.min.js" defer></script>
   <script src="../js/vendor/marked.min.js" defer></script>
   <script src="../js/vendor/purify.min.js" defer></script>
   <script type="module" src="../js/app.js?v=krim7"></script>
@@ -111,6 +112,7 @@ Developer se banwane mein: Ek normal business website ke liye ₹12,000 se ₹30
     document.querySelectorAll("[data-markdown]").forEach(function (el) {
       if (window.marked && window.DOMPurify) el.innerHTML = window.DOMPurify.sanitize(window.marked.parse(el.textContent));
     });
+    if (window.hljs) document.querySelectorAll("pre code").forEach(function (b) { try { window.hljs.highlightElement(b); } catch (e) {} });
   });
   </script>
 </body>

@@ -2,7 +2,7 @@ import { auth, db, onAuthStateChanged, doc, getDoc, updateDoc, serverTimestamp }
 import { initAuthControls } from "./auth.js";
 import { initAskPage, initQuestionActions, listenQuestionList, listenCategoryQuestions, listenSearch, getQuestion } from "./questions.js";
 import { initReplies } from "./replies.js";
-import { $, categories, escapeHtml, formatDate, friendlyError, initPageChrome, renderCategoryCards, renderMarkdown, isGuestLoggedOut, toast } from "./ui.js";
+import { $, categories, escapeHtml, formatDate, friendlyError, initPageChrome, renderCategoryCards, renderMarkdown, highlightCode, isGuestLoggedOut, toast } from "./ui.js";
 
 initPageChrome();
 initAuthControls();
@@ -113,6 +113,7 @@ if (page === "question") {
       </article>
     `;
     if (window.lucide) window.lucide.createIcons();
+    highlightCode(shell);
     $("[data-edit-question]")?.addEventListener("click", () => openEdit(question));
     initReplies(question.id);
   };

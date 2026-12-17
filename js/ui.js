@@ -320,3 +320,11 @@ export function initMarkdownPaste() {
     });
   });
 }
+
+// Syntax-highlight every code block inside root (highlight.js, auto-detect).
+export function highlightCode(root = document) {
+  if (!window.hljs) return;
+  root.querySelectorAll("pre code").forEach((block) => {
+    try { window.hljs.highlightElement(block); } catch (e) { console.warn("Highlight failed", e); }
+  });
+}

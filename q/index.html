@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#070709">
-  <meta name="description" content="Browse 1082 questions and answers across 17 channels on QuestionHub.">
+  <meta name="description" content="Browse 1086 questions and answers across 17 channels on QuestionHub.">
   <title>All questions — QuestionHub</title>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48.png">
@@ -15,7 +15,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="QuestionHub">
   <meta property="og:title" content="All questions — QuestionHub">
-  <meta property="og:description" content="Browse 1082 questions and answers across 17 channels on QuestionHub.">
+  <meta property="og:description" content="Browse 1086 questions and answers across 17 channels on QuestionHub.">
   <meta property="og:url" content="https://bajrangteam.github.io/QuestionHub/q/index.html">
   <meta property="og:image" content="https://bajrangteam.github.io/QuestionHub/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="../css/animations.css?v=krim7">
   <link rel="stylesheet" href="../css/responsive.css?v=krim7">
   <script src="https://unpkg.com/lucide@1.55.0/dist/umd/lucide.min.js" defer></script>
+  <script src="../js/vendor/highlight.min.js" defer></script>
   <script src="../js/vendor/marked.min.js" defer></script>
   <script src="../js/vendor/purify.min.js" defer></script>
   <script type="module" src="../js/app.js?v=krim7"></script>
@@ -51,12 +52,16 @@
       <a href="../index.html">Home</a> <span>›</span> <span>All questions</span>
     </nav>
     <section class="page-hero">
-      <p class="tag"><span class="tag-dot"></span> 1082 questions</p>
+      <p class="tag"><span class="tag-dot"></span> 1086 questions</p>
       <h1>All questions</h1>
       <p class="hero-sub">Every question on QuestionHub, newest first. Open one to read the full thread.</p>
     </section>
     <section class="section">
       <ul class="q-index">
+        <li><a href="explain-how-to-track-a-specific-username-across-hundreds-of--2UixBYAyE70dDrVVPAtn.html">Explain how to track a specific username across hundreds of platforms to link accounts and build a profile</a> <span class="q-index-cat">Cyber Security</span></li>
+        <li><a href="latest-ai-models-2026-ai-future-2030-2035-eDt5dYY3SHz1SNTwuZiZ.html">Latest AI Models 2026 और AI का Future 2030–2035</a> <span class="q-index-cat">AI &amp; Robots</span></li>
+        <li><a href="coding-zero-to-advanced-programming-guide-IGtAVMwQNBfjIUUJkFfA.html">Coding क्या है? Zero to Advanced Programming Guide</a> <span class="q-index-cat">Coding</span></li>
+        <li><a href="cyber-security-beginner-to-advanced-complete-guide-9eqnmKyELsHL9QuauB3d.html">Cyber Security क्या है? Beginner to Advanced Complete Guide</a> <span class="q-index-cat">Cyber Security</span></li>
         <li><a href="macbook-mein-gaming-karne-mein-kuch-samasya-auf-unke-upay-PWk3vXA4CtG7d5J2ev1b.html">MacBook mein gaming karne mein Kuch samasya auf unke upay</a> <span class="q-index-cat">Gaming</span></li>
         <li><a href="common-mistakes-with-fps-aim-u2OjE8kEMtXKJWKqMkIn.html">Common mistakes with FPS aim?</a> <span class="q-index-cat">Gaming</span></li>
         <li><a href="how-long-does-crossplay-take-to-learn-s7t5EGbF6huXNgjTwMEb.html">How long does crossplay take to learn?</a> <span class="q-index-cat">Gaming</span></li>
@@ -1164,6 +1169,7 @@
     document.querySelectorAll("[data-markdown]").forEach(function (el) {
       if (window.marked && window.DOMPurify) el.innerHTML = window.DOMPurify.sanitize(window.marked.parse(el.textContent));
     });
+    if (window.hljs) document.querySelectorAll("pre code").forEach(function (b) { try { window.hljs.highlightElement(b); } catch (e) {} });
   });
   </script>
 </body>

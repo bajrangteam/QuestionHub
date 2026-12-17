@@ -72,6 +72,7 @@ function head({ title, desc, canonical, prefix, jsonLd = [] }) {
   <link rel="stylesheet" href="${prefix}css/animations.css?v=${VER}">
   <link rel="stylesheet" href="${prefix}css/responsive.css?v=${VER}">
   <script src="https://unpkg.com/lucide@1.55.0/dist/umd/lucide.min.js" defer></script>
+  <script src="${prefix}js/vendor/highlight.min.js" defer></script>
   <script src="${prefix}js/vendor/marked.min.js" defer></script>
   <script src="${prefix}js/vendor/purify.min.js" defer></script>
   <script type="module" src="${prefix}js/app.js?v=${VER}"></script>
@@ -243,6 +244,7 @@ ${footer("../")}
     document.querySelectorAll("[data-markdown]").forEach(function (el) {
       if (window.marked && window.DOMPurify) el.innerHTML = window.DOMPurify.sanitize(window.marked.parse(el.textContent));
     });
+    if (window.hljs) document.querySelectorAll("pre code").forEach(function (b) { try { window.hljs.highlightElement(b); } catch (e) {} });
   });
   </script>
 </body>
@@ -295,6 +297,7 @@ ${footer("../")}
     document.querySelectorAll("[data-markdown]").forEach(function (el) {
       if (window.marked && window.DOMPurify) el.innerHTML = window.DOMPurify.sanitize(window.marked.parse(el.textContent));
     });
+    if (window.hljs) document.querySelectorAll("pre code").forEach(function (b) { try { window.hljs.highlightElement(b); } catch (e) {} });
   });
   </script>
 </body>

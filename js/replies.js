@@ -20,7 +20,7 @@ import {
 } from "./firebase.js";
 import { requireUser } from "./auth.js";
 import { getUploadErrorMessage, validateImage } from "./image-upload.js";
-import { $, escapeHtml, formatDate, friendlyError, getAvatar, getDisplayName, toast, renderMarkdown } from "./ui.js";
+import { $, escapeHtml, formatDate, friendlyError, getAvatar, getDisplayName, toast, renderMarkdown, highlightCode } from "./ui.js";
 
 // Emoji reactions are stored under stable ASCII keys rather than the emoji
 // itself, so Firestore field paths never contain non-ASCII characters.
@@ -72,6 +72,7 @@ export function initReplies(questionId) {
     query(collection(db, "questions", questionId, "replies"), orderBy("createdAt", "asc")),
     (snapshot) => {
       list.innerHTML = snapshot.docs.map((docSnap) => replyMarkup(docSnap.data(), docSnap.id)).join("") || `<p class="empty-state">No replies yet. Drop the first signal.</p>`;
+      highlightCode(list);
       if (window.lucide) window.lucide.createIcons();
     },
     (error) => {

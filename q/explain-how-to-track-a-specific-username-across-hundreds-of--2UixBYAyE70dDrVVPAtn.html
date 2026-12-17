@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070709">
+  <meta name="description" content="1. **Sherlock CLI:** `git clone https://github.com/sherlock-project/sherlock.git &amp;&amp; cd sherlock &amp;&amp; pip install -r requirements.txt &amp;&amp; python sherlock --help`.">
+  <title>Explain how to track a specific username across hundreds of platforms to link accounts and build a profile — QuestionHub</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="canonical" href="https://bajrangteam.github.io/QuestionHub/q/explain-how-to-track-a-specific-username-across-hundreds-of--2UixBYAyE70dDrVVPAtn.html">
+  <meta name="robots" content="noindex,follow">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="QuestionHub">
+  <meta property="og:title" content="Explain how to track a specific username across hundreds of platforms to link accounts and build a profile — QuestionHub">
+  <meta property="og:description" content="1. **Sherlock CLI:** `git clone https://github.com/sherlock-project/sherlock.git &amp;&amp; cd sherlock &amp;&amp; pip install -r requirements.txt &amp;&amp; python sherlock --help`.">
+  <meta property="og:url" content="https://bajrangteam.github.io/QuestionHub/q/explain-how-to-track-a-specific-username-across-hundreds-of--2UixBYAyE70dDrVVPAtn.html">
+  <meta property="og:image" content="https://bajrangteam.github.io/QuestionHub/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../css/style.css?v=krim7">
+  <link rel="stylesheet" href="../css/animations.css?v=krim7">
+  <link rel="stylesheet" href="../css/responsive.css?v=krim7">
+  <script src="https://unpkg.com/lucide@1.55.0/dist/umd/lucide.min.js" defer></script>
+  <script src="../js/vendor/highlight.min.js" defer></script>
+  <script src="../js/vendor/marked.min.js" defer></script>
+  <script src="../js/vendor/purify.min.js" defer></script>
+  <script type="module" src="../js/app.js?v=krim7"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DiscussionForumPosting","headline":"Explain how to track a specific username across hundreds of platforms to link accounts and build a profile","text":"1. **Sherlock CLI:** `git clone https://github.com/sherlock-project/sherlock.git && cd sherlock && pip install -r requirements.txt && python sherlock --help`. Basic usage: `python sherlock user123 --rank --csv`. Add Tor: `python sherlock user123 --tor --unique-tor`.\n\n2. **Custom Python Script:**\n```python\nimport requests, re\nfrom bs4 import BeautifulSoup\n\ndef check_platform(username, platform):\n    # Headers and proxies\n    headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'}\n    proxies = {'http': 'socks5h://127.0.0.1:9050', 'https': 'socks5h://127.0.0.1:9050'}\n\n    # Platform-specific checks\n    url = f'https://{platform}.com/{username}'\n    try:\n        r = requests.get(url, headers=headers, proxies=proxors, timeout=10)\n        soup = BeautifulSoup(r.text, 'html.parser')\n        if platform == 'instagram':\n            if re.search(r'@{username}(\\s|\\'|\")', r.text) and not 'Sorry, this page isn\\'t available.' in r.text: return True\n        # Add more platform-specific logic\n    except: pass\n    return False\n```\n\n3. **Rate Limiting and Detection:**\n```python\nfrom time import sleep\nfrom stem import Signal\nfrom stem.control import Controller\n\ndef rotate_ip():\n    with Controller.from_port(port=9051) as c:\n        c.authenticate()\n        c.signal(Signal.NEWNYM)\n        sleep(5)\n\ndef manage_rate_limits():\n    # Track requests per platform\n    request_count = {}\n    for platform in platforms:\n        if check_platform(username, platform):\n            # Add to results\n        request_count[platform] = request_count.get(platform, 0) + 1\n        if request_count[platform] % 5 == 0: sleep(60) # Adjust based on platform tolerance\n        if request_count[platform] % 20 == 0: rotate_ip()\n```\n\n4. **Cross-Referencing:**\n```python\ndef extract_profile_info(url):\n    # Extract name, location, etc.\n    r = requests.get(url, headers=headers, proxies=proxies, timeout=10)\n    soup = BeautifulSoup(r.text, 'html.parser')\n    name = soup.find('meta', {'property': 'profile:first_name'})\n    # Platform-specific extraction logic\n    return {'name': name, 'location': location, 'bio': bio}\n\ndef correlate_profiles(profiles):\n    # Compare names, profile pictures (use image hashing), locations, etc.\n    for p1 in profiles:\n        for p2 in profiles:\n            if p1 != p2 and p1['name'] == p2['name'] and image_hash(p1['avatar']) == image_hash(p2['avatar']):\n                # High confidence same person\n```\n\n5. **Archiving:**\n```python\nimport os, hashlib\nfrom urllib.parse import urlparse\nfrom datetime import datetime\n\ndef archive_url(url):\n    filename = hashlib.sha256(url.encode()).hexdigest() + '.html'\n    path = os.path.join('archive', filename)\n    with open(path, 'w') as f:\n        f.write(requests.get(url, headers=headers, proxies=proxies, timeout=10).text)\n    return path\n\n# Archive all found profiles immediately upon discovery\n```\n\n**Key Points:**\n- **Sherlock** covers 400+ platforms but generates false positives; always verify manually\n- **Custom scripts** allow targeted collection of specific data points (email, phone, location)\n- **Tor** with IP rotation is essential for evasion; use `signal NEWNYM`\n- **Rate limiting** varies by platform (Instagram: 1req/2s; Twitter: 450req/15min)\n- **Cross-referencing** requires manual analysis to confirm links between accounts\n- **Archive immediately** — save HTML, take screenshots, download images/videos upon discovery","datePublished":"2026-12-17T06:05:11.912Z","dateModified":"2026-12-17T06:20:12.818Z","author":{"@type":"Person","name":"IronRaven63"},"interactionStatistic":[{"@type":"InteractionCounter","interactionType":"https://schema.org/LikeAction","userInteractionCount":0},{"@type":"InteractionCounter","interactionType":"https://schema.org/CommentAction","userInteractionCount":0}],"comment":[]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bajrangteam.github.io/QuestionHub/"},{"@type":"ListItem","position":2,"name":"Topics","item":"https://bajrangteam.github.io/QuestionHub/topics/index.html"},{"@type":"ListItem","position":3,"name":"Cyber Security","item":"https://bajrangteam.github.io/QuestionHub/topics/cyber-security.html"},{"@type":"ListItem","position":4,"name":"Explain how to track a specific username across hundreds of platforms to link accounts and build a profile","item":"https://bajrangteam.github.io/QuestionHub/q/explain-how-to-track-a-specific-username-across-hundreds-of--2UixBYAyE70dDrVVPAtn.html"}]}</script>
+</head>
+<body data-page="question-static">
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+  <div class="mouse-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-dot"></span>QuestionHub</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="../index.html">Home</a>
+        <a class="nav-link" href="../ask.html">Ask</a>
+        <a class="nav-link" href="../topics/index.html">Topics</a>
+        <a class="nav-link" href="../profile.html" data-profile-link hidden>Profile</a>
+        <a class="nav-link" href="../login.html" data-guest-visible>Login</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"><i data-lucide="Menu"></i></button>
+    </div>
+  </header>
+
+  <main class="page page--narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../topics/index.html">Topics</a> <span>›</span>
+      <a href="../topics/cyber-security.html">Cyber Security</a> <span>›</span>
+      <span>Question</span>
+    </nav>
+
+    <article class="q-static">
+      <p class="tag"><span class="tag-dot"></span> Cyber Security</p>
+      <h1>Explain how to track a specific username across hundreds of platforms to link accounts and build a profile</h1>
+      <p class="q-meta">Asked by <strong>IronRaven63</strong> · 17 Dec 2026 · 0 likes · 0 replies</p>
+      <div class="prose" data-markdown>1. **Sherlock CLI:** `git clone https://github.com/sherlock-project/sherlock.git &amp;&amp; cd sherlock &amp;&amp; pip install -r requirements.txt &amp;&amp; python sherlock --help`. Basic usage: `python sherlock user123 --rank --csv`. Add Tor: `python sherlock user123 --tor --unique-tor`.
+
+2. **Custom Python Script:**
+```python
+import requests, re
+from bs4 import BeautifulSoup
+
+def check_platform(username, platform):
+    # Headers and proxies
+    headers = {&#039;User-Agent&#039;: &#039;Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36&#039;}
+    proxies = {&#039;http&#039;: &#039;socks5h://127.0.0.1:9050&#039;, &#039;https&#039;: &#039;socks5h://127.0.0.1:9050&#039;}
+
+    # Platform-specific checks
+    url = f&#039;https://{platform}.com/{username}&#039;
+    try:
+        r = requests.get(url, headers=headers, proxies=proxors, timeout=10)
+        soup = BeautifulSoup(r.text, &#039;html.parser&#039;)
+        if platform == &#039;instagram&#039;:
+            if re.search(r&#039;@{username}(\s|\&#039;|&quot;)&#039;, r.text) and not &#039;Sorry, this page isn\&#039;t available.&#039; in r.text: return True
+        # Add more platform-specific logic
+    except: pass
+    return False
+```
+
+3. **Rate Limiting and Detection:**
+```python
+from time import sleep
+from stem import Signal
+from stem.control import Controller
+
+def rotate_ip():
+    with Controller.from_port(port=9051) as c:
+        c.authenticate()
+        c.signal(Signal.NEWNYM)
+        sleep(5)
+
+def manage_rate_limits():
+    # Track requests per platform
+    request_count = {}
+    for platform in platforms:
+        if check_platform(username, platform):
+            # Add to results
+        request_count[platform] = request_count.get(platform, 0) + 1
+        if request_count[platform] % 5 == 0: sleep(60) # Adjust based on platform tolerance
+        if request_count[platform] % 20 == 0: rotate_ip()
+```
+
+4. **Cross-Referencing:**
+```python
+def extract_profile_info(url):
+    # Extract name, location, etc.
+    r = requests.get(url, headers=headers, proxies=proxies, timeout=10)
+    soup = BeautifulSoup(r.text, &#039;html.parser&#039;)
+    name = soup.find(&#039;meta&#039;, {&#039;property&#039;: &#039;profile:first_name&#039;})
+    # Platform-specific extraction logic
+    return {&#039;name&#039;: name, &#039;location&#039;: location, &#039;bio&#039;: bio}
+
+def correlate_profiles(profiles):
+    # Compare names, profile pictures (use image hashing), locations, etc.
+    for p1 in profiles:
+        for p2 in profiles:
+            if p1 != p2 and p1[&#039;name&#039;] == p2[&#039;name&#039;] and image_hash(p1[&#039;avatar&#039;]) == image_hash(p2[&#039;avatar&#039;]):
+                # High confidence same person
+```
+
+5. **Archiving:**
+```python
+import os, hashlib
+from urllib.parse import urlparse
+from datetime import datetime
+
+def archive_url(url):
+    filename = hashlib.sha256(url.encode()).hexdigest() + &#039;.html&#039;
+    path = os.path.join(&#039;archive&#039;, filename)
+    with open(path, &#039;w&#039;) as f:
+        f.write(requests.get(url, headers=headers, proxies=proxies, timeout=10).text)
+    return path
+
+# Archive all found profiles immediately upon discovery
+```
+
+**Key Points:**
+- **Sherlock** covers 400+ platforms but generates false positives; always verify manually
+- **Custom scripts** allow targeted collection of specific data points (email, phone, location)
+- **Tor** with IP rotation is essential for evasion; use `signal NEWNYM`
+- **Rate limiting** varies by platform (Instagram: 1req/2s; Twitter: 450req/15min)
+- **Cross-referencing** requires manual analysis to confirm links between accounts
+- **Archive immediately** — save HTML, take screenshots, download images/videos upon discovery</div>
+      
+      <div class="tag-row"><span>#osint</span><span>#analyse user info</span><span>#track person</span><span>#internet user info</span><span>#social engineering</span></div>
+      <div class="hero-cta">
+        <a class="btn primary" href="../question.html?id=2UixBYAyE70dDrVVPAtn">Open live thread</a>
+        <a class="btn ghost" href="../ask.html">Ask your own question</a>
+      </div>
+    </article>
+
+    <section class="section">
+      <div class="section-head"><div><p class="kicker">Replies</p><h2>0 replies</h2></div></div>
+      <div class="q-replies">
+        <p class="empty-state">No replies yet. <a href="../question.html?id=2UixBYAyE70dDrVVPAtn">Be the first to reply</a>.</p>
+      </div>
+      
+    </section>
+
+    <section class="section">
+      <div class="section-head"><div><p class="kicker">More</p><h2>Keep exploring</h2></div></div>
+      <div class="topic-links">
+        <a href="../topics/cyber-security.html">More Cyber Security questions</a>
+        <a href="../topics/index.html">All topics</a>
+        <a href="../q/index.html">All questions</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="brand-line"><span class="brand-dot"></span>QuestionHub</p>
+    <p>A live community Q&amp;A. Ask anything across 17 channels.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="../topics/index.html">Topics</a>
+      <a href="../blog/index.html">Blog</a>
+      <a href="../q/index.html">All questions</a>
+      <a href="../ask.html">Ask</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../privacy.html">Privacy</a>
+    </nav>
+  </footer>
+
+  <div class="toast-stack" aria-live="polite"></div>
+  <script>
+  window.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("[data-markdown]").forEach(function (el) {
+      if (window.marked && window.DOMPurify) el.innerHTML = window.DOMPurify.sanitize(window.marked.parse(el.textContent));
+    });
+    if (window.hljs) document.querySelectorAll("pre code").forEach(function (b) { try { window.hljs.highlightElement(b); } catch (e) {} });
+  });
+  </script>
+</body>
+</html>
