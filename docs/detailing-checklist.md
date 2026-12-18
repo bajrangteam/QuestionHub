@@ -2,10 +2,25 @@
 
 Living list. `[x]` shipped, `[ ]` planned. Grouped by area.
 
+## Discovery & SEO (what gets a site indexed and found)
+- [x] `sitemap.xml` + `sitemap-index.xml` + robots (path issue with GSC noted in docs/root-site)
+- [x] Canonical, OG, Twitter, JSON-LD on every page type
+- [x] `WebSite` + `SearchAction` (sitelinks search box) on the home page
+- [x] Breadcrumbs + `BreadcrumbList` on the question page
+- [x] Related questions under a thread (internal linking)
+- [x] `FAQPage` schema on blog guides
+- [x] RSS feed (`feed.xml`) linked from blog pages
+- [x] `manifest.webmanifest` (installable, theme colour)
+- [x] IndexNow key + `scripts/indexnow.mjs` + workflow step (Bing/Yandex ping)
+- [x] Live question/answer counts on the home page (social proof)
+- [x] Static question pages (noindex, crawlable) and topic pages
+- [ ] Per-question OG images
+- [ ] Tag pages (`/tags/<tag>.html`)
+- [ ] Structured data validation run in Search Console
+
 ## Reliability
-- [x] Vendor marked, DOMPurify, Turndown, highlight.js (no CDN at runtime)
-- [x] Vendor lucide icons locally (icons no longer depend on unpkg)
-- [x] Static icons painted on load (login page nav toggle, password eye)
+- [x] Vendor marked, DOMPurify, Turndown, highlight.js, lucide (no CDN at runtime)
+- [x] Static icons painted on load (login nav toggle, password eye)
 - [x] Cache-bust every internal JS import (`?v=` on imports and script tags)
 - [x] Image error fallback to the local icon (blocked avatar services)
 - [x] Single `<h1>` per page, semantic heading order
@@ -24,7 +39,7 @@ Living list. `[x]` shipped, `[ ]` planned. Grouped by area.
 - [ ] `aria-live` count for search results
 
 ## Layout & polish
-- [x] Footer aligned to the 1120px content grid (was hugging the viewport edge)
+- [x] Footer aligned to the 1120px content grid
 - [x] Long code blocks scroll inside the card (no page overflow)
 - [x] Markdown hint left-aligned on mobile
 - [x] Login: guest block separated with its own divider; shorter "Sign up" tab
@@ -35,9 +50,7 @@ Living list. `[x]` shipped, `[ ]` planned. Grouped by area.
 ## Content & navigation
 - [x] Custom 404 page with useful links
 - [x] Client-side filter on `/q/index.html` (1000+ links)
-- [ ] Breadcrumbs on the question page
-- [ ] Related questions under a thread
-- [ ] Tag pages (`/tags/<tag>.html`)
+- [ ] Breadcrumbs on topic and blog index pages
 - [ ] Blog: reading time + share row
 - [ ] About: roadmap section
 
@@ -67,17 +80,10 @@ Living list. `[x]` shipped, `[ ]` planned. Grouped by area.
 - [ ] Preload the hero font only
 - [ ] Paginate or lazy-render `/q/index.html`
 
-## SEO
-- [x] Canonical, OG, Twitter, JSON-LD on every page type
-- [x] `sitemap.xml` + `sitemap-index.xml` + robots
-- [x] Static question pages (noindex, crawlable) and topic pages
-- [ ] Per-question OG images
-- [ ] `hreflang` if Hindi pages are added
-- [ ] Structured data validation run in Search Console
-
 ## Security & data
 - [x] Hardened Firestore rules (author-only edits, field size limits)
 - [x] Description limit raised to 100,000 characters
 - [ ] Storage rules deploy (manual step in Firebase console)
 - [ ] Rotate the exposed service-account key
 - [ ] Rate limiting / spam guard on question creation
+- [ ] Report / moderation flow for harmful questions

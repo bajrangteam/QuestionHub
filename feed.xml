@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>QuestionHub guides</title>
+    <link>https://bajrangteam.github.io/QuestionHub/blog/index.html</link>
+    <description>Practical guides on gaming, technology, security and studying.</description>
+    <language>en</language>
+    <item>
+      <title>How to fix controller drift (without buying a new controller)</title>
+      <link>https://bajrangteam.github.io/QuestionHub/blog/fix-controller-drift.html</link>
+      <guid>https://bajrangteam.github.io/QuestionHub/blog/fix-controller-drift.html</guid>
+      <pubDate>Wed, 16 Dec 2026 19:00:00 +0530</pubDate>
+      <description>Stick drift is usually dirt or a worn module, not a dead controller.</description>
+    </item>
+    <item>
+      <title>SSD vs NVMe: will you actually notice the difference?</title>
+      <link>https://bajrangteam.github.io/QuestionHub/blog/ssd-vs-nvme.html</link>
+      <guid>https://bajrangteam.github.io/QuestionHub/blog/ssd-vs-nvme.html</guid>
+      <pubDate>Wed, 16 Dec 2026 19:00:00 +0530</pubDate>
+      <description>NVMe is much faster on paper. Here is when you will feel it.</description>
+    </item>
+    <item>
+      <title>How to spot a phishing email: a 60-second checklist</title>
+      <link>https://bajrangteam.github.io/QuestionHub/blog/spot-phishing-email.html</link>
+      <guid>https://bajrangteam.github.io/QuestionHub/blog/spot-phishing-email.html</guid>
+      <pubDate>Wed, 16 Dec 2026 19:00:00 +0530</pubDate>
+      <description>Most phishing fails at one of four checks.</description>
+    </item>
+    <item>
+      <title>Active recall vs rereading: what actually works for studying</title>
+      <link>https://bajrangteam.github.io/QuestionHub/blog/active-recall-vs-rereading.html</link>
+      <guid>https://bajrangteam.github.io/QuestionHub/blog/active-recall-vs-rereading.html</guid>
+      <pubDate>Wed, 16 Dec 2026 19:00:00 +0530</pubDate>
+      <description>Rereading feels productive. Retrieval practice works better.</description>
+    </item>
+  </channel>
+</rss>

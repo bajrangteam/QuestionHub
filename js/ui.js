@@ -1,4 +1,4 @@
-import { auth, onAuthStateChanged } from "./firebase.js?v=krim25";
+import { auth, onAuthStateChanged } from "./firebase.js?v=krim26";
 
 export const categories = [
   { name: "Gaming", icon: "Gamepad2", color: "#36e7ff" },

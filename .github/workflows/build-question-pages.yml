@@ -47,6 +47,11 @@ jobs:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: node build-question-pages.mjs
 
+      - name: Submit URLs to IndexNow
+        if: steps.check.outputs.skip == 'false'
+        continue-on-error: true
+        run: node scripts/indexnow.mjs
+
       - name: Commit generated pages
         if: steps.check.outputs.skip == 'false'
         run: |

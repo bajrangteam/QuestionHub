@@ -1170,3 +1170,11 @@ body[data-auth-mode="phone"] .auth-phone { display: grid; }
 .skip-link:focus { top: 12px; }
 :focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
 .form-note--left { justify-content: flex-start; text-align: left; }
+
+/* ---- related questions ---- */
+.related-list { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.related-link { display: grid; gap: 6px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel-2); text-decoration: none; }
+.related-link strong { color: var(--text); font-size: 0.95rem; line-height: 1.35; }
+.related-link span { color: var(--faint); font-size: 0.76rem; }
+.related-link:hover { border-color: rgba(255,43,58,0.45); transform: translateY(-1px); }
+.live-counts { margin: 14px 0 0; color: var(--faint); font-size: 0.82rem; font-family: var(--font-mono); letter-spacing: 0.02em; }

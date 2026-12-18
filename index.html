@@ -28,13 +28,14 @@
   <meta name="twitter:title" content="QuestionHub — Live Community Q&A">
   <meta name="twitter:description" content="Ask anything across 17 channels. Realtime Firestore sync, image-rich replies, reactions and bookmarks — no refresh, no friction.">
   <!-- Google Search Console: paste your verification <meta name="google-site-verification" ...> tag here -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"QuestionHub","url":"https://bajrangteam.github.io/QuestionHub/","description":"Ask anything across 17 channels. Realtime Firestore sync, image-rich replies, reactions and bookmarks — no refresh, no friction."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://bajrangteam.github.io/QuestionHub/index.html?q={search_term_string}"},"query-input":"required name=search_term_string"},"name":"QuestionHub","url":"https://bajrangteam.github.io/QuestionHub/","description":"Ask anything across 17 channels. Realtime Firestore sync, image-rich replies, reactions and bookmarks — no refresh, no friction."}</script>
   <link rel="preconnect" href="https://www.gstatic.com">
-  <link rel="stylesheet" href="css/style.css?v=krim25">
-  <link rel="stylesheet" href="css/animations.css?v=krim25">
-  <link rel="stylesheet" href="css/responsive.css?v=krim25">
+  <link rel="stylesheet" href="css/style.css?v=krim26">
+  <link rel="stylesheet" href="css/animations.css?v=krim26">
+  <link rel="stylesheet" href="css/responsive.css?v=krim26">
   <script src="js/vendor/lucide.min.js" defer></script>
-  <script type="module" src="js/app.js?v=krim25"></script>
+  <script type="module" src="js/app.js?v=krim26"></script>
+  <link rel="manifest" href="manifest.webmanifest">
 </head>
 <body data-page="home">
   <canvas id="particle-canvas" aria-hidden="true"></canvas>
@@ -60,6 +61,7 @@
       <p class="tag"><span class="tag-dot"></span> Live community Q&amp;A</p>
       <h1>The place where <span class="accent">questions</span> get answered.</h1>
       <p class="hero-sub">Ask anything across 17 channels. Realtime Firestore sync, image-rich replies, reactions and bookmarks — no refresh, no friction.</p>
+      <p class="live-counts" id="live-counts" aria-live="polite"></p>
       <div class="hero-cta">
         <a class="btn primary" href="ask.html"><i data-lucide="PlusCircle"></i>Ask a question</a>
         <a class="btn ghost" href="#latest-discussions"><i data-lucide="Radar"></i>Explore live feed</a>

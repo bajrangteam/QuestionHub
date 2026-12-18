@@ -60,6 +60,7 @@ function head({ title, desc, canonical, prefix, jsonLd = [] }) {
   <link rel="icon" type="image/png" sizes="96x96" href="${prefix}favicon-96.png">
   <link rel="apple-touch-icon" href="${prefix}apple-touch-icon.png">
   <link rel="canonical" href="${canonical}">
+  <link rel="manifest" href="${prefix}manifest.webmanifest">
   <meta name="robots" content="noindex,follow">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="QuestionHub">

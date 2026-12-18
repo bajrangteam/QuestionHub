@@ -1,8 +1,8 @@
-import { auth, db, onAuthStateChanged, doc, getDoc, updateDoc, serverTimestamp } from "./firebase.js?v=krim25";
-import { initAuthControls } from "./auth.js?v=krim25";
-import { initAskPage, initQuestionActions, listenQuestionList, listenCategoryQuestions, listenSearch, getQuestion } from "./questions.js?v=krim25";
-import { initReplies } from "./replies.js?v=krim25";
-import { $, categories, escapeHtml, formatDate, friendlyError, initPageChrome, renderCategoryCards, renderMarkdown, isGuestLoggedOut, toast } from "./ui.js?v=krim25";
+import { auth, db, onAuthStateChanged, doc, getDoc, updateDoc, serverTimestamp, collection, getCountFromServer, query, where, orderBy, limit, getDocs } from "./firebase.js?v=krim26";
+import { initAuthControls } from "./auth.js?v=krim26";
+import { initAskPage, initQuestionActions, listenQuestionList, listenCategoryQuestions, listenSearch, getQuestion } from "./questions.js?v=krim26";
+import { initReplies } from "./replies.js?v=krim26";
+import { $, categories, escapeHtml, formatDate, friendlyError, initPageChrome, renderCategoryCards, renderMarkdown, isGuestLoggedOut, toast } from "./ui.js?v=krim26";
 
 initPageChrome();
 initAuthControls();
@@ -11,6 +11,22 @@ initQuestionActions();
 const page = document.body.dataset.page;
 
 if (page === "home") {
+  const countsEl = $("#live-counts");
+  if (countsEl) {
+    (async () => {
+      try {
+        const [qs, rs] = await Promise.all([
+          getCountFromServer(collection(db, "questions")),
+          getCountFromServer(collection(db, "replies")),
+        ]);
+        const fmt = (n) => new Intl.NumberFormat("en-IN").format(n);
+        countsEl.textContent = `${fmt(qs.data().count)} questions · ${fmt(rs.data().count)} answers and counting`;
+      } catch (error) {
+        console.warn("Counts unavailable:", error);
+      }
+    })();
+  }
+
   renderCategoryCards($("#category-grid"), (category) => {
     location.href = `index.html?category=${encodeURIComponent(category)}`;
   });
@@ -88,11 +104,58 @@ if (page === "question") {
 
   $("[data-edit-cancel]")?.addEventListener("click", () => dialog?.close());
 
+  const loadRelated = async (question) => {
+    const box = $("#related-list");
+    if (!box || !question.category) return;
+    try {
+      const snap = await getDocs(query(
+        collection(db, "questions"),
+        where("category", "==", question.category),
+        orderBy("createdAt", "desc"),
+        limit(6)
+      ));
+      const items = snap.docs.filter((d) => d.id !== question.id).slice(0, 4);
+      if (!items.length) { box.closest("section")?.remove(); return; }
+      box.innerHTML = items.map((d) => {
+        const q = d.data();
+        return `<a class="related-link" href="question.html?id=${encodeURIComponent(d.id)}">
+          <strong>${escapeHtml(q.title || "Question")}</strong>
+          <span>${escapeHtml(q.category || "")} · ${formatDate(q.createdAt)}</span>
+        </a>`;
+      }).join("");
+    } catch (error) {
+      console.warn("Related questions unavailable:", error);
+      box.closest("section")?.remove();
+    }
+  };
+
   const renderDetail = (question) => {
     document.title = `${question.title} | QuestionHub`;
     const canEdit = !!auth.currentUser && auth.currentUser.uid === question.authorId;
+    const catSlug = String(question.category || "").toLowerCase().replace(/&/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const shortTitle = question.title.length > 60 ? `${question.title.slice(0, 57)}…` : question.title;
+    const crumbs = [
+      { name: "Home", item: "https://bajrangteam.github.io/QuestionHub/" },
+      { name: question.category || "Questions", item: `https://bajrangteam.github.io/QuestionHub/topics/${catSlug}.html` },
+      { name: question.title, item: `https://bajrangteam.github.io/QuestionHub/question.html?id=${encodeURIComponent(question.id)}` },
+    ];
+    const oldLd = document.getElementById("question-breadcrumb-ld");
+    if (oldLd) oldLd.remove();
+    const ld = document.createElement("script");
+    ld.type = "application/ld+json";
+    ld.id = "question-breadcrumb-ld";
+    ld.textContent = JSON.stringify({
+      "@context": "https://schema.org", "@type": "BreadcrumbList",
+      itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: c.item })),
+    });
+    document.head.appendChild(ld);
     shell.innerHTML = `
       <article class="detail-card">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span>›</span>
+          <a href="topics/${escapeHtml(catSlug)}.html">${escapeHtml(question.category || "Questions")}</a> <span>›</span>
+          <span>${escapeHtml(shortTitle)}</span>
+        </nav>
         <div class="question-meta">
           <img src="${escapeHtml(question.authorPhoto)}" alt="" class="avatar" loading="lazy" decoding="async">
           <div>
@@ -112,10 +175,15 @@ if (page === "question") {
           ${canEdit ? `<button class="icon-action" data-edit-question type="button"><i data-lucide="Pencil"></i><span>Edit</span></button>` : ""}
         </div>
       </article>
+      <section class="section related-section">
+        <div class="section-head"><div><p class="kicker">Keep reading</p><h2>Related questions</h2></div></div>
+        <div class="related-list" id="related-list"></div>
+      </section>
     `;
     if (window.lucide) window.lucide.createIcons();
     highlightCode(shell);
     $("[data-edit-question]")?.addEventListener("click", () => openEdit(question));
+    loadRelated(question);
     $("[data-copy-link]")?.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(location.href);

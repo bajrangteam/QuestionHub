@@ -17,10 +17,10 @@ import {
   ref,
   uploadBytes,
   getDownloadURL,
-} from "./firebase.js?v=krim25";
-import { requireUser } from "./auth.js?v=krim25";
-import { getUploadErrorMessage, validateImage } from "./image-upload.js?v=krim25";
-import { $, escapeHtml, formatDate, friendlyError, getAvatar, getDisplayName, toast, renderMarkdown } from "./ui.js?v=krim25";
+} from "./firebase.js?v=krim26";
+import { requireUser } from "./auth.js?v=krim26";
+import { getUploadErrorMessage, validateImage } from "./image-upload.js?v=krim26";
+import { $, escapeHtml, formatDate, friendlyError, getAvatar, getDisplayName, toast, renderMarkdown } from "./ui.js?v=krim26";
 
 // Emoji reactions are stored under stable ASCII keys rather than the emoji
 // itself, so Firestore field paths never contain non-ASCII characters.
