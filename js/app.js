@@ -1,8 +1,8 @@
-import { auth, db, onAuthStateChanged, doc, getDoc, updateDoc, serverTimestamp } from "./firebase.js?v=krim24";
-import { initAuthControls } from "./auth.js?v=krim24";
-import { initAskPage, initQuestionActions, listenQuestionList, listenCategoryQuestions, listenSearch, getQuestion } from "./questions.js?v=krim24";
-import { initReplies } from "./replies.js?v=krim24";
-import { $, categories, escapeHtml, formatDate, friendlyError, initPageChrome, renderCategoryCards, renderMarkdown, isGuestLoggedOut, toast } from "./ui.js?v=krim24";
+import { auth, db, onAuthStateChanged, doc, getDoc, updateDoc, serverTimestamp } from "./firebase.js?v=krim25";
+import { initAuthControls } from "./auth.js?v=krim25";
+import { initAskPage, initQuestionActions, listenQuestionList, listenCategoryQuestions, listenSearch, getQuestion } from "./questions.js?v=krim25";
+import { initReplies } from "./replies.js?v=krim25";
+import { $, categories, escapeHtml, formatDate, friendlyError, initPageChrome, renderCategoryCards, renderMarkdown, isGuestLoggedOut, toast } from "./ui.js?v=krim25";
 
 initPageChrome();
 initAuthControls();
@@ -108,6 +108,7 @@ if (page === "question") {
           <button class="icon-action" data-like-question="${question.id}" type="button"><i data-lucide="Heart"></i><span>${question.likeCount || 0}</span></button>
           <span class="icon-action passive"><i data-lucide="MessageCircle"></i><span data-reply-count>${question.replyCount || 0}</span></span>
           <button class="icon-action" data-bookmark-question="${question.id}" type="button"><i data-lucide="Bookmark"></i><span>Save</span></button>
+          <button class="icon-action" data-copy-link type="button" aria-label="Copy a link to this question"><i data-lucide="Link"></i><span>Copy link</span></button>
           ${canEdit ? `<button class="icon-action" data-edit-question type="button"><i data-lucide="Pencil"></i><span>Edit</span></button>` : ""}
         </div>
       </article>
@@ -115,6 +116,14 @@ if (page === "question") {
     if (window.lucide) window.lucide.createIcons();
     highlightCode(shell);
     $("[data-edit-question]")?.addEventListener("click", () => openEdit(question));
+    $("[data-copy-link]")?.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        toast("Link copied.", "success");
+      } catch (error) {
+        toast("Could not copy the link.", "error");
+      }
+    });
     initReplies(question.id);
   };
 
@@ -147,7 +156,12 @@ if (page === "profile") {
         <a class="btn primary" href="login.html"><i data-lucide="LogIn"></i>Open login</a>
       </div>
     `;
-    saved.innerHTML = "";
+    saved.innerHTML = `
+      <div class="empty-state profile-saved-empty">
+        <i data-lucide="Bookmark"></i>
+        <p>Login to save questions and keep them in your vault.</p>
+        <a class="btn ghost" href="login.html">Login</a>
+      </div>`;
     if (window.lucide) window.lucide.createIcons();
   };
   setTimeout(() => {

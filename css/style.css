@@ -1164,3 +1164,9 @@ body[data-auth-mode="phone"] .auth-phone { display: grid; }
 /* ---- profile headings (single h1 per page) ---- */
 .profile-copy .profile-name { margin: 0; font-size: clamp(1.8rem, 3.6vw, 2.6rem); line-height: 1.1; }
 .profile-empty h2 { margin: 0; font-size: clamp(1.5rem, 3.2vw, 2.1rem); line-height: 1.15; }
+
+/* ---- detailing: a11y + notes ---- */
+.skip-link { position: fixed; left: 12px; top: -70px; z-index: 999; padding: 10px 16px; border-radius: var(--r-sm); background: var(--accent); color: #fff; font-weight: 700; transition: top .18s ease; }
+.skip-link:focus { top: 12px; }
+:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.form-note--left { justify-content: flex-start; text-align: left; }

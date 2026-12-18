@@ -17,10 +17,10 @@ import {
   ref,
   uploadBytes,
   getDownloadURL,
-} from "./firebase.js?v=krim24";
-import { requireUser } from "./auth.js?v=krim24";
-import { getUploadErrorMessage, validateImage } from "./image-upload.js?v=krim24";
-import { $, escapeHtml, formatDate, friendlyError, getAvatar, getDisplayName, toast, renderMarkdown } from "./ui.js?v=krim24";
+} from "./firebase.js?v=krim25";
+import { requireUser } from "./auth.js?v=krim25";
+import { getUploadErrorMessage, validateImage } from "./image-upload.js?v=krim25";
+import { $, escapeHtml, formatDate, friendlyError, getAvatar, getDisplayName, toast, renderMarkdown } from "./ui.js?v=krim25";
 
 // Emoji reactions are stored under stable ASCII keys rather than the emoji
 // itself, so Firestore field paths never contain non-ASCII characters.
@@ -54,9 +54,9 @@ function replyMarkup(reply, id) {
       <div class="prose">${renderMarkdown(reply.body)}</div>
       ${reply.imageUrl ? `<img class="reply-image" src="${escapeHtml(reply.imageUrl)}" alt="Reply attachment">` : ""}
       <div class="card-actions">
-        <button class="icon-action" data-like-reply="${id}" type="button"><i data-lucide="Heart"></i><span>${reply.likeCount || 0}</span></button>
+        <button class="icon-action" data-like-reply="${id}" type="button" aria-label="Like this reply"><i data-lucide="Heart"></i><span>${reply.likeCount || 0}</span></button>
         ${REACTIONS.map(({ emoji, key }) => `
-          <button class="emoji-action" data-react-reply="${id}" data-react-key="${key}" type="button">${emoji} ${reactions[key] || 0}</button>
+          <button class="emoji-action" data-react-reply="${id}" data-react-key="${key}" type="button" aria-label="React with ${key}" title="React with ${key}">${emoji} ${reactions[key] || 0}</button>
         `).join("")}
       </div>
     </article>

@@ -71,7 +71,7 @@ function head({ title, desc, canonical, prefix, jsonLd = [] }) {
   <link rel="stylesheet" href="${prefix}css/style.css?v=${VER}">
   <link rel="stylesheet" href="${prefix}css/animations.css?v=${VER}">
   <link rel="stylesheet" href="${prefix}css/responsive.css?v=${VER}">
-  <script src="https://unpkg.com/lucide@1.55.0/dist/umd/lucide.min.js" defer></script>
+  <script src="${prefix}js/vendor/lucide.min.js" defer></script>
   <script src="${prefix}js/vendor/highlight.min.js" defer></script>
   <script src="${prefix}js/vendor/marked.min.js" defer></script>
   <script src="${prefix}js/vendor/purify.min.js" defer></script>
@@ -283,6 +283,7 @@ ${nav("../")}
       <p class="hero-sub">Every question on QuestionHub, newest first. Open one to read the full thread.</p>
     </section>
     <section class="section">
+      <input id="q-filter" class="tool-search__input" type="search" placeholder="Filter questions…" aria-label="Filter questions" style="width:100%;margin:0 0 16px">
       <ul class="q-index">
 ${list}
       </ul>
@@ -298,6 +299,13 @@ ${footer("../")}
       if (window.marked && window.DOMPurify) el.innerHTML = window.DOMPurify.sanitize(window.marked.parse(el.textContent));
     });
     if (window.hljs) document.querySelectorAll("pre code").forEach(function (b) { try { window.hljs.highlightElement(b); } catch (e) {} });
+    var filter = document.getElementById("q-filter");
+    if (filter) filter.addEventListener("input", function () {
+      var v = filter.value.toLowerCase();
+      document.querySelectorAll(".q-index li").forEach(function (li) {
+        li.hidden = v !== "" && li.textContent.toLowerCase().indexOf(v) === -1;
+      });
+    });
   });
   </script>
 </body>

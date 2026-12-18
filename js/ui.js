@@ -1,4 +1,4 @@
-import { auth, onAuthStateChanged } from "./firebase.js?v=krim24";
+import { auth, onAuthStateChanged } from "./firebase.js?v=krim25";
 
 export const categories = [
   { name: "Gaming", icon: "Gamepad2", color: "#36e7ff" },
@@ -170,6 +170,15 @@ export function setGuestLoggedOut(value) {
 
 export function initNav() {
   const toggle = $(".nav-toggle");
+  // Keyboard: Escape closes the mobile menu.
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    const linksEl = $(".nav-links");
+    if (linksEl?.classList.contains("is-open")) {
+      linksEl.classList.remove("is-open");
+      $(".nav-toggle")?.setAttribute("aria-expanded", "false");
+    }
+  });
   const links = $(".nav-links");
   toggle?.addEventListener("click", () => {
     if (!links) return;
@@ -232,6 +241,18 @@ export function initTyping() {
 }
 
 export function initPageChrome() {
+  // Skip-to-content link for keyboard users.
+  if (!document.querySelector(".skip-link")) {
+    const main = document.querySelector("main");
+    if (main) {
+      if (!main.id) main.id = "main";
+      const skip = document.createElement("a");
+      skip.className = "skip-link";
+      skip.href = "#main";
+      skip.textContent = "Skip to content";
+      document.body.insertBefore(skip, document.body.firstChild);
+    }
+  }
   // If any image fails (e.g. an external avatar service is blocked), swap in
   // the local favicon so the UI never shows a broken image.
   if (!window.__imgFallbackBound) {
@@ -248,6 +269,10 @@ export function initPageChrome() {
   initNav();
   initTyping();
   initMarkdownPaste();
+  // Paint any icons that are static in the HTML (nav toggle, password eye).
+  const paintIcons = () => { if (window.lucide) window.lucide.createIcons(); };
+  paintIcons();
+  window.addEventListener("load", paintIcons);
   document.body.classList.add("page-ready");
 }
 
