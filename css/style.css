@@ -276,7 +276,8 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-body); font-weight: 800; letter
   padding: clamp(36px, 6vw, 64px) 0 var(--s-8);
 }
 
-.page-hero h1 {
+.page-hero h1,
+.page-hero h2 {
   margin: 0;
   font-size: clamp(2rem, 4.6vw, 3.2rem);
   line-height: 1.05;
@@ -686,7 +687,8 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-body); font-weight: 800; letter
    16. Footer
    -------------------------------------------------------------------------- */
 .site-footer {
-  margin-top: var(--s-16);
+  width: min(1120px, calc(100% - 40px));
+  margin: var(--s-16) auto 0;
   padding-top: var(--s-8);
   border-top: 1px solid var(--line);
   color: var(--muted);
@@ -1158,3 +1160,7 @@ body[data-auth-mode="phone"] .auth-phone { display: grid; }
 .hljs-addition { color: #7ee787; }
 .hljs-emphasis { font-style: italic; }
 .hljs-strong { font-weight: 700; }
+
+/* ---- profile headings (single h1 per page) ---- */
+.profile-copy .profile-name { margin: 0; font-size: clamp(1.8rem, 3.6vw, 2.6rem); line-height: 1.1; }
+.profile-empty h2 { margin: 0; font-size: clamp(1.5rem, 3.2vw, 2.1rem); line-height: 1.15; }

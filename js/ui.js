@@ -1,4 +1,4 @@
-import { auth, onAuthStateChanged } from "./firebase.js?v=krim22";
+import { auth, onAuthStateChanged } from "./firebase.js?v=krim24";
 
 export const categories = [
   { name: "Gaming", icon: "Gamepad2", color: "#36e7ff" },
@@ -184,7 +184,7 @@ export function initNav() {
   });
   $$(".nav-link").forEach((link) => {
     const current = location.pathname.split("/").pop() || "index.html";
-    if (link.getAttribute("href") === current) link.classList.add("is-active");
+    if (link.getAttribute("href") === current) { link.classList.add("is-active"); link.setAttribute("aria-current", "page"); }
   });
   const profileLink = $("[data-profile-link]");
   onAuthStateChanged(auth, (user) => {
@@ -232,6 +232,18 @@ export function initTyping() {
 }
 
 export function initPageChrome() {
+  // If any image fails (e.g. an external avatar service is blocked), swap in
+  // the local favicon so the UI never shows a broken image.
+  if (!window.__imgFallbackBound) {
+    window.__imgFallbackBound = true;
+    document.addEventListener("error", (event) => {
+      const img = event.target;
+      if (!img || img.tagName !== "IMG" || img.dataset.fallbackApplied) return;
+      img.dataset.fallbackApplied = "1";
+      const icon = document.querySelector('link[rel="icon"]');
+      img.src = (icon && icon.href) || "favicon.svg";
+    }, true);
+  }
   initParticles();
   initNav();
   initTyping();

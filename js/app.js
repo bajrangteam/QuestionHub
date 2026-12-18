@@ -1,8 +1,8 @@
-import { auth, db, onAuthStateChanged, doc, getDoc, updateDoc, serverTimestamp } from "./firebase.js?v=krim22";
-import { initAuthControls } from "./auth.js?v=krim22";
-import { initAskPage, initQuestionActions, listenQuestionList, listenCategoryQuestions, listenSearch, getQuestion } from "./questions.js?v=krim22";
-import { initReplies } from "./replies.js?v=krim22";
-import { $, categories, escapeHtml, formatDate, friendlyError, initPageChrome, renderCategoryCards, renderMarkdown, isGuestLoggedOut, toast } from "./ui.js?v=krim22";
+import { auth, db, onAuthStateChanged, doc, getDoc, updateDoc, serverTimestamp } from "./firebase.js?v=krim24";
+import { initAuthControls } from "./auth.js?v=krim24";
+import { initAskPage, initQuestionActions, listenQuestionList, listenCategoryQuestions, listenSearch, getQuestion } from "./questions.js?v=krim24";
+import { initReplies } from "./replies.js?v=krim24";
+import { $, categories, escapeHtml, formatDate, friendlyError, initPageChrome, renderCategoryCards, renderMarkdown, isGuestLoggedOut, toast } from "./ui.js?v=krim24";
 
 initPageChrome();
 initAuthControls();
@@ -94,7 +94,7 @@ if (page === "question") {
     shell.innerHTML = `
       <article class="detail-card">
         <div class="question-meta">
-          <img src="${escapeHtml(question.authorPhoto)}" alt="" class="avatar">
+          <img src="${escapeHtml(question.authorPhoto)}" alt="" class="avatar" loading="lazy" decoding="async">
           <div>
             <strong>${escapeHtml(question.authorName)}</strong>
             <span>${formatDate(question.createdAt)} · ${escapeHtml(question.category)}</span>
@@ -142,7 +142,7 @@ if (page === "profile") {
       <div class="profile-empty">
         <span class="profile-orb"><i data-lucide="UserRound"></i></span>
         <p class="eyebrow">Access required</p>
-        <h1>Your hub is waiting</h1>
+        <h2>Your hub is waiting</h2>
         <p>Login to view your saved questions, profile stats, and discussion shortcuts.</p>
         <a class="btn primary" href="login.html"><i data-lucide="LogIn"></i>Open login</a>
       </div>
@@ -179,7 +179,7 @@ if (page === "profile") {
         <img class="profile-avatar" src="${escapeHtml(avatar)}" alt="">
         <div class="profile-copy">
           <p class="eyebrow">QuestionHub profile</p>
-          <h1>${escapeHtml(displayName)}</h1>
+          <h2 class="profile-name">${escapeHtml(displayName)}</h2>
           <p>${escapeHtml(user.email || "No email connected")}</p>
           <div class="profile-badges">
             <span><i data-lucide="ShieldCheck"></i>${user.emailVerified ? "Verified email" : "Email not verified"}</span>
