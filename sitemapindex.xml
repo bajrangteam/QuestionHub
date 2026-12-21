@@ -2,6 +2,10 @@
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
     <loc>https://bajrangteam.github.io/QuestionHub/sitemap.xml</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-21</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://bajrangteam.github.io/QuestionHub/sitemap-questions.xml</loc>
+    <lastmod>2026-12-21</lastmod>
   </sitemap>
 </sitemapindex>
