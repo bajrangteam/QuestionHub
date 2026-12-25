@@ -24,10 +24,10 @@ import {
   ref,
   uploadBytes,
   getDownloadURL,
-} from "./firebase.js?v=krim28";
-import { requireUser } from "./auth.js?v=krim28";
-import { getUploadErrorMessage, validateImage } from "./image-upload.js?v=krim28";
-import { $, categories, escapeHtml, formatDate, friendlyError, getAvatar, getDisplayName, avatarFor, showSkeleton, toast, stripMarkdown } from "./ui.js?v=krim28";
+} from "./firebase.js?v=krim29";
+import { requireUser } from "./auth.js?v=krim29";
+import { getUploadErrorMessage, validateImage } from "./image-upload.js?v=krim29";
+import { $, categories, escapeHtml, formatDate, friendlyError, getAvatar, getDisplayName, avatarFor, showSkeleton, toast, stripMarkdown } from "./ui.js?v=krim29";
 
 const DEFAULT_PAGE_SIZE = 8;
 const savedIds = new Set(); // question ids the current user has bookmarked

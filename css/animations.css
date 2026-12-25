@@ -76,7 +76,6 @@ body.page-ready {
 
 .btn.primary {
   background-size: 190% 190%;
-  animation: gradientShift 5s ease infinite;
 }
 
 @keyframes gradientShift {

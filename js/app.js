@@ -1,8 +1,8 @@
-import { auth, db, onAuthStateChanged, doc, getDoc, updateDoc, serverTimestamp, collection, getCountFromServer, query, where, orderBy, limit, getDocs } from "./firebase.js?v=krim28";
-import { initAuthControls } from "./auth.js?v=krim28";
-import { initAskPage, initQuestionActions, listenQuestionList, listenCategoryQuestions, listenSearch, getQuestion } from "./questions.js?v=krim28";
-import { initReplies } from "./replies.js?v=krim28";
-import { $, categories, escapeHtml, formatDate, friendlyError, initPageChrome, renderCategoryCards, renderMarkdown, highlightCode, isGuestLoggedOut, avatarFor, toast } from "./ui.js?v=krim28";
+import { auth, db, onAuthStateChanged, doc, getDoc, updateDoc, serverTimestamp, collection, getCountFromServer, query, where, orderBy, limit, getDocs } from "./firebase.js?v=krim29";
+import { initAuthControls } from "./auth.js?v=krim29";
+import { initAskPage, initQuestionActions, listenQuestionList, listenCategoryQuestions, listenSearch, getQuestion } from "./questions.js?v=krim29";
+import { initReplies } from "./replies.js?v=krim29";
+import { $, categories, escapeHtml, formatDate, friendlyError, initPageChrome, renderCategoryCards, renderMarkdown, highlightCode, isGuestLoggedOut, avatarFor, toast } from "./ui.js?v=krim29";
 
 initPageChrome();
 initAuthControls();

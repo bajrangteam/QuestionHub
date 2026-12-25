@@ -1,4 +1,4 @@
-import { auth, onAuthStateChanged } from "./firebase.js?v=krim28";
+import { auth, onAuthStateChanged } from "./firebase.js?v=krim29";
 
 export const categories = [
   { name: "Gaming", icon: "Gamepad2", color: "#36e7ff" },
@@ -108,6 +108,12 @@ export function initParticles() {
   const particles = [];
   const pointer = { x: -1000, y: -1000 };
   const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  // Low-end devices: skip the animated background entirely.
+  const cores = navigator.hardwareConcurrency || 8;
+  const mem = navigator.deviceMemory || 8;
+  if (cores <= 2 || mem <= 2) return;
+  const FRAME_MS = 33; // cap at ~30fps
+  let lastFrame = 0;
   let rafId = 0;
 
   const resize = () => {
@@ -120,7 +126,7 @@ export function initParticles() {
   const seed = () => {
     particles.length = 0;
     // Fewer particles: the old 95 with shadowBlur was the main jank source.
-    const total = Math.min(38, Math.floor(innerWidth / 32));
+    const total = Math.min(26, Math.floor(innerWidth / 44));
     for (let i = 0; i < total; i += 1) {
       particles.push({
         x: Math.random() * innerWidth,
@@ -132,7 +138,10 @@ export function initParticles() {
       });
     }
   };
-  const draw = () => {
+  const draw = (now = 0) => {
+    rafId = requestAnimationFrame(draw);
+    if (now - lastFrame < FRAME_MS) return;
+    lastFrame = now;
     ctx.clearRect(0, 0, innerWidth, innerHeight);
     particles.forEach((p, i) => {
       p.x += p.vx;
@@ -162,7 +171,6 @@ export function initParticles() {
         }
       }
     });
-    rafId = requestAnimationFrame(draw);
   };
   const start = () => { if (!rafId) rafId = requestAnimationFrame(draw); };
   const stop = () => { if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } };
@@ -249,11 +257,16 @@ export function renderCategoryCards(container, onClick) {
 export function initTyping() {
   const el = $("[data-typing]");
   if (!el) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    el.textContent = "answers";
+    return;
+  }
   const words = ["answers", "ideas", "debugging", "debates", "curiosity"];
   let word = 0;
   let char = 0;
   let deleting = false;
   const tick = () => {
+    if (document.hidden) { setTimeout(tick, 500); return; }
     const current = words[word];
     char += deleting ? -1 : 1;
     el.textContent = current.slice(0, char);

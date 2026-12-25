@@ -133,8 +133,15 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-body); font-weight: 800; letter
   top: 0;
   z-index: 30;
   border-bottom: 1px solid var(--line);
-  background: rgba(7, 7, 9, 0.78);
-  backdrop-filter: blur(16px) saturate(140%);
+  background: rgba(7, 7, 9, 0.92);
+}
+
+/* The blur is expensive on low-end devices; only use it where it is cheap. */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .topbar {
+    background: rgba(7, 7, 9, 0.78);
+    backdrop-filter: blur(16px) saturate(140%);
+  }
 }
 
 .topbar-inner {
@@ -1131,7 +1138,7 @@ body[data-auth-mode="phone"] .auth-phone { display: grid; }
 
 /* ---- edit question dialog ---- */
 .edit-dialog { width: min(720px, 94vw); max-height: 90vh; overflow: auto; padding: 0; border: 1px solid var(--line-strong); border-radius: var(--r-lg); background: var(--panel); color: var(--text); }
-.edit-dialog::backdrop { background: rgba(0, 0, 0, 0.62); backdrop-filter: blur(4px); }
+.edit-dialog::backdrop { background: rgba(0, 0, 0, 0.7); }
 .edit-dialog form { padding: 22px; display: grid; gap: 14px; }
 .edit-dialog h2 { margin: 0; font-size: 1.25rem; }
 .edit-dialog textarea { min-height: 220px; resize: vertical; }
@@ -1178,3 +1185,7 @@ body[data-auth-mode="phone"] .auth-phone { display: grid; }
 .related-link span { color: var(--faint); font-size: 0.76rem; }
 .related-link:hover { border-color: rgba(255,43,58,0.45); transform: translateY(-1px); }
 .live-counts { margin: 14px 0 0; color: var(--faint); font-size: 0.82rem; font-family: var(--font-mono); letter-spacing: 0.02em; }
+
+/* ---- low-end device guards ---- */
+.q-index li { content-visibility: auto; contain-intrinsic-size: auto 44px; }
+@media (hover: none), (max-width: 768px) { .mouse-glow { display: none; } }
