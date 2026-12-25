@@ -17,10 +17,10 @@ import {
   ref,
   uploadBytes,
   getDownloadURL,
-} from "./firebase.js?v=krim26";
-import { requireUser } from "./auth.js?v=krim26";
-import { getUploadErrorMessage, validateImage } from "./image-upload.js?v=krim26";
-import { $, escapeHtml, formatDate, friendlyError, getAvatar, getDisplayName, toast, renderMarkdown } from "./ui.js?v=krim26";
+} from "./firebase.js?v=krim28";
+import { requireUser } from "./auth.js?v=krim28";
+import { getUploadErrorMessage, validateImage } from "./image-upload.js?v=krim28";
+import { $, escapeHtml, formatDate, friendlyError, getAvatar, getDisplayName, avatarFor, toast, renderMarkdown, highlightCode } from "./ui.js?v=krim28";
 
 // Emoji reactions are stored under stable ASCII keys rather than the emoji
 // itself, so Firestore field paths never contain non-ASCII characters.
@@ -45,7 +45,7 @@ function replyMarkup(reply, id) {
   return `
     <article class="reply-card" data-reply-id="${id}">
       <div class="question-meta">
-        <img src="${escapeHtml(reply.authorPhoto)}" alt="" class="avatar">
+        <img src="${escapeHtml(avatarFor(reply.authorPhoto, reply.authorName))}" alt="" class="avatar" loading="lazy" decoding="async">
         <div>
           <strong>${escapeHtml(reply.authorName)}</strong>
           <span>${formatDate(reply.createdAt)}</span>
@@ -164,13 +164,5 @@ export function initReplies(questionId) {
       console.error("Reply action failed:", error);
       toast(friendlyError(error, "Could not update that reply. Please try again."), "error");
     }
-  });
-}
-
-// Local copy so a stale cached ui.js can never break module loading.
-function highlightCode(root = document) {
-  if (!window.hljs) return;
-  root.querySelectorAll("pre code").forEach((block) => {
-    try { window.hljs.highlightElement(block); } catch (e) { /* ignore */ }
   });
 }

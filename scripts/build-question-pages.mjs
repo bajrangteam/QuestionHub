@@ -73,7 +73,6 @@ function head({ title, desc, canonical, prefix, jsonLd = [] }) {
   <link rel="stylesheet" href="${prefix}css/animations.css?v=${VER}">
   <link rel="stylesheet" href="${prefix}css/responsive.css?v=${VER}">
   <script src="${prefix}js/vendor/lucide.min.js" defer></script>
-  <script src="${prefix}js/vendor/highlight.min.js" defer></script>
   <script src="${prefix}js/vendor/marked.min.js" defer></script>
   <script src="${prefix}js/vendor/purify.min.js" defer></script>
   <script type="module" src="${prefix}js/app.js?v=${VER}"></script>
@@ -245,7 +244,13 @@ ${footer("../")}
     document.querySelectorAll("[data-markdown]").forEach(function (el) {
       if (window.marked && window.DOMPurify) el.innerHTML = window.DOMPurify.sanitize(window.marked.parse(el.textContent));
     });
-    if (window.hljs) document.querySelectorAll("pre code").forEach(function (b) { try { window.hljs.highlightElement(b); } catch (e) {} });
+    var blocks = document.querySelectorAll("pre code");
+    if (blocks.length) {
+      var hs = document.createElement("script");
+      hs.src = "../js/vendor/highlight.min.js";
+      hs.onload = function () { blocks.forEach(function (b) { try { window.hljs.highlightElement(b); } catch (e) {} }); };
+      document.head.appendChild(hs);
+    }
   });
   </script>
 </body>
@@ -299,7 +304,13 @@ ${footer("../")}
     document.querySelectorAll("[data-markdown]").forEach(function (el) {
       if (window.marked && window.DOMPurify) el.innerHTML = window.DOMPurify.sanitize(window.marked.parse(el.textContent));
     });
-    if (window.hljs) document.querySelectorAll("pre code").forEach(function (b) { try { window.hljs.highlightElement(b); } catch (e) {} });
+    var blocks = document.querySelectorAll("pre code");
+    if (blocks.length) {
+      var hs = document.createElement("script");
+      hs.src = "../js/vendor/highlight.min.js";
+      hs.onload = function () { blocks.forEach(function (b) { try { window.hljs.highlightElement(b); } catch (e) {} }); };
+      document.head.appendChild(hs);
+    }
     var filter = document.getElementById("q-filter");
     if (filter) filter.addEventListener("input", function () {
       var v = filter.value.toLowerCase();

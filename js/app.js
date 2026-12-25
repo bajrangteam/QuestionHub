@@ -1,8 +1,8 @@
-import { auth, db, onAuthStateChanged, doc, getDoc, updateDoc, serverTimestamp, collection, getCountFromServer, query, where, orderBy, limit, getDocs } from "./firebase.js?v=krim26";
-import { initAuthControls } from "./auth.js?v=krim26";
-import { initAskPage, initQuestionActions, listenQuestionList, listenCategoryQuestions, listenSearch, getQuestion } from "./questions.js?v=krim26";
-import { initReplies } from "./replies.js?v=krim26";
-import { $, categories, escapeHtml, formatDate, friendlyError, initPageChrome, renderCategoryCards, renderMarkdown, isGuestLoggedOut, toast } from "./ui.js?v=krim26";
+import { auth, db, onAuthStateChanged, doc, getDoc, updateDoc, serverTimestamp, collection, getCountFromServer, query, where, orderBy, limit, getDocs } from "./firebase.js?v=krim28";
+import { initAuthControls } from "./auth.js?v=krim28";
+import { initAskPage, initQuestionActions, listenQuestionList, listenCategoryQuestions, listenSearch, getQuestion } from "./questions.js?v=krim28";
+import { initReplies } from "./replies.js?v=krim28";
+import { $, categories, escapeHtml, formatDate, friendlyError, initPageChrome, renderCategoryCards, renderMarkdown, highlightCode, isGuestLoggedOut, avatarFor, toast } from "./ui.js?v=krim28";
 
 initPageChrome();
 initAuthControls();
@@ -157,7 +157,7 @@ if (page === "question") {
           <span>${escapeHtml(shortTitle)}</span>
         </nav>
         <div class="question-meta">
-          <img src="${escapeHtml(question.authorPhoto)}" alt="" class="avatar" loading="lazy" decoding="async">
+          <img src="${escapeHtml(avatarFor(question.authorPhoto, question.authorName))}" alt="" class="avatar" loading="lazy" decoding="async">
           <div>
             <strong>${escapeHtml(question.authorName)}</strong>
             <span>${formatDate(question.createdAt)} · ${escapeHtml(question.category)}</span>
@@ -253,7 +253,7 @@ if (page === "profile") {
       console.warn("Profile data unavailable:", error);
     }
     const bookmarks = data.bookmarks || [];
-    const avatar = user.photoURL || data.photoURL || `https://api.dicebear.com/8.x/initials/svg?seed=${encodeURIComponent(user.displayName || data.name || user.email || "QH")}`;
+    const avatar = avatarFor(user.photoURL || data.photoURL, user.displayName || data.name || user.email || "QH");
     const displayName = user.displayName || data.name || "QuestionHub User";
     profile.innerHTML = `
       <div class="profile-cover"></div>
@@ -320,13 +320,5 @@ if (page === "profile") {
       saved.innerHTML = `<div class="saved-grid">${savedQuestions.join("") || `<p class="empty-state">Saved questions could not be loaded.</p>`}</div>`;
     }
     if (window.lucide) window.lucide.createIcons();
-  });
-}
-
-// Local copy so a stale cached ui.js can never break module loading.
-function highlightCode(root = document) {
-  if (!window.hljs) return;
-  root.querySelectorAll("pre code").forEach((block) => {
-    try { window.hljs.highlightElement(block); } catch (e) { /* ignore */ }
   });
 }

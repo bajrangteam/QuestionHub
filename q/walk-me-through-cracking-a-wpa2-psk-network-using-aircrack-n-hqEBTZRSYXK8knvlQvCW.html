@@ -24,7 +24,6 @@
   <link rel="stylesheet" href="../css/animations.css?v=krim7">
   <link rel="stylesheet" href="../css/responsive.css?v=krim7">
   <script src="../js/vendor/lucide.min.js" defer></script>
-  <script src="../js/vendor/highlight.min.js" defer></script>
   <script src="../js/vendor/marked.min.js" defer></script>
   <script src="../js/vendor/purify.min.js" defer></script>
   <script type="module" src="../js/app.js?v=krim7"></script>
@@ -152,7 +151,13 @@ hashcat -m 2500 capture-01.hccapx rockyou.txt -r rules/d3ad0ne.rule -O -w 3
     document.querySelectorAll("[data-markdown]").forEach(function (el) {
       if (window.marked && window.DOMPurify) el.innerHTML = window.DOMPurify.sanitize(window.marked.parse(el.textContent));
     });
-    if (window.hljs) document.querySelectorAll("pre code").forEach(function (b) { try { window.hljs.highlightElement(b); } catch (e) {} });
+    var blocks = document.querySelectorAll("pre code");
+    if (blocks.length) {
+      var hs = document.createElement("script");
+      hs.src = "../js/vendor/highlight.min.js";
+      hs.onload = function () { blocks.forEach(function (b) { try { window.hljs.highlightElement(b); } catch (e) {} }); };
+      document.head.appendChild(hs);
+    }
   });
   </script>
 </body>

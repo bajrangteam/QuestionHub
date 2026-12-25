@@ -1,4 +1,4 @@
-import { auth, onAuthStateChanged } from "./firebase.js?v=krim26";
+import { auth, onAuthStateChanged } from "./firebase.js?v=krim28";
 
 export const categories = [
   { name: "Gaming", icon: "Gamepad2", color: "#36e7ff" },
@@ -43,8 +43,23 @@ export function formatDate(timestamp) {
   return date.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
 }
 
+export function initialsAvatar(name) {
+  const label = String(name || "QH").trim().split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase() || "QH";
+  let h = 0;
+  for (const ch of String(name || "QH")) h = (h * 31 + ch.charCodeAt(0)) % 360;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="32" fill="hsl(${h},55%,22%)"/><text x="32" y="41" font-family="system-ui,sans-serif" font-size="26" font-weight="700" fill="hsl(${h},85%,72%)" text-anchor="middle">${label}</text></svg>`;
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+}
+
+// Use a local initials avatar when there is no photo or the photo is the old
+// external dicebear URL (no network request needed).
+export function avatarFor(photo, name) {
+  if (photo && !/api\.dicebear\.com/.test(photo)) return photo;
+  return initialsAvatar(name);
+}
+
 export function getAvatar(user) {
-  return user?.photoURL || `https://api.dicebear.com/8.x/initials/svg?seed=${encodeURIComponent(user?.displayName || user?.email || "QH")}&backgroundColor=0f1025`;
+  return avatarFor(user?.photoURL, user?.displayName || user?.email || "QH");
 }
 
 export function getDisplayName(user) {
@@ -92,21 +107,25 @@ export function initParticles() {
   const ctx = canvas.getContext("2d");
   const particles = [];
   const pointer = { x: -1000, y: -1000 };
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  let rafId = 0;
+
   const resize = () => {
-    canvas.width = innerWidth * devicePixelRatio;
-    canvas.height = innerHeight * devicePixelRatio;
+    canvas.width = Math.floor(innerWidth * dpr);
+    canvas.height = Math.floor(innerHeight * dpr);
     canvas.style.width = `${innerWidth}px`;
     canvas.style.height = `${innerHeight}px`;
-    ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   const seed = () => {
     particles.length = 0;
-    const total = Math.min(95, Math.floor(innerWidth / 14));
+    // Fewer particles: the old 95 with shadowBlur was the main jank source.
+    const total = Math.min(38, Math.floor(innerWidth / 32));
     for (let i = 0; i < total; i += 1) {
       particles.push({
         x: Math.random() * innerWidth,
         y: Math.random() * innerHeight,
-        r: Math.random() * 2 + 0.8,
+        r: Math.random() * 1.8 + 0.8,
         vx: (Math.random() - 0.5) * 0.35,
         vy: (Math.random() - 0.5) * 0.35,
         hue: [188, 155, 48][Math.floor(Math.random() * 3)],
@@ -125,13 +144,12 @@ export function initParticles() {
         p.x += (p.x - pointer.x) * 0.004;
         p.y += (p.y - pointer.y) * 0.004;
       }
+      // No shadowBlur: it is very expensive on software-rendered canvas.
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = `hsla(${p.hue}, 95%, 65%, 0.74)`;
-      ctx.shadowBlur = 14;
-      ctx.shadowColor = `hsla(${p.hue}, 95%, 65%, 0.7)`;
+      ctx.fillStyle = `hsla(${p.hue}, 95%, 65%, 0.7)`;
       ctx.fill();
-      for (let j = i + 1; j < particles.length; j += 1) {
+      for (let j = i + 1; j < Math.min(particles.length, i + 9); j += 1) {
         const q = particles[j];
         const d = Math.hypot(p.x - q.x, p.y - q.y);
         if (d < 115) {
@@ -144,21 +162,30 @@ export function initParticles() {
         }
       }
     });
-    requestAnimationFrame(draw);
+    rafId = requestAnimationFrame(draw);
   };
+  const start = () => { if (!rafId) rafId = requestAnimationFrame(draw); };
+  const stop = () => { if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } };
+
   addEventListener("resize", () => { resize(); seed(); });
+  let moveRaf = 0;
   addEventListener("pointermove", (event) => {
     pointer.x = event.clientX;
     pointer.y = event.clientY;
-    document.documentElement.style.setProperty("--mouse-x", `${event.clientX}px`);
-    document.documentElement.style.setProperty("--mouse-y", `${event.clientY}px`);
+    if (moveRaf) return;
+    moveRaf = requestAnimationFrame(() => {
+      moveRaf = 0;
+      document.documentElement.style.setProperty("--mouse-x", `${pointer.x}px`);
+      document.documentElement.style.setProperty("--mouse-y", `${pointer.y}px`);
+    });
+  }, { passive: true });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stop(); else start();
   });
   resize();
   seed();
-  draw();
+  start();
 }
-
-const GUEST_LOGOUT_KEY = "qh_guest_logged_out";
 
 export function isGuestLoggedOut() {
   try { return localStorage.getItem(GUEST_LOGOUT_KEY) === "1"; } catch (e) { return false; }
@@ -326,42 +353,73 @@ export function initMarkdownPaste() {
     area.dataset.pasteBound = "1";
     area.addEventListener("paste", (event) => {
       const cd = event.clipboardData;
-      if (!cd || !window.TurndownService) return;
+      if (!cd) return;
       const html = cd.getData("text/html");
       if (!html) return;
-      let md = "";
-      try {
-        const td = new window.TurndownService({
-          headingStyle: "atx", hr: "---", bulletListMarker: "-",
-          codeBlockStyle: "fenced", emDelimiter: "*", strongDelimiter: "**", linkStyle: "inlined",
-        });
-        if (window.turndownPluginGfm) td.use(window.turndownPluginGfm.gfm);
-        td.addRule("dropDataImages", {
-          filter: (node) => node.nodeName === "IMG" && String(node.getAttribute("src") || "").startsWith("data:"),
-          replacement: () => "",
-        });
-        md = td.turndown(html).trim();
-      } catch (e) {
-        console.warn("Paste conversion failed", e);
-        return;
-      }
-      if (!md) return;
+      const insert = () => {
+        let md = "";
+        try {
+          const td = new window.TurndownService({
+            headingStyle: "atx", hr: "---", bulletListMarker: "-",
+            codeBlockStyle: "fenced", emDelimiter: "*", strongDelimiter: "**", linkStyle: "inlined",
+          });
+          if (window.turndownPluginGfm) td.use(window.turndownPluginGfm.gfm);
+          td.addRule("dropDataImages", {
+            filter: (node) => node.nodeName === "IMG" && String(node.getAttribute("src") || "").startsWith("data:"),
+            replacement: () => "",
+          });
+          md = td.turndown(html).trim();
+        } catch (e) {
+          console.warn("Paste conversion failed", e);
+          return;
+        }
+        if (!md) return;
+        const start = area.selectionStart ?? area.value.length;
+        const end = area.selectionEnd ?? area.value.length;
+        area.value = area.value.slice(0, start) + md + area.value.slice(end);
+        const pos = start + md.length;
+        area.selectionStart = area.selectionEnd = pos;
+        area.dispatchEvent(new Event("input", { bubbles: true }));
+        toast("Formatting converted to Markdown.", "success");
+      };
+      if (window.TurndownService) { event.preventDefault(); insert(); return; }
+      // Load Turndown on first rich paste instead of on page load.
       event.preventDefault();
-      const start = area.selectionStart ?? area.value.length;
-      const end = area.selectionEnd ?? area.value.length;
-      area.value = area.value.slice(0, start) + md + area.value.slice(end);
-      const pos = start + md.length;
-      area.selectionStart = area.selectionEnd = pos;
-      area.dispatchEvent(new Event("input", { bubbles: true }));
-      toast("Formatting converted to Markdown.", "success");
+      loadVendor("turndown.js")
+        .then(() => loadVendor("turndown-plugin-gfm.js"))
+        .then(insert)
+        .catch(() => toast("Could not load the paste converter.", "error"));
     });
   });
 }
 
-// Syntax-highlight every code block inside root (highlight.js, auto-detect).
+export function vendorBase() {
+  const tag = document.querySelector('script[src*="app.js"]');
+  return tag ? tag.getAttribute("src").replace(/js\/app\.js.*$/, "") : "";
+}
+
+const vendorLoaded = new Map();
+function loadVendor(file) {
+  const src = vendorBase() + "js/vendor/" + file;
+  if (vendorLoaded.has(src)) return vendorLoaded.get(src);
+  const promise = new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = src;
+    s.onload = () => resolve();
+    s.onerror = () => reject(new Error(`Could not load ${file}`));
+    document.head.appendChild(s);
+  });
+  vendorLoaded.set(src, promise);
+  return promise;
+}
+
+// Highlight code blocks, loading highlight.js only when a code block exists.
 export function highlightCode(root = document) {
-  if (!window.hljs) return;
-  root.querySelectorAll("pre code").forEach((block) => {
+  const blocks = root.querySelectorAll("pre code");
+  if (!blocks.length) return;
+  const run = () => blocks.forEach((block) => {
     try { window.hljs.highlightElement(block); } catch (e) { console.warn("Highlight failed", e); }
   });
+  if (window.hljs) { run(); return; }
+  loadVendor("highlight.min.js").then(run).catch(() => {});
 }

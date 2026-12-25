@@ -8,7 +8,7 @@ import {
   setDoc,
   serverTimestamp,
   getFirebaseSetupIssue,
-} from "./firebase.js?v=krim26";
+} from "./firebase.js?v=krim28";
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
@@ -22,7 +22,7 @@ import {
   signOut,
   updateProfile,
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-import { $, getAvatar, getDisplayName, toast, isGuestLoggedOut, setGuestLoggedOut } from "./ui.js?v=krim26";
+import { $, getAvatar, getDisplayName, toast, isGuestLoggedOut, setGuestLoggedOut } from "./ui.js?v=krim28";
 
 let authActionInFlight = false;
 let authRedirecting = false;

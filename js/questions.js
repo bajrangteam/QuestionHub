@@ -24,10 +24,10 @@ import {
   ref,
   uploadBytes,
   getDownloadURL,
-} from "./firebase.js?v=krim26";
-import { requireUser } from "./auth.js?v=krim26";
-import { getUploadErrorMessage, validateImage } from "./image-upload.js?v=krim26";
-import { $, categories, escapeHtml, formatDate, friendlyError, getAvatar, getDisplayName, showSkeleton, toast, stripMarkdown } from "./ui.js?v=krim26";
+} from "./firebase.js?v=krim28";
+import { requireUser } from "./auth.js?v=krim28";
+import { getUploadErrorMessage, validateImage } from "./image-upload.js?v=krim28";
+import { $, categories, escapeHtml, formatDate, friendlyError, getAvatar, getDisplayName, avatarFor, showSkeleton, toast, stripMarkdown } from "./ui.js?v=krim28";
 
 const DEFAULT_PAGE_SIZE = 8;
 const savedIds = new Set(); // question ids the current user has bookmarked
@@ -77,7 +77,7 @@ export function questionCard(question, id) {
     <article class="question-card tilt-card" data-question-id="${id}">
       <a class="question-card-link" href="question.html?id=${id}" aria-label="${escapeHtml(question.title)}"></a>
       <div class="question-meta">
-        <img src="${escapeHtml(question.authorPhoto)}" alt="" class="avatar" loading="lazy" decoding="async">
+        <img src="${escapeHtml(avatarFor(question.authorPhoto, question.authorName))}" alt="" class="avatar" loading="lazy" decoding="async">
         <div>
           <strong>${escapeHtml(question.authorName)}</strong>
           <span>${formatDate(question.createdAt)} · ${escapeHtml(question.category)}</span>
