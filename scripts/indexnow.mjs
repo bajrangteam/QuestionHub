@@ -6,7 +6,7 @@ import path from "node:path";
 const ROOT = path.resolve(import.meta.dirname, "..");
 const KEY = "67c6a4a96ecca788f173987554c9902f";
 const HOST = "bajrangteam.github.io";
-const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
+const KEY_LOCATION = `https://${HOST}/QuestionHub/${KEY}.txt`;
 
 function urlsFrom(file) {
   try {
